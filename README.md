@@ -9,8 +9,28 @@
 - `index.html` — 首页：世界观、核心数据、九大玩法、精选辩题、典籍、操作键位、技术架构
 - `Pages/features.html` — 玩法特色：以哲学辩论与古希腊文献阅读为核心（辩论规则、7 道辩题、7 位辩手、50 部馆藏典籍与阅读器、辩题文献对照），探索 / 收集 / 操作 / 面板 / 任务成就 / 技术架构从简介绍
 - `Pages/gallery.html` — 画面展示：可切换学园舆图、14 件古物、7 位辩手、馆藏封面、氛围概念图（点击放大灯箱）
-- `Pages/download.html` — 预约下载：开发进度、运行环境与数据说明、本地演示预约表单、常见问题
+- `Pages/download.html` — 下载游戏：GitHub Releases 游戏下载入口、开发进度、运行环境与数据说明、本地演示预约表单、常见问题
 - `Pages/editor.html` — 资源编辑器：浏览 / 编辑 / 校验 / 导出 `Data/` 下的游戏数据或任意 JSON
+
+## 在线访问（GitHub Pages）
+
+- 网站链接：<https://chrontas.github.io/-/>
+- GitHub 仓库：<https://github.com/Chrontas/->
+- 部署分支：`main` 分支根目录（静态站点，含 `.nojekyll`）。
+
+### 游戏下载入口
+
+页面中的「下载游戏」按钮全部指向仓库发布页：<https://github.com/Chrontas/-/releases>。
+要开放实际下载，只需在 GitHub 仓库的 **Releases → Draft a new release** 中创建版本（例如 `v0.1.0`），把 Godot 导出的安装包（如 `Politeia-Windows.zip`、`Politeia-macOS.zip`、`Politeia-Linux.zip`）拖入附件并发布；网站无需再改，按钮打开发布页即可下载。
+
+### 更新网站
+
+```bash
+cd Politeia.website
+git add -A
+git commit -m "update site"
+git push origin main
+```
 
 ## 本地预览
 
