@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>理想之城 · ΠΟΛΙΤΕΙΑ — 古希腊学园第一人称 3D 探索游戏</title>
-  <meta name="description" content="《理想之城》是一款以柏拉图学园为舞台的古希腊哲学题材第一人称 3D 探索游戏：收集古物、释读铭文、与 AI 展开哲学辩论，并在图书馆中翻阅古希腊典籍。">
+  <meta name="description" content="《理想之城》是一款以柏拉图学园为舞台的古希腊哲学题材游戏：启动后先进入全屏二维「学园主控台」，从醒目的金色入口经加载页步入三维学园探索；收集古物、释读铭文、与 AI 展开哲学辩论，并在图书馆中翻阅古希腊典籍。">
   <link rel="icon" type="image/svg+xml" href="Assets/images/favicon.svg">
   <link rel="stylesheet" href="Assets/css/main.css">
 </head>
@@ -31,21 +31,21 @@
 <section class="hero">
   <div class="hero-bg" style="background-image:url('Assets/images/hero-academy.webp')"></div>
   <div class="wrap hero-inner">
-    <div class="hero-greek reveal">ΠΟΛΙΤΕΙΑ · 古希腊学园 3D 探索</div>
+    <div class="hero-greek reveal">ΠΟΛΙΤΕΙΑ · 学园主控台 × 三维学园探索</div>
     <h1 class="reveal">理想之城</h1>
     <p class="hero-sub-greek reveal">Ἀκαδημία Πλάτωνος · 探索 · 收集 · 思辨</p>
-    <p class="hero-tag reveal">在柏拉图学园的第一人称 3D 世界里，与 AI 扮演的先哲登上辩坛逐轮交锋，在学院图书馆翻开五十部古希腊典籍；探索、收集与静观，都是通往思辨的道路。</p>
+    <p class="hero-tag reveal">启动后先进入古希腊夜色中的二维「学园主控台」，从醒目的金色入口踏入按需加载的三维学园；在辩坛与 AI 扮演的先哲逐轮交锋，在学院图书馆翻开五十部古希腊典籍，或按 K 随时进入自由辩坛。探索、收集与静观，都是通往思辨的道路。</p>
     <div class="hero-cta reveal">
       <a class="btn" href="Pages/download.html">下载游戏 <svg class="i"><use href="#i-arrow"></use></svg></a>
       <a class="btn ghost" href="Pages/features.html">探索玩法</a>
       <a class="btn ghost" href="Pages/gallery.html">学园舆图与古物</a>
     </div>
     <div class="hero-chips reveal">
-      <span class="chip"><b>7</b> 道柏拉图对话录辩题</span>
+      <span class="chip"><b>7</b> 道柏拉图对话录辩题 · 自由辩坛 K 键开辩</span>
       <span class="chip"><b>50</b> 部古希腊典籍</span>
+      <span class="chip">二维学园主控台 → 三维学园</span>
       <span class="chip">AI 哲学辩论与咨询</span>
-      <span class="chip">第一人称 3D 探索</span>
-      <span class="chip">Godot 4.7 · Forward Plus</span>
+      <span class="chip">Godot 4.8 · Forward Plus</span>
     </div>
   </div>
 </section>
@@ -55,7 +55,7 @@
     <div>
       <div class="eyebrow">THE ACADEMY</div>
       <h2>在柏拉图学园，<br>与两千年前的智者对谈</h2>
-      <p>《理想之城》以古希腊柏拉图学园为舞台，依真实空间布局重建了回廊、大厅、庭院、图书馆与阶梯教室，并延伸至周边的泉水、树林与山岩。你将以第一人称视角扮演一位初到学园的旅者，循着「探索—收集—思辨」的循环，拼凑出这座学园的历史全貌。</p>
+      <p>《理想之城》以古希腊柏拉图学园为舞台：启动游戏先抵达全屏古希腊风格的二维「学园主控台」，点击最醒目的金色入口，经加载页过渡后步入按需加载的三维学园。世界依真实空间布局重建了回廊、大厅、庭院、图书馆与阶梯教室，并延伸至周边的泉水、树林与山岩。你将以第一人称视角扮演一位初到学园的旅者，循着「探索—收集—思辨」的循环，拼凑出这座学园的历史全貌。</p>
       <p>这里没有强制的线性剧情：踏足新的区域、拾起一件古物、读懂一段铭文、赢下一场辩论，都会推动知识图谱与旅程手记徐徐展开。AI 驱动的 NPC 会在哲学辩论中检验你的逻辑与学识，而书籍与铭文则把古希腊的对话录与格言带到眼前。</p>
       <ul class="check-list">
         <li>依柏拉图学园真实布局重建的核心建筑与自然环境</li>
@@ -71,6 +71,35 @@
       <img src="Assets/images/scene-agora.webp" alt="市集中的哲学辩谈 · 氛围概念图" loading="lazy">
       <figcaption>市集辩谈 · 古希腊时代氛围概念图</figcaption>
     </figure>
+  </div>
+</section>
+
+
+<section class="block alt" id="shell">
+  <div class="wrap split rev">
+    <figure class="card" style="margin:0;display:flex;flex-direction:column;gap:4px;justify-content:center">
+      <div class="eyebrow" style="margin-bottom:6px">DUAL-STATE SHELL</div>
+      <div class="ledger-row"><span class="k">01</span><div><h4>学园主控台（Home）</h4><p>启动即见的二维常驻主场景：全屏古希腊背景、金色三维入口、六宫格快捷入口、学园资讯与进度速览。</p></div></div>
+      <div class="ledger-row"><span class="k">02</span><div><h4>加载页面</h4><p>点击「踏入三维学园」后显示全屏加载页，线程加载并实时呈现进度与阶段文案；失败可重试或返回主控台。</p></div></div>
+      <div class="ledger-row"><span class="k">03</span><div><h4>三维学园</h4><p>资源就绪后切入第一人称探索并捕获鼠标，右上角常驻「返回主控台 [Q]」按钮；按 Q 返回并卸载世界。</p></div></div>
+      <div class="ledger-row"><span class="k">04</span><div><h4>自由辩坛</h4><p>主控台快捷入口或 K 键随时打开，全部辩题、难度、身份与 AI 对手自由搭配，复用辩论厅与四维评判。</p></div></div>
+    </figure>
+    <div>
+      <div class="eyebrow">THE CONSOLE · 双态入口</div>
+      <h2>启动，先回到学园主控台</h2>
+      <p>《理想之城》把二维「学园主控台」设为游戏主场景，三维学园作为按需加载的子世界：主控台以全屏古希腊学园插画铺底，左侧是今日寄语与快捷入口，右侧顶部是与众不同的金色【踏入三维学园】入口。</p>
+      <p>点击入口后先进入全屏加载页面，等到三维学园资源加载完成再淡出切入；探索途中可随时按 Q 或点击右上角按钮返回主控台。三维学园返回时会被卸载，下次进入重新加载，让二维主界面始终保持轻快。</p>
+      <ul class="check-list">
+        <li>启动即见全屏二维学园主控台，鼠标可见、背景不透明</li>
+        <li>金色三维入口经加载页线程加载，完成后再进入三维学园</li>
+        <li>三维世界内按 Q 或点击右上角「返回主控台」随时往返</li>
+        <li>新版夜色学园旅行者手记：章节侧栏 + 五页内容，返回后鼠标仍可见</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn sm" href="Pages/features.html#shell">查看主控台与加载流程</a>
+        <a class="btn ghost sm" href="Pages/features.html#controls">查看基础操作</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -98,7 +127,7 @@
       <div class="card">
         <div class="ico"><svg class="i"><use href="#i-chat"></use></svg></div>
         <h3>哲学辩论 · 核心</h3>
-        <p>走进辩坛，与 AI 扮演的苏格拉底、格劳孔、色拉叙马霍斯等 7 位对话录人物逐轮交锋。7 道辩题全部取自《理想国》《会饮篇》《申辩篇》；三档难度（5 / 8 / 12 回合），AI 对手逐轮引用原始文本立论，AI 法官从「逻辑 / 文献 / 角色 / 修辞」四个维度评判胜负，结果推进任务与成就。</p>
+        <p>走进辩坛，或从学园主控台 / 按 K 进入自由辩坛，与 AI 扮演的苏格拉底、格劳孔、色拉叙马霍斯等 7 位对话录人物逐轮交锋。7 道辩题全部取自《理想国》《会饮篇》《申辩篇》；三档难度（5 / 8 / 12 回合），AI 对手逐轮引用原始文本立论，AI 法官从「逻辑 / 文献 / 角色 / 修辞」四个维度评判胜负，结果推进任务与成就。</p>
         <div class="card-foot"><a class="btn ghost sm" href="Pages/features.html#debate">查看辩论玩法</a></div>
       </div>
       <div class="card">
@@ -110,9 +139,14 @@
     </div>
     <div class="grid c3" style="margin-top:18px">
       <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-chat"></use></svg></div>
+        <h3>自由辩坛</h3>
+        <p>按 K 或主控台入口随时开辩：自由选择全部 7 道辩题、难度、身份与 AI 对手。</p>
+      </div>
+      <div class="card">
         <div class="ico"><svg class="i"><use href="#i-compass"></use></svg></div>
         <h3>学园探索</h3>
-        <p>第一人称漫游学园与图书馆，踏入新区域自动解锁。</p>
+        <p>从学园主控台金色入口经加载页踏入三维学园，踏入新区域自动解锁。</p>
       </div>
       <div class="card">
         <div class="ico"><svg class="i"><use href="#i-amphora"></use></svg></div>
@@ -132,7 +166,7 @@
       <div class="card">
         <div class="ico"><svg class="i"><use href="#i-journal"></use></svg></div>
         <h3>旅行者手记</h3>
-        <p>按 J 查看古物、铭文、旅程、成就与进度。</p>
+        <p>按 J 打开夜色学园风格手记：章节侧栏切换古物、铭文、旅程、成就与进度。</p>
       </div>
       <div class="card">
         <div class="ico"><svg class="i"><use href="#i-sparkles"></use></svg></div>
@@ -148,7 +182,7 @@
     <div class="sec-head">
       <div class="eyebrow">CORE I · 辩坛</div>
       <h2>以柏拉图对话录为题的哲学辩论</h2>
-      <p>走进场景中的辩坛触发区，与 AI 扮演的对话录人物逐轮交锋。评判由 AI 法官从「逻辑 / 文献 / 角色 / 修辞」四个维度展开，胜负会推进任务与成就。</p>
+      <p>走进三维学园中的辩坛触发区，或随时从学园主控台快捷入口与 K 键进入「自由辩坛」，与 AI 扮演的对话录人物逐轮交锋。评判由 AI 法官从「逻辑 / 文献 / 角色 / 修辞」四个维度展开，胜负会推进任务与成就。</p>
     </div>
     <div class="topics">
       <article class="topic">
@@ -248,7 +282,9 @@
       <div class="keyitem"><span class="keys"><span class="kbd">Space</span></span><span class="txt">跳跃<small>需站在地面</small></span></div>
       <div class="keyitem"><span class="keys"><span class="kbd">E</span></span><span class="txt">交互<small>古物 · 书籍 · 锚点 · 辩坛</small></span></div>
       <div class="keyitem"><span class="keys"><span class="kbd">B</span></span><span class="txt">冥想<small>进入 / 退出静观</small></span></div>
-      <div class="keyitem"><span class="keys"><span class="kbd">J</span></span><span class="txt">旅行者手记<small>古物 · 铭文 · 旅程 · 成就</small></span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">J</span></span><span class="txt">旅行者手记<small>古物 · 铭文 · 旅程 · 成就 · 进度</small></span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">K</span></span><span class="txt">自由辩坛<small>全部辩题自由开辩</small></span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">Q</span></span><span class="txt">返回学园主控台<small>主控台内关闭子面板</small></span></div>
       <div class="keyitem"><span class="keys"><span class="kbd">L</span></span><span class="txt">任务面板<small>进行中 / 已完成</small></span></div>
       <div class="keyitem"><span class="keys"><span class="kbd">M</span></span><span class="txt">全屏地图<small>区域标记 · 锚点传送</small></span></div>
       <div class="keyitem"><span class="keys"><span class="kbd">G</span></span><span class="txt">游戏咨询<small>说明书 · AI 问答</small></span></div>
@@ -264,13 +300,13 @@
     <div class="sec-head">
       <div class="eyebrow">ENGINE &amp; AI</div>
       <h2>技术与 AI 架构</h2>
-      <p>基于 Godot 4.7 与 Forward Plus 构建，从地形流式加载到三源降级的 Bot 智能体，支撑一个可离线运行的古希腊世界。</p>
+      <p>基于 Godot 4.8 与 Forward Plus 构建：二维学园主控台负责启动与各玩法入口，三维学园线程加载、按需进出，并由三源降级的 Bot 智能体支撑一个可离线运行的古希腊世界。</p>
     </div>
     <div class="grid c4">
       <div class="card">
         <div class="ico"><svg class="i"><use href="#i-chip"></use></svg></div>
-        <h3>Godot 4.7 · Forward Plus</h3>
-        <p>前向渲染管线搭配 sky_3d 程序化天空，支持昼夜循环参数；喷泉与水面使用自定义着色器，环境雾气由 GPU 粒子模拟。</p>
+        <h3>Godot 4.8 · Forward Plus</h3>
+        <p>前向渲染管线搭配 sky_3d 程序化天空，支持昼夜循环参数；喷泉与水面使用自定义着色器，环境雾气由 GPU 粒子模拟。二维主控台与加载页均基于 Godot 原生 Control / CanvasLayer 构建。</p>
       </div>
       <div class="card">
         <div class="ico"><svg class="i"><use href="#i-layers"></use></svg></div>
@@ -285,7 +321,7 @@
       <div class="card">
         <div class="ico"><svg class="i"><use href="#i-cube"></use></svg></div>
         <h3>事件驱动架构</h3>
-        <p>约 20 个 Autoload 单例分工协作：区域解锁、古物拾取、铭文释读、冥想与辩论等事件经信号驱动任务系统与成就系统。</p>
+        <p>17 个 Autoload 单例分工协作，AppMain 管理二维主控台与按需加载的三维学园；区域解锁、古物拾取、铭文释读、冥想与辩论等事件经信号驱动任务系统与成就系统。</p>
       </div>
     </div>
   </div>
@@ -316,7 +352,7 @@
           <span class="logo-cn">理想之城</span>
           <span class="logo-gr">ΠΟΛΙΤΕΙΑ</span>
         </a>
-        <p>《理想之城》是一款以柏拉图学园为舞台的古希腊哲学题材第一人称 3D 探索游戏。在「探索 · 收集 · 思辨」的循环中，与两千年前的智者对谈。</p>
+        <p>《理想之城》是一款以柏拉图学园为舞台的古希腊哲学题材游戏：从全屏二维「学园主控台」踏入三维学园，在「探索 · 收集 · 思辨」的循环中与两千年前的智者对谈。</p>
       </div>
       <div class="foot-col">
         <h5>站内导航</h5>
@@ -328,7 +364,7 @@
       </div>
       <div class="foot-col">
         <h5>当前版本</h5>
-        <p class="foot-txt">开发中 · 已开放柏拉图学园与学院图书馆场景，周边自然环境与更多内容正在搭建中。<br>引擎：Godot 4.7 · Forward Plus</p>
+        <p class="foot-txt">开发中 · 已开放学园主控台、柏拉图学园与学院图书馆场景，周边自然环境与更多内容正在搭建中。<br>引擎：Godot 4.8 · Forward Plus</p>
       </div>
     </div>
     <div class="foot-bottom">

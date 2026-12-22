@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>玩法特色 · 理想之城 ΠΟΛΙΤΕΙΑ</title>
-  <meta name="description" content="《理想之城》玩法特色：以哲学辩论与古希腊文献阅读为核心——七道柏拉图对话录辩题、七位辩坛人物、五十部馆藏典籍与阅读器；另有探索、收集、冥想、任务与成就的简要说明。">
+  <meta name="description" content="《理想之城》玩法特色：以哲学辩论（含自由辩坛 K 键随时开辩）与古希腊文献阅读为核心——七道柏拉图对话录辩题、七位辩坛人物、五十部馆藏典籍与阅读器；另有学园主控台、三维学园加载切换、探索、收集、冥想、任务与成就的简要说明。">
   <link rel="icon" type="image/svg+xml" href="../Assets/images/favicon.svg">
   <link rel="stylesheet" href="../Assets/css/main.css">
 </head>
@@ -43,6 +43,7 @@
     <a href="#library">文献阅读</a>
     <a href="#debate-topics">哲学辩题</a>
     <a href="#debaters">辩坛人物</a>
+    <a href="#shell">学园主控台</a>
     <a href="#gameplay">其他玩法</a>
     <a href="#controls">基础操作</a>
     <a href="#panels">界面面板</a>
@@ -57,15 +58,16 @@
     <div class="sec-head">
       <div class="eyebrow">CORE I · 哲学辩论</div>
       <h2>哲学辩论：与先哲逐轮交锋</h2>
-      <p>走进 3D 世界中的辩论触发区开始一场辩论：你与 AI 对手围绕辩题依次发言，AI 会引用原始哲学文本（如柏拉图《理想国》原文）作为论据，最终由 AI 法官评判胜负。</p>
+      <p>走进 3D 世界中的辩论触发区开始一场辩论，或随时从二维学园主控台快捷入口与 K 键进入「自由辩坛」：你与 AI 对手围绕辩题依次发言，AI 会引用原始哲学文本（如柏拉图《理想国》原文）作为论据，最终由 AI 法官评判胜负。</p>
     </div>
     <div class="split">
       <div>
-        <p>辩论是《理想之城》的核心思辨玩法。每场辩论由 DebateSession 状态机驱动，依次经历「等待玩家发言 → AI 思考回复 → 下一轮」的交替，达到预设回合数后进入自动评判，最终给出胜 / 负 / 平的结果页，并可选择再辩或退出。</p>
+        <p>辩论是《理想之城》的核心思辨玩法。每场辩论由 DebateSession 状态机驱动，依次经历「等待玩家发言 → AI 思考回复 → 下一轮」的交替，达到预设回合数后进入自动评判，最终给出胜 / 负 / 平的结果页，并可选择再辩或退出。除三维世界中的辩论触发区外，主控台与 K 键打开的自由辩坛可自由选择全部 7 道辩题、三档难度、玩家身份与 AI 对手，并复用同一套辩论核心与辩论厅。</p>
         <p>七道辩题全部取自柏拉图对话录——《理想国》《会饮篇》《申辩篇》；七位对话录人物由 AI 智能体（DebateAgent）扮演，各有身份、立场与言辞风格。你的立论会被 AI 法官从逻辑、文献、角色、修辞四个维度逐项审阅。</p>
         <p>辩论结果会通过事件通知 TaskManager 与 AchievementSystem：完成第一场辩论、累计三场并至少获胜一次，都会推进「辩者之路」的任务与成就进度。</p>
         <ul class="check-list">
           <li>7 道辩题、7 位 AI 辩手，逐轮交锋直至自动评判</li>
+          <li>自由辩坛：按 K 或主控台入口，自由搭配辩题、难度、身份与对手</li>
           <li>三档难度：EASY 5 回合 / NORMAL 8 回合 / HARD 12 回合</li>
           <li>AI 对手逐轮独立推理并引用原文库，离线也有内置回复</li>
           <li>AI 法官四维评分（0–100）并判定胜方、输出评语</li>
@@ -90,9 +92,9 @@
       </div>
       <div class="card">
         <div class="ico"><svg class="i"><use href="#i-chat"></use></svg></div>
-        <h3>双模式呈现</h3>
-        <p>HUD 覆盖层用于场景中的 NPC 辩论；全屏辩论厅用于正式辩坛交锋。</p>
-        <div class="extra">界面含对手头像、打字机式对话记录、输入框与发送按钮、回合数、待评判状态、自动评判按钮与结果页（再辩 / 退出）。</div>
+        <h3>进入方式</h3>
+        <p>三维场景中的辩论触发区与二维自由辩坛（K 键 / 主控台入口）共用辩论厅与状态机；HUD 覆盖层用于场景中的 NPC 辩论。</p>
+        <div class="extra">辩论厅含对手头像、打字机式对话记录、输入框与发送按钮、回合数、待评判状态、自动评判按钮与结果页（再辩 / 退出）；自由辩坛中可按 K 返回辩题选择页或收起，并可叠加打开 AI 设置。</div>
       </div>
       <div class="card">
         <div class="ico"><svg class="i"><use href="#i-feather"></use></svg></div>
@@ -111,7 +113,42 @@
     <div class="callout" style="margin-top:24px">
       「苏格拉底，你们这些人互相吹捧、让来让去，究竟要绕到什么时候？你要是真想知道正义是什么，就别光会提问、驳倒别人来挣面子。说吧，苏格拉底——你认为正义是什么？」<br>—— 色拉叙马霍斯的开场诘问 ·《理想国》第一卷辩题
     </div>
-    <p class="note" style="margin-top:14px">模型配置：在设置面板（T）→ 游戏配置中可调整 LLM 服务商、接口地址、模型名、密钥、超时、温度与「强制离线模式」；API 密钥优先级为运行时注入 &gt; 定义资源 &gt; 环境变量，且不会写入日志。</p>
+    <p class="note" style="margin-top:14px">模型配置：在设置面板（T）→ 游戏配置中可调整 LLM 服务商、接口地址、模型名、密钥、超时、温度与「强制离线模式」（自由辩坛内也可叠加打开 AI 设置）；API 密钥优先级为运行时注入 &gt; 定义资源 &gt; 环境变量，且不会写入日志。</p>
+  </div>
+</section>
+
+
+<!-- ==================== 学园主控台与双态切换 ==================== -->
+<section class="block" id="shell">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">HOME · 学园主控台与加载流程</div>
+      <h2>启动先见主控台，再从金色入口踏入三维学园</h2>
+      <p>游戏入口已改为二维「学园主控台」：全屏古希腊背景、快捷面板入口与醒目的三维世界入口。三维学园按需线程加载，经全屏加载页过渡，可随时返回主控台。</p>
+    </div>
+    <div class="grid c3">
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-compass"></use></svg></div>
+        <h3>学园主控台（Home）</h3>
+        <p>启动即进入的常驻二维主场景，以全屏古希腊学园暮色背景铺底（不透明）。左侧为今日寄语、快捷入口与进度概览；右侧顶部是金色高亮的【踏入三维学园】入口，下方为学园资讯与四项数据速览。</p>
+        <div class="extra">左侧六宫格快捷入口：游戏咨询 G、自由辩坛 K、任务 L、旅行者手记 J、设置 T、藏书阁 H。</div>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-layers"></use></svg></div>
+        <h3>加载页面</h3>
+        <p>点击三维入口后先进入全屏加载页：程序化绘制的夜色神庙与柱廊、雅典学院徽记、进度条、阶段提示与格言。三维世界资源在后台线程加载，至少停留约 0.75 秒以保持过渡节奏。</p>
+        <div class="extra">加载失败会显示错误原因与「重新尝试 / 返回主控台」按钮；返回主控台时也会显示收起提示加载页。</div>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-sun"></use></svg></div>
+        <h3>三维探索与返回</h3>
+        <p>资源就绪后加载页淡出、进入三维学园并捕获鼠标；右上角常驻「返回主控台 [Q]」按钮。按 Q 或点击按钮即可返回，三维世界会被卸载，下次进入时重新加载。</p>
+        <div class="extra">离开三维前自动关闭地图、读书界面与二维面板；返回主控台后鼠标保持可见。界面架构：AppMain 主场景 + 17 个 Autoload 单例。</div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:22px">
+      <b>新版旅行者手记</b>：改为夜色学园墨金风格，左侧章节侧栏（古物 / 铭文 / 旅程 / 成就 / 进度）+ 右侧内容面板，古物卡片支持全屏三维端详；从主控台进入手记再返回时，鼠标不再被自动隐藏。
+    </div>
   </div>
 </section>
 
@@ -428,7 +465,7 @@
       <div class="card">
         <div class="ico"><svg class="i"><use href="#i-compass"></use></svg></div>
         <h3>学园探索</h3>
-        <p>第一人称漫游柏拉图学园与学院图书馆，踏入新区域自动解锁并写入旅程手记。</p>
+        <p>从学园主控台金色入口经加载页踏入三维学园，第一人称漫游柏拉图学园与学院图书馆，踏入新区域自动解锁并写入旅程手记。</p>
       </div>
       <div class="card">
         <div class="ico"><svg class="i"><use href="#i-amphora"></use></svg></div>
@@ -454,6 +491,7 @@
         <div class="ico"><svg class="i"><use href="#i-crown"></use></svg></div>
         <h3>成就与任务</h3>
         <p>20 个引导任务与 9 项成就，把探索、收集、辩论与阅读串成一条成长路径。</p>
+        <div class="extra">旅行者手记（J）改版为章节侧栏 + 五页内容：古物四列卡片网格、铭文、旅程、成就分类与进度条。</div>
       </div>
     </div>
   </div>
@@ -465,7 +503,7 @@
     <div class="sec-head">
       <div class="eyebrow">CONTROLS</div>
       <h2>基础操作</h2>
-      <p>WASD 漫游学园，E 键与万物交互，其余面板一触即达。</p>
+      <p>主控台与三维学园自由切换：启动即见学园主控台，点击金色入口经加载页进入三维；WASD 漫游学园，E 键与万物交互，Q 返回主控台，K 随时开辩。</p>
     </div>
     <div class="keyrow">
       <div class="keyitem"><span class="keys"><span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span></span><span class="txt">移动</span></div>
@@ -475,13 +513,15 @@
       <div class="keyitem"><span class="keys"><span class="kbd">E</span></span><span class="txt">交互</span></div>
       <div class="keyitem"><span class="keys"><span class="kbd">B</span></span><span class="txt">冥想</span></div>
       <div class="keyitem"><span class="keys"><span class="kbd">J</span></span><span class="txt">旅行者手记</span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">K</span></span><span class="txt">自由辩坛</span></div>
       <div class="keyitem"><span class="keys"><span class="kbd">L</span></span><span class="txt">任务面板</span></div>
       <div class="keyitem"><span class="keys"><span class="kbd">T</span></span><span class="txt">设置面板</span></div>
       <div class="keyitem"><span class="keys"><span class="kbd">M</span></span><span class="txt">全屏地图</span></div>
       <div class="keyitem"><span class="keys"><span class="kbd">G</span></span><span class="txt">游戏咨询</span></div>
-      <div class="keyitem"><span class="keys"><span class="kbd">Esc</span></span><span class="txt">关闭面板</span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">Q</span></span><span class="txt">返回学园主控台</span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">Esc</span></span><span class="txt">关闭面板 / 释放鼠标</span></div>
     </div>
-    <p class="note" style="margin-top:16px">移动基于镜头朝向；输入框聚焦时键盘动作会被 TypingManager 拦截；所有面板由 UIManager 统一管理，同一时间只打开一个。</p>
+    <p class="note" style="margin-top:16px">移动基于镜头朝向；输入框聚焦时键盘动作会被 TypingManager 拦截；所有面板由 UIManager 统一管理，同一时间只打开一个。主控台根模式下 Q 只关闭首页叠加的子面板，不会关闭主控台本身；三维世界中按 Q 或点击右上角「返回主控台 [Q]」按钮即触发返回。</p>
   </div>
 </section>
 
@@ -491,7 +531,7 @@
     <div class="sec-head">
       <div class="eyebrow">INTERFACE</div>
       <h2>界面面板</h2>
-      <p>八个功能入口覆盖阅读、辩论、手记、任务、地图、咨询与设置，此处只列用途。</p>
+      <p>启动即见的学园主控台，加上阅读、辩论（含自由辩坛）、手记、任务、地图、咨询与设置等面板，由 UIManager 统一管理，同一时间只打开一个。</p>
     </div>
     <div class="card" style="padding:6px 10px;overflow-x:auto">
       <table class="table">
@@ -499,11 +539,14 @@
           <tr><th>面板</th><th>按键</th><th>用途</th></tr>
         </thead>
         <tbody>
+          <tr><td>学园主控台（Home）</td><td>启动即见 / Q 返回</td><td>全屏古希腊 2D 背景；左侧今日寄语、快捷入口与进度概览，右侧顶部金色【踏入三维学园】主入口、学园资讯与数据速览。点击入口经加载页进入三维学园。</td></tr>
+          <tr><td>加载页面</td><td>自动</td><td>进入 / 离开三维学园时的全屏过渡：夜色神庙背景、进度条、阶段文案与格言；加载失败时可重新尝试或返回主控台。</td></tr>
           <tr><td>图书馆 / 阅读器</td><td>E</td><td>靠近书籍按 E 取书阅读；左侧返回 / 目录 / 上一章 / 下一章 / 书签，右侧正文，进度自动保存。</td></tr>
-          <tr><td>辩论界面</td><td>E</td><td>进入辩论触发区开始辩论；对手头像、对话记录、输入框、回合数、评判按钮与结果页。</td></tr>
-          <tr><td>旅行者手记</td><td>J</td><td>古物、铭文、旅程、成就、进度五个标签页，已收集古物可全屏三维查看。</td></tr>
+          <tr><td>辩论界面</td><td>E / K</td><td>三维辩论触发区或自由辩坛进入；对手头像、对话记录、输入框、回合数、评判按钮与结果页。</td></tr>
+          <tr><td>自由辩坛</td><td>K</td><td>先从辩题选择页自由选择全部 7 道辩题、难度、玩家身份与 AI 对手，再进入复用辩论厅；可叠加打开 AI 设置。</td></tr>
+          <tr><td>旅行者手记</td><td>J</td><td>夜色学园重制版：左侧章节侧栏（古物 / 铭文 / 旅程 / 成就 / 进度），右侧内容页；古物四列卡片可全屏三维端详，成就按分类双栏展示，进度页含完成度进度条。从主控台返回后鼠标保持可见。</td></tr>
           <tr><td>任务面板</td><td>L</td><td>按进行中 / 已完成筛选任务，查看描述、目标与前置 / 互斥关系。</td></tr>
-          <tr><td>设置面板</td><td>T</td><td>个人空间、游戏配置（LLM 服务商 / 模型 / 密钥 / 强制离线）、游戏资源重置、音量与全屏偏好。</td></tr>
+          <tr><td>设置面板</td><td>T</td><td>个人空间、游戏配置（LLM 服务商 / 模型 / 密钥 / 强制离线）、游戏资源重置（重载后回到学园主控台）、音量与全屏偏好。</td></tr>
           <tr><td>全屏地图</td><td>M</td><td>可拖动的学园全图：玩家朝向、区域标记、锚点详情与传送。</td></tr>
           <tr><td>小地图</td><td>—</td><td>右下角圆形小地图，显示玩家朝向与周边标记，可展开为全屏地图。</td></tr>
           <tr><td>游戏咨询</td><td>G</td><td>说明书模式浏览玩法与项目说明；AI 咨询模式由 ConsultAgent 直接回答游戏问题。</td></tr>
@@ -546,18 +589,18 @@
     <div class="sec-head">
       <div class="eyebrow">ARCHITECTURE &amp; AI</div>
       <h2>技术架构</h2>
-      <p>基于 Godot 4.7 与 Forward Plus，事件驱动信号与可降级的 AI Bot 智能体，支撑辩论与阅读两大核心体验。</p>
+      <p>基于 Godot 4.8 与 Forward Plus：二维学园主控台作为启动主场景，三维学园按需线程加载；事件驱动信号与可降级的 AI Bot 智能体支撑辩论与阅读两大核心体验。</p>
     </div>
     <div class="grid c4">
       <div class="card">
         <div class="ico"><svg class="i"><use href="#i-chip"></use></svg></div>
         <h3>引擎与渲染</h3>
-        <p>Godot 4.7 · Forward Plus；Terrain3D 地形分块流式加载、sky_3d 程序化天空、Noesis GUI 与自定义水面 / 雾气着色器。</p>
+        <p>Godot 4.8 · Forward Plus；启动进入二维学园主控台，三维学园由 AppMain 线程加载并经全屏加载页过渡；Terrain3D 地形分块流式加载、sky_3d 程序化天空、Godot 原生 Control / CanvasLayer 界面与自定义水面 / 雾气着色器。</p>
       </div>
       <div class="card">
         <div class="ico"><svg class="i"><use href="#i-cube"></use></svg></div>
         <h3>分层与事件</h3>
-        <p>7 层职责划分与约 20 个 Autoload 单例；区域、古物、辩论等事件经信号驱动任务与成就判定，静态数据位于 Resource/Data，进度存于 user:// 的 .cfg。</p>
+        <p>7 层职责划分、17 个 Autoload 单例与 AppMain 双态入口；区域、古物、辩论等事件经信号驱动任务与成就判定，静态数据位于 Resource/Data（玩法说明书与文件说明可直接在「资源编辑器」浏览），进度存于 user:// 的 .cfg。</p>
       </div>
       <div class="card">
         <div class="ico"><svg class="i"><use href="#i-sparkles"></use></svg></div>
@@ -598,7 +641,7 @@
           <span class="logo-cn">理想之城</span>
           <span class="logo-gr">ΠΟΛΙΤΕΙΑ</span>
         </a>
-        <p>《理想之城》是一款以柏拉图学园为舞台的古希腊哲学题材第一人称 3D 探索游戏。在「探索 · 收集 · 思辨」的循环中，与两千年前的智者对谈。</p>
+        <p>《理想之城》是一款以柏拉图学园为舞台的古希腊哲学题材游戏：从全屏二维「学园主控台」踏入三维学园，在「探索 · 收集 · 思辨」的循环中与两千年前的智者对谈。</p>
       </div>
       <div class="foot-col">
         <h5>站内导航</h5>
@@ -610,7 +653,7 @@
       </div>
       <div class="foot-col">
         <h5>当前版本</h5>
-        <p class="foot-txt">开发中 · 已开放柏拉图学园与学院图书馆场景，周边自然环境与更多内容正在搭建中。<br>引擎：Godot 4.7 · Forward Plus</p>
+        <p class="foot-txt">开发中 · 已开放学园主控台、柏拉图学园与学院图书馆场景，周边自然环境与更多内容正在搭建中。<br>引擎：Godot 4.8 · Forward Plus</p>
       </div>
     </div>
     <div class="foot-bottom">

@@ -3,32 +3,32 @@
     {
       "id": "game_content",
       "title": "游戏内容",
-      "summary": "完整说明《理想之城》的游戏背景、基础操作、界面功能、特色玩法、架构分层与依赖关系。",
+      "summary": "完整说明《理想之城》的游戏背景、基础操作、界面功能、特色玩法、双态入口与加载流程、架构分层与依赖关系。",
       "children": [
         {
           "title": "游戏背景与世界观",
-          "summary": "《理想之城》是一款古希腊学院哲学题材的第一人称 3D 探索游戏，融合开放世界收集、辩论与阅读。玩家扮演一位初到柏拉图学园的旅者，在学院与周边自然环境中探索，收集古物与铭文，发掘学园的历史秘密，并通过哲学辩论与 AI 对话推进剧情。游戏场景基于柏拉图学园（Academy of Plato）的真实空间布局重建，包含走廊、大厅、庭院、图书馆、阶梯教室等核心建筑，以及周边的泉水、树林、山岩等自然环境。",
+          "summary": "《理想之城》是一款古希腊学院哲学题材的 3D 探索游戏，融合开放世界收集、哲学辩论、古典文献阅读与旅行者手记。启动后先进入二维『学园主控台』（Home），再从醒目的入口踏入三维学园，可随时返回主控台；玩家扮演初到柏拉图学园的旅者，在学院与周边自然环境中探索，收集古物与铭文，发掘学园的历史秘密，并通过哲学辩论与 AI 对话推进剧情。游戏场景基于柏拉图学园（Academy of Plato）的真实空间布局重建，包含走廊、大厅、庭院、图书馆、阶梯教室等核心建筑，以及周边的泉水、树林、山岩等自然环境。",
           "children": [
             {
               "title": "世界观设定",
-              "content": "游戏以古希腊理想城邦为背景，聚焦于柏拉图学园这一全希腊的哲学与科学中心。学园中散布着大量承载历史记忆的古物与铭文碎片，玩家通过收集与释读逐步拼凑学园的全貌。AI 驱动的 NPC 可以在哲学辩论中检验玩家的逻辑与学识。整个体验以「探索—收集—思辨」为循环，没有强制线性剧情，玩家通过自己的选择与行动推进知识图谱的展开。",
+              "content": "游戏以古希腊理想城邦为背景，聚焦于柏拉图学园这一全希腊的哲学与科学中心。学园中散布着大量承载历史记忆的古物与铭文碎片，玩家通过收集与释读逐步拼凑学园的全貌。AI 驱动的 NPC 可以在哲学辩论中检验玩家的逻辑与学识。整个体验以「探索—收集—思辨」为循环，没有强制线性剧情；二维『学园主控台』负责汇总旅程概览、文献与各玩法入口，三维学园承载实际的探索与触发。",
               "extra": "当前版本仅包含学院院落（Platonas academy）场景，周边自然环境尚在搭建中；世界观深度和剧情事件会随版本迭代逐步丰富。"
             },
             {
               "title": "技术栈概述",
-              "content": "基于 Godot 4.7 引擎，三维渲染采用 Forward Plus 模式；使用 Terrain3D 插件实现大范围地形分块流式加载；游戏采用 3D Z-up 世界坐标系，混合使用 3D Canvas 层与 Noesis GUI 系统实现用户界面；对话与 AI 部分通过自研的 Bot 系统对接大语言模型 API 或本地模型；项目内置 18 个第三方插件辅助开发与运行时功能。",
-              "extra": "引擎最低要求 Godot 4.2.2+，当前开发锁定 4.7 版本；部分插件（如 nobodywho 本地推理）为可选依赖，不会阻塞核心玩法。"
+              "content": "基于 Godot 4.8 引擎（项目 feature 锁定 4.8），三维渲染采用 Forward Plus 模式；采用『二维主控台 + 按需加载三维学园』双态架构，入口场景为 Scene/App/AppMain.tscn；使用 Terrain3D 插件实现大范围地形分块流式加载；界面使用 Godot 原生 Control / CanvasLayer / StyleBox 体系并统一为夜色学园墨金风格；对话与 AI 部分通过自研的 Bot 系统对接远程大语言模型 API、本地模型或内置资料检索；项目内置多个第三方插件辅助开发与运行时功能。",
+              "extra": "当前开发以 Godot 4.8 为准；部分插件（如 nobodywho 本地推理）为可选依赖，不会阻塞核心玩法。二维界面由 Godot 原生 UI 构建，未使用外部 GUI 系统。"
             },
             {
               "title": "架构分层",
-              "content": "项目按职责划分为 7 层：Global（全局逻辑与数据层）→ Character（角色组件）→ Environment（环境系统）→ UI（用户界面与交互）→ Resource（资源与数据）→ Scene（场景装配）→ Visual（画面表现）。其中 Global 层包含约 20 个 autoload 单例与多个静态管理器类，是游戏逻辑的核心中枢。",
-              "extra": "各层之间的通信主要经过 autoload 信号机制，避免直接引用导致的耦合。具体单例列表见「全局系统」模块。"
+              "content": "项目按职责划分为 7 层：Global（全局逻辑与数据层）→ Character（角色组件）→ Environment（环境系统）→ UI（用户界面与交互）→ Resource（资源与数据）→ Scene（场景装配）→ Visual（画面表现）。其中 Global 层包含 17 个 autoload 单例与多个静态管理器类，是游戏逻辑的核心中枢。应用入口现在位于 Scene/App/AppMain.tscn：它以二维主控台作为根场景，并将三维世界 main_world_scene.scn 作为可加载/卸载的『三维学园』子世界；UIManager 通过 bind_app_shell / bind_home_panel 接入外部首页并提供根首页模式。",
+              "extra": "各层之间的通信主要经过 autoload 信号机制，避免直接引用导致的耦合；主控台与三维世界通过 AppMain 的信号与加载流程协作。具体单例列表见「全局系统」模块。"
             }
           ]
         },
         {
           "title": "基础操作",
-          "summary": "角色移动、跳跃、视角控制与基础交互方式。",
+          "summary": "角色移动、跳跃、视角控制、交互方式，以及在二维主控台与三维学园之间切换的方法。",
           "children": [
             {
               "title": "移动",
@@ -53,18 +53,32 @@
               "action": "E 键",
               "content": "靠近可交互对象（古物、书籍、传送锚点、辩论触发区等）时屏幕会出现交互提示，按 E 键触发对应交互。部分特殊交互对象可能使用其他按键。",
               "extra": "交互范围由检测射线长度决定，具体值在 PlayerData.gd 或对应交互脚本中定义；交互时角色会被短暂锁定移动。当 LineEdit 或 TextEdit 处于焦点时，键盘动作会被 TypingManager 拦截，避免误触。"
+            },
+            {
+              "title": "主控台与三维学园切换",
+              "action": "首页『踏入三维学园』入口 / Q 键 / 右上角『返回主控台 [Q]』按钮",
+              "content": "启动游戏后先进入二维『学园主控台』（Home），鼠标可见。主控台右侧顶部有全屏最醒目的金色『踏入三维学园』入口，点击后切换到全屏加载页面；三维世界资源线程加载完成后自动进入三维学园并捕获鼠标。探索时可按 Q，或按 Esc 释放鼠标后点击右上角『返回主控台 [Q]』按钮返回主控台；返回时加载页面短暂提示，随后卸载三维世界、关闭在三维世界中打开的二维面板并恢复主控台与可见鼠标。",
+              "extra": "进入三维世界前主控台会隐藏并保留根模式；返回后恢复主控台。加载页面显示实时进度百分比与阶段提示，加载失败时可选择『重新尝试』或『返回主控台』。三维世界内鼠标默认被捕获，Esc 可释放/重新捕获；在二维主控台根模式下 Q 只关闭首页子面板（若存在），不会关闭主控台本身。每次进入三维学园都会重新线程加载世界，返回即卸载以释放资源。"
             }
           ]
         },
         {
           "title": "界面面板",
-          "summary": "游戏内各个功能面板的打开方式与用途说明。所有面板由 UIManager 统一管理，同一时间只能打开一个面板（单面板互斥锁）。",
+          "summary": "游戏内各个功能面板的打开方式与用途说明。所有面板由 UIManager 统一管理，同一时间只能打开一个面板（单面板互斥锁）。启动后为常驻的二维主控台，子页面可叠加在首页之上或全屏切换；三维世界中各面板与主控台共用同一把锁，返回主控台时会自动关闭已打开的二维面板。",
           "children": [
+            {
+              "title": "学园主控台（Home）",
+              "action": "启动即打开；在三维世界中按 Q 或点击右上角『返回主控台 [Q]』按钮返回",
+              "content": "游戏启动后的常驻二维主场景。整屏以古希腊学园神庙与暮色海景的 2D 背景图铺底（不透明），叠加夜色墨金 UI：顶部为『理想之城 · 学园主控台』标题与日期时间，左侧为今日寄语、馆藏/任务/辩题/AI 状态概览与继续研读卡片，以及六宫格快捷入口（游戏咨询 G、自由辩坛 K、任务 L、旅行者手记 J、设置 T、藏书阁 H）；右侧顶部是与其他按钮明显不同的金色发光【踏入三维学园】主入口，下方为可滚动的学园资讯与四项数据速览（馆藏典籍/任务进度/手记成就/探索收集）；底部显示按键提示与格言。点击三维入口后先进入加载页面，资源就绪后切入三维学园；从三维返回后主控台重新显示并刷新数据，鼠标保持可见。",
+              "extra": "由 res://UI/Home/Scenes/HomePanel.tscn 与 home_panel.gd 实现，位于 AppMain 的 HomeLayer（layer 146）。作为根场景常驻时启用根模式：隐藏关闭按钮、禁用 Esc 关闭，Q 仅关闭叠加子面板或无操作。面板点击快捷入口通过信号 open_target_requested 交给 UIManager.open_home_target 分发；三维入口通过 enter_world_requested 通知 AppMain。背景图位于 UI/Home/Assets/home_bg_greek.png。"
+            },
             {
               "title": "旅行者手记",
               "action": "J 键",
-              "content": "打开或关闭旅行者手记面板。手记包含五个标签页：古物（已发现与已收集的古物图鉴）、铭文（已释读的铭文全文）、旅程（已解锁区域的旅行记录）、成就（各分类成就列表与进度）、进度（古物/铭文/区域/成就的综合完成度统计与启阅/冥想次数）。已收集的古物支持点击进入全屏三维查看器近距离端详。",
-              "extra": "面板内容来自 CollectibleManager（古物）、InscriptionManager（铭文）、RegionManager（区域）、RecordManager（统计）以及 AchievementContent（成就），打开面板时会自动刷新数据。成就进度数据由 UIManager 管理的 AchievementSystem 提供。"
+              "content": [
+                "打开或关闭旅行者手记面板。新版采用夜色学园墨金风格：左侧为『章节』导航（古物/铭文/旅程/成就/进度五页，每个标签带序号、标题与副标题，底部有手记箴言卡），右侧为独立内容面板与页眉。古物页为四列卡片网格，显示图鉴图标、名称与收集状态，已收集卡片可点击进入全屏三维查看器近距离端详；铭文页展示已释读的希腊铭文与中文释义；旅程页展示已解锁区域的旅行记录；成就页左侧为分类按钮、右侧为两列成就卡片（隐藏成就未解锁前显示问号）；进度页汇总综合完成度、古物/铭文/区域/成就进度条与启阅/冥想次数。顶部有徽记、『今日手记』格言与『合上手记 ✕』按钮。"
+              ],
+              "extra": "界面由 journal_panel.gd 程序化构建，JournalPanel.tscn 仅保留根节点挂载脚本。面板数据来自 CollectibleManager（古物）、InscriptionManager（铭文）、RegionManager（区域）、RecordManager（统计）以及 AchievementContent（成就），每次打开与刷新时同步。打开时会保存进入前的鼠标模式，关闭后按保存值恢复（不再强制捕获隐藏鼠标），因此从主控台进入手记再返回时鼠标仍正常可见；该行为依赖 UIManager 的单面板锁、首页深度景深与返回流程。"
             },
             {
               "title": "任务面板",
@@ -76,7 +90,7 @@
               "title": "设置面板",
               "action": "T 键",
               "content": "打开或关闭设置面板。包含四个标签页：个人空间（昵称、生日信息编辑与保存）；游戏配置（LLM 服务商、接口地址、模型名、API 密钥、超时、温度等连接参数，以及强制离线模式开关）；游戏资源（日记记录重置、一键重置所有记录并重载场景）；个人偏好（音乐/场景/界面三条音量滑杆、界面音效开关、全屏切换）。",
-              "extra": "配置保存到 user://settings.cfg。音量控制三条独立总线（Music/Audio/UI）。LLM 配置由 BotManager 管理密钥优先级：运行时注入 > 定义资源 > 环境变量。API 密钥不会被记录在日志中。"
+              "extra": "配置保存到 user://settings.cfg。音量控制三条独立总线（Music/Audio/UI）。LLM 配置由 BotManager 管理密钥优先级：运行时注入 > 定义资源 > 环境变量。API 密钥不会被记录在日志中。『一键重置所有记录并重载场景』会调用 reload_current_scene 重载主场景 AppMain：回到二维学园主控台并开始新会话，若当时处于三维世界会卸载三维世界。"
             },
             {
               "title": "全屏地图",
@@ -106,7 +120,13 @@
               "title": "辩论界面",
               "action": "进入 3D 世界中的辩论触发区自动开启",
               "content": "当玩家进入辩论触发区域（DebateZone）后，屏幕弹出提示并按 E 键进入辩论。辩论界面有两种呈现模式：HUD 覆盖层模式（NPC 辩论）与全屏辩论厅模式（正式辩论）。界面包含对手头像、对话记录（带打字机效果）、输入框与发送按钮、回合数显示、待评判状态、自动评判按钮、结果页（胜/负/平）与再辩/退出选项。",
-              "extra": "辩论系统由 DebateSession 状态机驱动（IDLE→WAITING_PLAYER→AI_THINKING→WAITING_PLAYER→...→JUDGING→FINISHED），支持 EASY/NORMAL/HARD 三级难度。AI 回复通过 BotManager 获取辩论智能体（使用 BotAdapter.ask_raw()），LLM 不可用时自动降级到 MockRes 内置回复库。辩论结果会通知 TaskManager 推进任务与成就判定。"
+              "extra": "辩论系统由 DebateSession 状态机驱动（IDLE→WAITING_PLAYER→AI_THINKING→WAITING_PLAYER→...→JUDGING→FINISHED），支持 EASY/NORMAL/HARD 三级难度。AI 回复通过 BotManager 获取辩论智能体（使用 BotAdapter.ask_raw()），LLM 不可用时自动降级到 MockRes 内置回复库。辩论结果会通知 TaskManager 推进任务与成就判定。除三维触发区外，还可通过主控台或 K 键进入自由辩坛，复用同一套辩论核心与辩论厅界面。"
+            },
+            {
+              "title": "自由辩坛",
+              "action": "K 键（主控台『自由辩坛』入口同样进入）",
+              "content": "打开或关闭自由辩坛。进入后先显示辩题选择页，列出 Resource/Data/Debate/Topics 中收录的全部辩题（当前 7 道），可自由选择辩题、难度、玩家身份与 AI 对手，确认后进入复用的辩论厅开始辩论。辩论厅中再次按 K 可返回辩题选择页或触发收起流程，选择页按 K 关闭；辩论中可按界面上的设置入口叠加打开 AI 设置，关闭后回到辩论厅。",
+              "extra": "由 UI/Debate/Scripts/debate_free_hall.gd 与 DebateFreeHall.tscn 实现，位于 DebateLayer（layer 148），占用 PANEL_DEBATE 单面板锁。自由辩坛复用既有 DebateSession/辩论厅 UI 与辩题库，不依赖三维世界中的辩论触发区；主控台快捷卡片与全局 K 键共用同一起入口。"
             }
           ]
         },
@@ -137,8 +157,8 @@
             },
             {
               "title": "哲学辩论",
-              "content": "辩论是游戏的核心思辨玩法。触发辩论后，玩家与 AI 对手围绕给定辩题依次发言。AI 会引用原始哲学文本（如柏拉图《理想国》原文）作为论据来源。辩论在达到预设回合数后进入自动评判阶段，由 LLM 法官从逻辑、修辞、引证等维度打分并判定胜方。胜负结果会影响任务推进与成就解锁。",
-              "extra": "辩论系统支持三档难度（EASY 5 回合 / NORMAL 8 回合 / HARD 12 回合），影响 AI 回复质量与评判严格度。引用原文来自 debate_source_library.gd，缺原文的辩题会标注不可用。全局同一时间只允许一场辩论（由 DebateCore 互斥锁保证）。辩论配置（模型温度、最大 Token、强制离线等）在设置面板的游戏配置页中管理。"
+              "content": "辩论是游戏的核心思辨玩法。玩家可在三维世界进入辩论触发区开启剧情辩论，也可通过主控台快捷入口或按 K 进入自由辩坛，从全部辩题中选择辩题、难度、身份与 AI 对手进行独立辩论。辩论中玩家与 AI 对手围绕给定辩题依次发言，AI 会引用原始哲学文本（如柏拉图《理想国》原文）作为论据来源；达到预设回合数后进入自动评判阶段，由 LLM 法官从逻辑、修辞、引证等维度打分并判定胜方。胜负结果会影响任务推进与成就解锁。",
+              "extra": "辩论系统支持三档难度（EASY 5 回合 / NORMAL 8 回合 / HARD 12 回合），影响 AI 回复质量与评判严格度。引用原文来自 debate_source_library.gd，缺原文的辩题会标注不可用。全局同一时间只允许一场辩论（由 DebateCore 互斥锁保证）。辩论配置（模型温度、最大 Token、强制离线等）在设置面板的游戏配置页中管理，也可从自由辩坛内叠加打开 AI 设置。自由辩坛收录当前全部 7 道辩题，与三维触发区共用辩论厅与状态机。"
             },
             {
               "title": "书籍阅读",
@@ -159,12 +179,12 @@
         },
         {
           "title": "全局系统",
-          "summary": "项目核心架构与全局管理器（autoload / class_name）说明。所有 autoload 在项目启动时自动初始化，class_name 静态管理器在使用时按需加载。",
+          "summary": "项目核心架构、双态入口与加载流程、全局管理器（autoload / class_name）说明。所有 autoload 在项目启动时自动初始化，class_name 静态管理器在使用时按需加载。",
           "children": [
             {
               "title": "Autoload 单例",
-              "content": "项目注册了 20 个 autoload 单例：UIManager（UI 面板调度与互斥）、TaskManager（任务调度引擎）、RecordManager（手记与冥想计数，桥接成就）、BotManager（LLM 配置与智能体注册）、LibraryManager（图书馆索引与阅读记录）、BookInteractionManager（3D 书籍交互流程）、AudioManager（界面音效）、MeditationSystem（冥想全流程控制）、CollectibleManager（古物台账）、InscriptionManager（铭文台账）、RegionManager（区域解锁台账）、MapManager（地图生命周期与输入锁定）、TeleportManager（传送流程协调）、TypingManager（输入框拦截）、DialogueManager（对话系统）、PhantomCameraManager（虚拟相机系统）、MCPRuntimeServer（MCP 桥接服务）等。",
-              "extra": "部分单例之间存在信号依赖关系，启动顺序在 project.godot 中已固定。静态管理器（ChunkManager、RenderManager、MusicManager、SoundManager、DebateCore）无 autoload，导入 class_name 后直接使用。"
+              "content": "project.godot 中注册了 17 个 autoload 单例：PhantomCameraManager（虚拟相机）、BookInteractionManager（3D 书籍交互与阅读界面协调）、MCPRuntimeServer（MCP 桥接服务）、DialogueManager（对话系统）、AudioManager（界面音效）、MeditationSystem（冥想全流程）、CollectibleManager（古物台账）、InscriptionManager（铭文台账）、RegionManager（区域解锁台账）、UIManager（界面面板调度、互斥锁、首页栈与成就系统）、TeleportManager（传送流程协调）、MapManager（地图生命周期与输入锁定）、RecordManager（手记与冥想计数，桥接成就）、TaskManager（任务调度引擎）、BotManager（LLM 配置与智能体注册）、LibraryManager（图书馆索引与阅读记录）、TypingManager（输入框拦截）。",
+              "extra": "部分单例之间存在信号依赖关系，启动顺序在 project.godot 中已固定，AppMain 作为主场景加载时这些 autoload 已全部就绪。静态管理器（ChunkManager、RenderManager、MusicManager、SoundManager、DebateCore）无 autoload，导入 class_name 后直接使用。"
             },
             {
               "title": "数据持久化层级",
@@ -175,6 +195,11 @@
               "title": "事件驱动架构",
               "content": "游戏核心玩法围绕事件驱动架构构建：玩家的任何操作（移动、交互、收集、辩论等）都不是直接触发逻辑，而是触发对应管理器的信号，再由 TaskManager 与 AchievementSystem 监听信号进行任务进度推进与成就判定。主要信号包括：region_unlocked、relic_collected、inscription_discovered、meditation_finished、book_opened、map_opened、teleport_used、debate_finished/won/lost/draw、task_completed、achievement_unlocked 等。",
               "extra": "这种架构的好处是新增玩法时只需在对应管理器发出新信号，TaskManager 和 AchievementSystem 添加对应监听即可，无需修改既有逻辑。信号使用 Godot 内置信号机制。"
+            },
+            {
+              "title": "双态入口与加载流程",
+              "content": "project.godot 的 application/run/main_scene 指向 res://Scene/App/AppMain.tscn。AppMain 为 Node 根节点（process_mode=ALWAYS），子节点包括 WorldHost（承载三维世界的 Node，可暂停）、WorldHudLayer（CanvasLayer layer 145，WorldHud 右上角『返回主控台 [Q]』按钮）、HomeLayer（CanvasLayer layer 146，HomePanel 常驻二维主控台）与 LoadingLayer（CanvasLayer layer 200，LoadingScreen 全屏加载页）。启动时 AppMain 通过 UIManager.bind_app_shell(self) 与 bind_home_panel(HomePanel) 注册外壳并接管首页，设置首页根模式后调用 enter_home_root() 打开主控台，鼠标可见；此时三维世界尚未加载。点击首页【踏入三维学园】入口发出 enter_world_requested 信号，AppMain 调用 UIManager.leave_home_root_for_world() 收起主控台并显示不透明加载页，用 ResourceLoader.load_threaded_request 与 load_threaded_get_status/load_threaded_get 线程加载 main_world_scene.scn，同时每帧更新进度百分比与阶段提示；加载页至少展示 0.75 秒，资源就绪后实例化到 WorldHost，显示 WorldHud，淡出加载页并捕获鼠标进入三维世界。加载失败时显示错误原因以及『重新尝试』『返回主控台』按钮。三维世界中按 Q 或点击 WorldHud 按钮触发 AppMain.request_return_home()：显示返回提示加载页，先关闭地图与读书界面（若打开）再由 UIManager.close_all_panels_for_home() 关闭其他二维面板，随后从 WorldHost 移除并 queue_free 三维世界，再 enter_home_root() 恢复主控台与可见鼠标；再次进入会重新线程加载。",
+              "extra": "AppMain 对外的查询与控制接口：request_enter_world()、request_return_home()、is_in_home()、is_in_world()、is_transitioning()、get_mode_name()、get_home_panel/get_loading_screen/get_world_hud/get_world_root。UIManager 新增 bind_app_shell、bind_home_panel、enter_home_root、leave_home_root_for_world、close_all_panels_for_home，并保留内部后备 HomeLayer 供无 AppMain 的独立测试使用。根模式下 toggle_home()（Q 键）在首页打开时只关闭首页子面板、在三维或首页隐藏时委托 AppMain.request_return_home()。离线地图节点扫描器 map_node_scanner.gd 已固定扫描三维世界场景，避免因主场景改为二维 AppMain 而扫描落空。"
             }
           ]
         },
