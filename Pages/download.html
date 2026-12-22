@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>下载游戏 · 理想之城 ΠΟΛΙΤΕΙΑ</title>
+  <meta name="description" content="下载《理想之城》Godot 游戏：前往 GitHub Releases 获取最新游戏安装包，查看当前开发进度与运行环境说明，或预约上线通知。">
+  <link rel="icon" type="image/svg+xml" href="../Assets/images/favicon.svg">
+  <link rel="stylesheet" href="../Assets/css/main.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="理想之城 首页">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5L12 4l9 4.5"/><path d="M5 8.5h14"/><path d="M6.5 8.5v8M10 8.5v8M14 8.5v8M17.5 8.5v8"/><path d="M4 16.5h16"/><path d="M3 20h18"/></svg></span>
+      <span class="logo-cn">理想之城</span>
+      <span class="logo-gr">ΠΟΛΙΤΕΙΑ</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="展开导航" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="../index.html">首页</a>
+      <a href="features.html">玩法特色</a>
+      <a href="gallery.html">画面展示</a>
+      <a href="download.html">下载游戏</a>
+      <a href="editor.html">资源编辑器</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero small">
+  <div class="hero-bg" style="background-image:url('../Assets/images/scene-temple.webp')"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-greek reveal">DOWNLOAD · GITHUB RELEASES</div>
+    <h1 class="reveal">下载游戏</h1>
+    <p class="hero-tag reveal">《理想之城》的 Godot 游戏安装包托管在 GitHub Releases。点击下方「下载游戏」按钮前往发布页获取最新版本，也可以留下邮箱预约上线通知。</p>
+  </div>
+</section>
+
+<section class="block" id="download">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow">GET THE GAME</div>
+      <h2>下载《理想之城》Godot 游戏</h2>
+      <p>游戏基于 Godot 4.7 导出并发布在 GitHub Releases。点击按钮打开仓库发布页，选择最新版本中对应系统的安装包下载即可。</p>
+    </div>
+    <div class="cta-band">
+      <div>
+        <div class="eyebrow">GITHUB RELEASES</div>
+        <h2>获取最新游戏安装包</h2>
+        <p>发布页会列出各平台压缩包与版本说明；若页面暂时没有 Release，说明安装包尚未上传。</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn" href="https://github.com/Chrontas/-/releases" target="_blank" rel="noopener">下载游戏 <svg class="i"><use href="#i-arrow"></use></svg></a>
+        <a class="btn ghost" href="https://github.com/Chrontas/-" target="_blank" rel="noopener">查看 GitHub 仓库</a>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:22px">
+      <b>下载说明</b>：点击「下载游戏」会打开 GitHub Releases 发布页，在最新版本的 <b>Assets</b> 中下载对应系统的压缩包，解压后运行游戏可执行文件即可。游戏当前包含柏拉图学园与学院图书馆场景；详细运行要求见下方「运行环境与数据说明」。
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="reserve">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="eyebrow">NOTIFY ME</div>
+        <h2>预约上线通知</h2>
+        <p>留下邮箱，当游戏开放试玩或正式上线时，我们会第一时间通知你。</p>
+        <form id="reserveForm" class="reserve-form" novalidate>
+          <label for="reserveEmail" class="note" style="position:absolute;left:-9999px">邮箱地址</label>
+          <input id="reserveEmail" type="email" name="email" placeholder="name@example.com" autocomplete="email" required>
+          <button class="btn" type="submit">预约通知 <svg class="i"><use href="#i-arrow"></use></svg></button>
+        </form>
+        <div id="formMsg" class="form-msg" role="status" aria-live="polite"></div>
+        <p class="note" style="margin-top:10px">这是一个本地演示表单：邮箱只会保存在你当前浏览器的 localStorage 中，不会上传到任何服务器。</p>
+      </div>
+      <figure class="frame">
+        <img src="../Assets/images/hero-academy.webp" alt="柏拉图学园 · 古希腊时代氛围概念图" loading="lazy">
+        <figcaption>学园的回廊环抱中庭 · 氛围概念图</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="status">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">CURRENT STATUS</div>
+      <h2>当前开发进度</h2>
+      <p>以下进度依据游戏内数据与《玩法说明书》整理。</p>
+    </div>
+    <div class="callout" style="margin-bottom:24px">
+      <b>当前版本仅包含学院院落（Platonas academy）与学院图书馆（College library）场景，周边自然环境尚在搭建中。</b><br>世界观深度和剧情事件会随版本迭代逐步丰富。游戏安装包发布在 GitHub Releases，下载入口见页面上方「下载游戏」按钮。
+    </div>
+    <div class="grid c3">
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-check"></use></svg></div>
+        <h3>已可体验</h3>
+        <ul class="check-list" style="margin-top:4px">
+          <li>柏拉图学园与学院图书馆场景：回廊、大厅、庭院、阶梯教室与圆形藏书馆</li>
+          <li>第一人称探索、奔跑（Shift）与跳跃（Space）</li>
+          <li>14 件古物收集与 15 段古希腊铭文释读</li>
+          <li>7 道柏拉图对话录辩题、7 位 AI 辩手与自动评判</li>
+          <li>50 部馆藏典籍：目录跳转、多书签、进度自动保存</li>
+          <li>旅行者手记、任务、成就、全屏舆图与传送锚点、冥想、AI 游戏咨询</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-layers"></use></svg></div>
+        <h3>正在搭建</h3>
+        <ul class="check-list" style="margin-top:4px">
+          <li>周边自然环境：泉水、树林与山岩</li>
+          <li>更多场景区块与高 / 低细节地形流式加载的完善</li>
+          <li>辩论与咨询的远程 / 本地模型体验打磨</li>
+          <li>更多交互细节、界面反馈与美术资源</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-sparkles"></use></svg></div>
+        <h3>后续计划</h3>
+        <ul class="check-list" style="margin-top:4px">
+          <li>公开试玩与正式下载发布</li>
+          <li>更多辩题、古物与铭文</li>
+          <li>更丰富的世界观深度与剧情事件</li>
+          <li>正式手绘舆图瓦片全量替换（当前为临时卡通版 / 线稿扫描版）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="environment">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">ENVIRONMENT</div>
+      <h2>运行环境与数据说明</h2>
+      <p>游戏基于 Godot 4.7 与 Forward Plus 渲染开发，数据分为静态只读与动态用户数据两层。</p>
+    </div>
+    <div class="card" style="padding:8px 10px">
+      <table class="table">
+        <tbody>
+          <tr><th style="width:180px">引擎与渲染</th><td>Godot 4.7 · Forward Plus（Vulkan 前向渲染）；最低要求 Godot 4.2.2+，当前开发锁定 4.7 版本。</td></tr>
+          <tr><th>输入方式</th><td>键鼠：WASD / 方向键移动、鼠标视角、E 交互、B 冥想、J / L / T / M / G 面板。</td></tr>
+          <tr><th>场景插件</th><td>内置 18 个第三方插件，含 Terrain3D（地形分块流式加载）、Noesis GUI、sky_3d（程序化天空）等；nobodywho 本地推理为可选依赖，不会阻塞核心玩法。</td></tr>
+          <tr><th>AI 服务（可选）</th><td>兼容 OpenAI 协议的远程 API：DeepSeek、OpenAI、通义、Ollama 等；亦可使用本地 GGUF 模型，或完全离线使用项目内资料检索与内置预设回复。</td></tr>
+          <tr><th>静态数据</th><td>Resource/Data 目录下的 JSON 与 .tres 文件（玩法说明、任务、成就、辩题、书籍索引、地图锚点等），运行时只读。</td></tr>
+          <tr><th>动态存档</th><td>user:// 目录下的 .cfg 文件：古物台账 collectibles.cfg、铭文记录 inscriptions.cfg、区域记录 regions.cfg、阅读进度 reading_progress.cfg、书签 library_bookmarks.cfg、任务记录 tasks.cfg、手记进度 journal_progress.cfg、设置 settings.cfg、LLM 配置 bot_llm.cfg 等。</td></tr>
+          <tr><th>运行方式说明</th><td>游戏通过 GitHub Releases 分发 Godot 导出包；开发调试以编辑器运行并写入 user:// 存档为主。下载、解压与启动方式以 Release 页面说明为准。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px">API 密钥不会被写入日志；在设置面板（T）→ 游戏配置中可随时开启「强制离线模式」，或使用「游戏资源」页重置记录。</p>
+  </div>
+</section>
+
+<section class="block" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">FAQ</div>
+      <h2>常见问题</h2>
+    </div>
+    <details class="acc" open>
+      <summary>现在可以下载游戏吗？</summary>
+      <div class="acc-body">
+        <p>可以前往本页顶部点击「下载游戏」按钮，它会打开 GitHub Releases 发布页；若发布页暂时为空，说明 Godot 导出的安装包尚未上传，请稍后再来或通过上方表单预约上线通知。当前版本包含柏拉图学园与学院图书馆场景。</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>玩哲学辩论一定要自己配置大模型吗？</summary>
+      <div class="acc-body">
+        <p>不是必须的。游戏内置三源自动降级：远程 OpenAI 兼容 API → 本地 GGUF 模型 → 项目内资料检索（以及 MockRes 预设回复）。在设置面板（T）的游戏配置页填入服务商、接口地址、模型名与密钥即可启用远程模型；即使完全离线、不配置任何密钥，辩论与评判依然可以运行，只是对话会由内置回复与离线检索驱动。</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>游戏对电脑配置有什么要求？</summary>
+      <div class="acc-body">
+        <p>游戏采用 Godot 4.7 的 Forward Plus（Vulkan）渲染，并包含程序化天空、粒子雾、水面着色器与地形分块流式加载等效果，面向桌面端。具体的最低与推荐配置将在公布下载时一并列出。</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>我的进度和设置保存在哪里？可以重置吗？</summary>
+      <div class="acc-body">
+        <p>所有动态数据保存在 user:// 目录下的 .cfg 文件中，例如古物台账、铭文记录、区域解锁、阅读进度、书签、任务记录、手记进度、设置与 LLM 配置；静态的书籍、任务、辩题等数据位于 Resource/Data，运行时只读。你可以随时在设置面板（T）→「游戏资源」中重置日记记录或一键重置所有记录并重载场景。</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>网站上的「资源编辑器」能做什么？</summary>
+      <div class="acc-body">
+        <p>它是一个纯前端的 JSON 数据查看 / 编辑演示：可直接载入本游戏的 game_data.json（玩法说明）、fs_data.json（文件说明）、tasks.json（任务）与 achievements.json（成就），以表格与表单方式浏览和编辑，并导出修改后的 JSON。所有操作都在你的浏览器内完成。</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>预约邮箱会被发送给谁？</summary>
+      <div class="acc-body">
+        <p>当前网站为静态演示：你填写的邮箱仅保存在本机浏览器的 localStorage 中，用于刷新后回显「已记录预约」，不会被上传或发送给任何第三方。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <div class="eyebrow">EXPLORE MORE</div>
+        <h2>先逛逛学园，再等出发</h2>
+        <p>浏览玩法特色与画面展示，或打开资源编辑器查看游戏的真实数据文件。</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn" href="features.html">玩法特色</a>
+        <a class="btn ghost" href="editor.html">资源编辑器</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="../index.html">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5L12 4l9 4.5"/><path d="M5 8.5h14"/><path d="M6.5 8.5v8M10 8.5v8M14 8.5v8M17.5 8.5v8"/><path d="M4 16.5h16"/><path d="M3 20h18"/></svg></span>
+          <span class="logo-cn">理想之城</span>
+          <span class="logo-gr">ΠΟΛΙΤΕΙΑ</span>
+        </a>
+        <p>《理想之城》是一款以柏拉图学园为舞台的古希腊哲学题材第一人称 3D 探索游戏。在「探索 · 收集 · 思辨」的循环中，与两千年前的智者对谈。</p>
+      </div>
+      <div class="foot-col">
+        <h5>站内导航</h5>
+        <a href="../index.html">首页</a>
+        <a href="features.html">玩法特色</a>
+        <a href="gallery.html">画面展示</a>
+        <a href="download.html">下载游戏</a>
+        <a href="editor.html">资源编辑器</a>
+      </div>
+      <div class="foot-col">
+        <h5>当前版本</h5>
+        <p class="foot-txt">开发中 · 已开放柏拉图学园与学院图书馆场景，周边自然环境与更多内容正在搭建中。<br>引擎：Godot 4.7 · Forward Plus</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>理想之城 · ΠΟΛΙΤΕΙΑ · Ideal City</span>
+      <span>古希腊学园哲学题材 3D 探索游戏 · 官方宣传站</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../Assets/js/common.js"></script>
+</body>
+</html>

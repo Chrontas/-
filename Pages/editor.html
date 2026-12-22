@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>资源编辑器 · 理想之城 ΠΟΛΙΤΕΙΑ</title>
+  <meta name="description" content="《理想之城》网页资源编辑器：载入 game_data.json、fs_data.json、tasks.json、achievements.json 或任意 JSON，以表格与表单方式浏览、编辑、校验并导出副本。">
+  <link rel="icon" type="image/svg+xml" href="../Assets/images/favicon.svg">
+  <link rel="stylesheet" href="../Assets/css/main.css">
+  <link rel="stylesheet" href="../Assets/css/editor.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="理想之城 首页">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5L12 4l9 4.5"/><path d="M5 8.5h14"/><path d="M6.5 8.5v8M10 8.5v8M14 8.5v8M17.5 8.5v8"/><path d="M4 16.5h16"/><path d="M3 20h18"/></svg></span>
+      <span class="logo-cn">理想之城</span>
+      <span class="logo-gr">ΠΟΛΙΤΕΙΑ</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="展开导航" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="../index.html">首页</a>
+      <a href="features.html">玩法特色</a>
+      <a href="gallery.html">画面展示</a>
+      <a href="download.html">下载游戏</a>
+      <a href="editor.html">资源编辑器</a>
+    </nav>
+  </div>
+</header>
+
+<div class="editor-app">
+  <!-- 左：上传入口 + 内置数据 + 文件列表 -->
+  <aside class="side">
+    <div class="side-head">
+      <h3>资源文件 <span class="hint">任意结构 JSON，可多选</span></h3>
+      <label class="upload-drop" id="dropZone">
+        点击或拖拽 JSON 文件到此
+        <input type="file" id="fileInput" accept=".json,.jsonc,.json5,.txt,application/json" multiple>
+      </label>
+      <div class="samples">
+        <span class="samples-title">或直接载入本站内置的游戏数据（只读示例副本）</span>
+        <div class="samples-grid">
+          <button type="button" data-sample="../Data/game_data.json"><b>玩法说明书</b><span>game_data.json</span></button>
+          <button type="button" data-sample="../Data/fs_data.json"><b>文件说明</b><span>fs_data.json</span></button>
+          <button type="button" data-sample="../Data/tasks.json"><b>任务配置</b><span>tasks.json</span></button>
+          <button type="button" data-sample="../Data/achievements.json"><b>成就配置</b><span>achievements.json</span></button>
+        </div>
+      </div>
+      <button id="fileAddBtn" style="width:100%;margin-top:8px">继续添加文件</button>
+    </div>
+    <ul class="file-list" id="fileList"></ul>
+    <div class="side-foot">
+      <button id="clearBtn">清空列表</button>
+      <button id="exportAllBtn">批量导出</button>
+    </div>
+  </aside>
+
+  <!-- 右：多页签编辑区（页签由文件结构自动生成） -->
+  <main class="main">
+    <div class="toolbar">
+      <label>搜索:<input id="search" type="search" placeholder="全文匹配当前页签" style="width:170px"></label>
+      <label>筛选:<select id="filterCol"><option value="">选择字段</option></select></label>
+      <select id="filterVal" disabled><option value="">选择值</option></select>
+      <span id="parentWrap" style="display:none">
+        <label>归入父级:<select id="parentPick"></select></label>
+      </span>
+      <button id="addRowBtn" title="在当前页签新增一条记录">+ 新增记录</button>
+      <button id="validateBtn">校验当前文件</button>
+      <label>显示:<select id="typeFilter">
+        <option value="all">全部字段</option>
+        <option value="filled">只看有值字段</option>
+        <option value="simple">隐藏 JSON 字段</option>
+      </select></label>
+      <label><input type="checkbox" id="compact"> 紧凑输出</label>
+      <label><input type="checkbox" id="keepName"> 副本用原文件名</label>
+      <button id="saveBtn" disabled>保存当前文件副本</button>
+      <span id="status">请载入内置数据或上传 JSON 文件</span>
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+
+    <div class="pager">
+      <button id="prevPage">上一页</button>
+      <span id="pageInfo">第 0 / 0 页</span>
+      <button id="nextPage">下一页</button>
+      <span id="totalInfo"></span>
+    </div>
+
+    <div class="report" id="report" hidden>
+      <h4 id="reportTitle">校验结果</h4>
+      <ul id="reportList"></ul>
+    </div>
+
+    <div class="table-scroll" id="tableScroll"><table id="grid"><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+    <div class="meta-wrap" id="metaWrap" hidden></div>
+    <div class="raw-wrap" id="rawWrap" hidden>
+      <div class="raw-bar">
+        <button id="rawApply">应用（写回数据）</button>
+        <button id="rawFormat">格式化</button>
+        <span id="rawMsg">整档编辑兜底页：任何结构都能改；改完点“应用”。</span>
+      </div>
+      <textarea id="rawBox" spellcheck="false"></textarea>
+    </div>
+  </main>
+</div>
+
+<section class="block alt" id="editor-help" style="padding:44px 0">
+  <div class="wrap">
+    <div class="grid c3">
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-layers"></use></svg></div>
+        <h3>自动建模</h3>
+        <p>自动发现 JSON 中的对象数组（tasks、categories、modules 等）生成表格页签，嵌套集合展开为同一张表并带父级面包屑；未识别的结构也可用「原始 JSON」页签整档编辑。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-cube"></use></svg></div>
+        <h3>类型适配与校验</h3>
+        <p>内置任务配置、成就配置、玩法说明书、文件说明四种类型的适配器：中文列名、列序、引用下拉与专属校验（id 唯一性、任务引用链、分类归属、文件路径重复等）。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-key"></use></svg></div>
+        <h3>本地安全副本</h3>
+        <p>所有解析与编辑都在浏览器内存中完成，不会上传任何数据；保存时只导出修改后的 JSON 副本，原文件不被改动。内置数据为游戏里 game_data.json、fs_data.json、tasks.json、achievements.json 的拷贝。</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px">提示：内置数据通过浏览器 fetch 读取，请通过本地 HTTP 服务器访问本站（例如在本目录执行 python3 -m http.server）后再点击快捷载入；直接双击 file:// 打开时只能手动上传本地文件。</p>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="../index.html">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5L12 4l9 4.5"/><path d="M5 8.5h14"/><path d="M6.5 8.5v8M10 8.5v8M14 8.5v8M17.5 8.5v8"/><path d="M4 16.5h16"/><path d="M3 20h18"/></svg></span>
+          <span class="logo-cn">理想之城</span>
+          <span class="logo-gr">ΠΟΛΙΤΕΙΑ</span>
+        </a>
+        <p>《理想之城》是一款以柏拉图学园为舞台的古希腊哲学题材第一人称 3D 探索游戏。在「探索 · 收集 · 思辨」的循环中，与两千年前的智者对谈。</p>
+      </div>
+      <div class="foot-col">
+        <h5>站内导航</h5>
+        <a href="../index.html">首页</a>
+        <a href="features.html">玩法特色</a>
+        <a href="gallery.html">画面展示</a>
+        <a href="download.html">下载游戏</a>
+        <a href="editor.html">资源编辑器</a>
+      </div>
+      <div class="foot-col">
+        <h5>当前版本</h5>
+        <p class="foot-txt">开发中 · 已开放柏拉图学园与学院图书馆场景，周边自然环境与更多内容正在搭建中。<br>引擎：Godot 4.7 · Forward Plus</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>理想之城 · ΠΟΛΙΤΕΙΑ · Ideal City</span>
+      <span>古希腊学园哲学题材 3D 探索游戏 · 官方宣传站</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../Assets/js/editor-types.js"></script>
+<script src="../Assets/js/editor.js"></script>
+<script src="../Assets/js/common.js"></script>
+</body>
+</html>

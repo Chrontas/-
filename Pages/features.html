@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>玩法特色 · 理想之城 ΠΟΛΙΤΕΙΑ</title>
+  <meta name="description" content="《理想之城》玩法特色：以哲学辩论与古希腊文献阅读为核心——七道柏拉图对话录辩题、七位辩坛人物、五十部馆藏典籍与阅读器；另有探索、收集、冥想、任务与成就的简要说明。">
+  <link rel="icon" type="image/svg+xml" href="../Assets/images/favicon.svg">
+  <link rel="stylesheet" href="../Assets/css/main.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="理想之城 首页">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5L12 4l9 4.5"/><path d="M5 8.5h14"/><path d="M6.5 8.5v8M10 8.5v8M14 8.5v8M17.5 8.5v8"/><path d="M4 16.5h16"/><path d="M3 20h18"/></svg></span>
+      <span class="logo-cn">理想之城</span>
+      <span class="logo-gr">ΠΟΛΙΤΕΙΑ</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="展开导航" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="../index.html">首页</a>
+      <a href="features.html">玩法特色</a>
+      <a href="gallery.html">画面展示</a>
+      <a href="download.html">下载游戏</a>
+      <a href="editor.html">资源编辑器</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero small">
+  <div class="hero-bg" style="background-image:url('../Assets/images/scene-debate.webp')"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-greek reveal">FEATURES · 以辩论与文献阅读为核心</div>
+    <h1 class="reveal">玩法特色</h1>
+    <p class="hero-tag reveal">《理想之城》把「哲学辩论」与「古希腊文献阅读」放在玩法正中央：走进辩坛与 AI 扮演的先哲逐轮交锋，或在学院图书馆翻开柏拉图与亚里士多德的典籍。其余探索、收集与静观，则是通往这两件事的道路。</p>
+  </div>
+</section>
+
+<nav class="subnav" aria-label="本页目录">
+  <div class="wrap">
+    <a href="#debate">哲学辩论</a>
+    <a href="#library">文献阅读</a>
+    <a href="#debate-topics">哲学辩题</a>
+    <a href="#debaters">辩坛人物</a>
+    <a href="#gameplay">其他玩法</a>
+    <a href="#controls">基础操作</a>
+    <a href="#panels">界面面板</a>
+    <a href="#quests">任务与成就</a>
+    <a href="#tech">技术架构</a>
+  </div>
+</nav>
+
+<!-- ==================== 核心一：哲学辩论 ==================== -->
+<section class="block flush" id="debate">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">CORE I · 哲学辩论</div>
+      <h2>哲学辩论：与先哲逐轮交锋</h2>
+      <p>走进 3D 世界中的辩论触发区开始一场辩论：你与 AI 对手围绕辩题依次发言，AI 会引用原始哲学文本（如柏拉图《理想国》原文）作为论据，最终由 AI 法官评判胜负。</p>
+    </div>
+    <div class="split">
+      <div>
+        <p>辩论是《理想之城》的核心思辨玩法。每场辩论由 DebateSession 状态机驱动，依次经历「等待玩家发言 → AI 思考回复 → 下一轮」的交替，达到预设回合数后进入自动评判，最终给出胜 / 负 / 平的结果页，并可选择再辩或退出。</p>
+        <p>七道辩题全部取自柏拉图对话录——《理想国》《会饮篇》《申辩篇》；七位对话录人物由 AI 智能体（DebateAgent）扮演，各有身份、立场与言辞风格。你的立论会被 AI 法官从逻辑、文献、角色、修辞四个维度逐项审阅。</p>
+        <p>辩论结果会通过事件通知 TaskManager 与 AchievementSystem：完成第一场辩论、累计三场并至少获胜一次，都会推进「辩者之路」的任务与成就进度。</p>
+        <ul class="check-list">
+          <li>7 道辩题、7 位 AI 辩手，逐轮交锋直至自动评判</li>
+          <li>三档难度：EASY 5 回合 / NORMAL 8 回合 / HARD 12 回合</li>
+          <li>AI 对手逐轮独立推理并引用原文库，离线也有内置回复</li>
+          <li>AI 法官四维评分（0–100）并判定胜方、输出评语</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn sm" href="#debate-topics">查看 7 道辩题 <svg class="i"><use href="#i-arrow"></use></svg></a>
+          <a class="btn ghost sm" href="#debaters">认识 7 位辩手</a>
+        </div>
+      </div>
+      <figure class="frame">
+        <img src="../Assets/images/scene-debate.webp" alt="古希腊辩坛交锋 · 氛围概念图" loading="lazy">
+        <figcaption>辩坛交锋 · 古希腊时代氛围概念图</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid c4" style="margin-top:26px">
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-layers"></use></svg></div>
+        <h3>三档难度</h3>
+        <p>EASY 5 回合、NORMAL 8 回合、HARD 12 回合，影响 AI 回复质量与评判严格度。</p>
+        <div class="extra">DebateCore 持有全局互斥锁：同一时刻只允许进行一场辩论。</div>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-chat"></use></svg></div>
+        <h3>双模式呈现</h3>
+        <p>HUD 覆盖层用于场景中的 NPC 辩论；全屏辩论厅用于正式辩坛交锋。</p>
+        <div class="extra">界面含对手头像、打字机式对话记录、输入框与发送按钮、回合数、待评判状态、自动评判按钮与结果页（再辩 / 退出）。</div>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-feather"></use></svg></div>
+        <h3>四维评判</h3>
+        <p>AI 法官独立评审，从逻辑、文献、角色、修辞四个维度打分（0–100），判定胜者并给出评语。</p>
+        <div class="extra">评委模型与辩论对手相互独立；非 JSON 返回也有兜底解析。</div>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-sparkles"></use></svg></div>
+        <h3>三源降级</h3>
+        <p>DebateAgent 逐轮独立推理并引用 debate_source_library 原文库；大模型不可用时自动降级到 MockRes 预设回复。</p>
+        <div class="extra">远程 API → 本地 GGUF 模型 → 项目内资料检索 / 内置回复，离线也能完成一场辩论。</div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px">
+      「苏格拉底，你们这些人互相吹捧、让来让去，究竟要绕到什么时候？你要是真想知道正义是什么，就别光会提问、驳倒别人来挣面子。说吧，苏格拉底——你认为正义是什么？」<br>—— 色拉叙马霍斯的开场诘问 ·《理想国》第一卷辩题
+    </div>
+    <p class="note" style="margin-top:14px">模型配置：在设置面板（T）→ 游戏配置中可调整 LLM 服务商、接口地址、模型名、密钥、超时、温度与「强制离线模式」；API 密钥优先级为运行时注入 &gt; 定义资源 &gt; 环境变量，且不会写入日志。</p>
+  </div>
+</section>
+
+<!-- ==================== 核心二：古希腊文献阅读 ==================== -->
+<section class="block alt" id="library">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">CORE II · 古希腊文献阅读</div>
+      <h2>古希腊文献阅读：五十部典籍</h2>
+      <p>学院图书馆收藏 7 位作者的 50 部古希腊文献。它们不是摆设——走到书架前按 E，就能把书取下来翻阅，并把阅读进度与书签保留下来。</p>
+    </div>
+    <div class="split rev">
+      <figure class="frame">
+        <img src="../Assets/images/cover-politeia.webp" alt="馆藏典籍《理想国》封面" loading="lazy">
+        <figcaption>馆藏封面 ·《理想国》（Platonas Politeia）</figcaption>
+      </figure>
+      <div>
+        <p>馆藏以柏拉图与亚里士多德为骨架：柏拉图 22 部对话录、亚里士多德 15 部著作，另有埃斯库罗斯 7 部悲剧，以及荷马、德谟克利特、希罗多德与泰勒斯的篇章。标题保留原文，便于与馆藏封面一一对照。</p>
+        <p>阅读器左侧是返回、目录、上一章、下一章、书签五项按钮，正文在右侧；目录与书签以弹窗形式呈现，支持多书签。阅读进度自动保存，下次打开同一本书时回到上次停下的位置。</p>
+        <ul class="check-list">
+          <li>3D 世界中靠近书籍按 E：书本飞入手中，翻开阅读面板</li>
+          <li>图书馆面板按作者 / 书目分层浏览，已解锁书籍可直接打开阅读器</li>
+          <li>目录跳转、上一章 / 下一章、多书签、开合动画与音效反馈</li>
+          <li>阅读进度保存于 user://reading_progress.cfg，书签保存于 library_bookmarks.cfg</li>
+        </ul>
+        <div class="shelf-compact">
+          <span class="chip"><b>Platonas</b>22 部</span>
+          <span class="chip"><b>Aristoteles</b>15 部</span>
+          <span class="chip"><b>Aischylos</b>7 部</span>
+          <span class="chip"><b>Homeros</b>2 部</span>
+          <span class="chip"><b>Demokritos</b>2 部</span>
+          <span class="chip"><b>Herodotos</b>1 部</span>
+          <span class="chip"><b>Thales</b>1 部</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn sm" href="#books">查看馆藏书目</a>
+          <a class="btn ghost sm" href="#debate-topics">辩题与文献对照</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid c3" style="margin-top:28px">
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-book"></use></svg></div>
+        <h3>为辩论而读</h3>
+        <p>七道辩题全部出自馆藏对话录：读《理想国》理解正义、洞穴与哲学王，读《申辩篇》体会苏格拉底在法庭上的抉择，读《会饮篇》认识爱神的两种面相。读过的书，会成为你在辩坛上的论据。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-layers"></use></svg></div>
+        <h3>馆藏与取阅</h3>
+        <p>书籍由 InteractableBook 实现，BookInteractionManager 协调取书与打开流程；LibraryPanel 按作者 / 书目分层浏览书库，已解锁书目可直接进入 LibraryReader。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-journal"></use></svg></div>
+        <h3>续读与记录</h3>
+        <p>每本书保存阅读进度与书签，下次打开回到上次位置；阅读数据跨局保留。翻开书籍会推进「开卷有益」「学者之路」「博览群书」等任务与启阅次数记录。</p>
+      </div>
+    </div>
+
+    <h3 id="book-map" style="font-size:21px;letter-spacing:.06em;margin:34px 0 14px;color:#f5ecda">辩题与馆藏文献对照</h3>
+    <div class="card" style="padding:6px 10px;overflow-x:auto">
+      <table class="table">
+        <thead>
+          <tr><th>辩题</th><th>取自</th><th>对应馆藏</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>何为正义？</td><td>《理想国》· 第一卷</td><td>Platonas · Politeia</td></tr>
+          <tr><td>古各斯之戒：人为何行正义？</td><td>《理想国》· 第二卷</td><td>Platonas · Politeia</td></tr>
+          <tr><td>城邦与灵魂的正义</td><td>《理想国》· 第四卷</td><td>Platonas · Politeia</td></tr>
+          <tr><td>哲学王：城邦应由哲人统治吗？</td><td>《理想国》· 第五卷</td><td>Platonas · Politeia</td></tr>
+          <tr><td>洞穴寓言：教育是“转向”还是“灌输”？</td><td>《理想国》· 第七卷</td><td>Platonas · Politeia</td></tr>
+          <tr><td>爱神颂：爱究竟是什么？</td><td>《会饮篇》· 第一至三篇颂辞</td><td>Platonas · Symposium</td></tr>
+          <tr><td>苏格拉底的申辩：哲人是否该向城邦妥协？</td><td>《申辩篇》· 雅典陪审法庭</td><td>Platonas · Apology</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="books" style="font-size:21px;letter-spacing:.06em;margin:34px 0 16px;color:#f5ecda">馆藏书目 · 7 位作者（50 部）</h3>
+    <details class="acc" open>
+      <summary>Platonas（柏拉图） <span class="tag gold">22 部</span></summary>
+      <div class="acc-body">
+        <div class="book-tags">
+          <span>Apology</span><span>Charmides</span><span>Cratylus</span><span>Crito</span><span>Euthyphro</span><span>Gorgias</span><span>Ion</span><span>Laches</span><span>Laws</span><span>Lysis</span><span>Meno</span><span>Parmenides</span><span>Phaedo</span><span>Phaedrus</span><span>Philebus</span><span>Politeia</span><span>Protagoras</span><span>Sophistes</span><span>Statesman</span><span>Symposium</span><span>Theaetetus</span><span>Timaeus</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>Aristoteles（亚里士多德） <span class="tag gold">15 部</span></summary>
+      <div class="acc-body">
+        <div class="book-tags">
+          <span>Categories</span><span>DeAnima</span><span>DeCaelo</span><span>DeInterpretatione</span><span>GenerationAndCorruption</span><span>HistoryOfAnimals</span><span>Metaphysics</span><span>Meteorology</span><span>NicomacheanEthics</span><span>Physics</span><span>Poetics</span><span>Politics</span><span>PosteriorAnalytics</span><span>PriorAnalytics</span><span>Rhetoric</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>Aischylos（埃斯库罗斯） <span class="tag">7 部</span></summary>
+      <div class="acc-body">
+        <div class="book-tags">
+          <span>Agamemnon</span><span>Eumenides</span><span>LibationBearers</span><span>Persians</span><span>PrometheusBound</span><span>SevenAgainstThebes</span><span>Suppliants</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>Homeros（荷马） <span class="tag">2 部</span></summary>
+      <div class="acc-body">
+        <div class="book-tags"><span>Iliad</span><span>Odyssey</span></div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>Demokritos（德谟克利特） <span class="tag">2 部</span></summary>
+      <div class="acc-body">
+        <div class="book-tags"><span>MoralFragments</span><span>OnNature</span></div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>Herodotos（希罗多德） <span class="tag">1 部</span></summary>
+      <div class="acc-body">
+        <div class="book-tags"><span>Historiae</span></div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>Thales（泰勒斯） <span class="tag">1 部</span></summary>
+      <div class="acc-body">
+        <div class="book-tags"><span>Fragments</span></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ==================== 辩题 ==================== -->
+<section class="block" id="debate-topics">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">DIALECTIC · 七道辩题</div>
+      <h2>哲学辩题</h2>
+      <p>全部辩题取自柏拉图对话录。点击展开可查看立论、背景、出场人物与 AI 的开场诘问。</p>
+    </div>
+    <div class="callout" style="margin-bottom:22px">
+      <b>辩论规则</b>：每场辩论由 DebateSession 状态机驱动（等待玩家 → AI 思考 → …… → 自动评判 → 结束）。三档难度分别进行 <b>5 / 8 / 12</b> 回合；评判维度为 <b>逻辑 · 文献 · 角色 · 修辞</b>；影响 AI 回复质量与评判严格度。胜负结果会通知 TaskManager 推进任务与成就判定。
+    </div>
+
+    <details class="acc" open>
+      <summary>《理想国》· 第一卷 —— 何为正义？ <span class="tag">苏格拉底 VS 色拉叙马霍斯</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：正义究竟是强者的利益，还是某种值得人追求的善？</span>
+        <p>比雷埃夫斯港的一场祭典之后，苏格拉底与克法洛斯父子谈起老年与财富，话题转到了“何为正义”。智术师色拉叙马霍斯猛然插话：正义不过是强者的利益——法律由统治者制定，服从法律就是正义。苏格拉底必须回应这个挑战。</p>
+        <div class="callout">「苏格拉底，你们这些人互相吹捧、让来让去，究竟要绕到什么时候？你要是真想知道正义是什么，就别光会提问、驳倒别人来挣面子。说吧，苏格拉底——你认为正义是什么？」<br>—— 色拉叙马霍斯的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-thrasymachus.webp" alt="色拉叙马霍斯" loading="lazy" style="margin-left:14px"><span class="who"><b>色拉叙马霍斯</b>卡尔凯顿的智术师</span>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>《理想国》· 第二卷 —— 古各斯之戒：人为何行正义？ <span class="tag">苏格拉底 VS 格劳孔</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：人之所以行正义，是因为正义本身值得追求，还是仅仅因为害怕惩罚与在乎名声？</span>
+        <p>色拉叙马霍斯被说服了，格劳孔却说还不够。他接过话头，要把“不正义”的论证做到最好：假设有一枚能让人隐身的戒指，戴上它的人会做什么？格劳孔要求苏格拉底证明，正义本身就是人应当追求的东西，即使没有奖赏、没有好名声，甚至被众人唾弃。</p>
+        <div class="callout">「假如有两枚戒指，一枚给正义的人，一枚给不正义的人，戴上便无人能见。请你告诉我，苏格拉底——到那时，谁还肯做正义的人？」<br>—— 格劳孔的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-glaucon.webp" alt="格劳孔" loading="lazy" style="margin-left:14px"><span class="who"><b>格劳孔</b>阿里斯同之子，雅典贵族青年</span>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>《理想国》· 第四卷 —— 城邦与灵魂的正义 <span class="tag">苏格拉底 VS 格劳孔</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：正义是“各司其职、各安其分”的秩序，还是灵魂中理性统御欲望与激情的和谐？</span>
+        <p>苏格拉底与格劳孔已经勾勒出一座“言辞中的城邦”：护卫者、辅助者与生产者各司其职。接下来要寻找城邦里的正义，并把它与个人灵魂中的正义对应起来。正义究竟是外在的分工秩序，还是灵魂内部的和谐？</p>
+        <div class="callout">「你刚才说，每个人只做自己分内的事、不越俎代庖，就是正义。可这听起来只是城邦的安排，与一个人自己好不好有什么关系？难道一个人心里也有城邦那样的三个部分吗？」<br>—— 格劳孔的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-glaucon.webp" alt="格劳孔" loading="lazy" style="margin-left:14px"><span class="who"><b>格劳孔</b>阿里斯同之子，雅典贵族青年</span>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>《理想国》· 第五卷 —— 哲学王：城邦应由哲人统治吗？ <span class="tag">苏格拉底 VS 格劳孔</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：城邦应当由哲学家来统治，还是这种理想只存在于言辞之中、根本不可能实现？</span>
+        <p>谈到护卫者的教育，苏格拉底提到三个“浪潮”：男女护卫者同职、妻子儿女公有、哲学家执政。第三个浪潮最惊世骇俗：除非哲学家成为王，或者王真正地爱智慧，否则城邦的灾祸永无宁日。格劳孔对此将信将疑。</p>
+        <div class="callout">「你瞧瞧那些所谓爱智慧的人：他们不是躲在角落里咬人的怪人，就是没用的空谈家。让这样的人来当王，城邦岂不是要乱套？你拿什么让我相信，哲学家真能治理好国家？」<br>—— 格劳孔的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-glaucon.webp" alt="格劳孔" loading="lazy" style="margin-left:14px"><span class="who"><b>格劳孔</b>阿里斯同之子，雅典贵族青年</span>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>《理想国》· 第七卷 —— 洞穴寓言：教育是“转向”还是“灌输”？ <span class="tag">苏格拉底 VS 格劳孔</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：教育究竟是向灵魂中灌输知识，还是引导灵魂整体转向光明？</span>
+        <p>苏格拉底请格劳孔想象一个地下洞穴：囚徒们自幼被锁住，只能盯着洞壁上的影子，并把这些影子当作全部的真实。若有一人被解开锁链、被拖出洞穴见到太阳，他会经历什么？苏格拉底借此说明教育的本质与哲人的使命。</p>
+        <div class="callout">「假如那个被释放的人回到洞里，把所见所闻告诉他们，他们真会相信他吗？甚至——他们会不会觉得他疯了，想把他杀掉？请你再说清楚些：这对我们谈教育究竟意味着什么？」<br>—— 格劳孔的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-glaucon.webp" alt="格劳孔" loading="lazy" style="margin-left:14px"><span class="who"><b>格劳孔</b>阿里斯同之子，雅典贵族青年</span>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>《会饮篇》· 第一至三篇颂辞 —— 爱神颂：爱究竟是什么？ <span class="tag">苏格拉底 VS 泡赛尼阿斯 / 斐德若</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：爱若斯（Eros）是最古老最伟大的神、能催人向善的力量——可哪一种爱才真正值得赞美？</span>
+        <p>悲剧诗人阿伽通的家中灯火通明。酒过三巡，众人提议轮流颂扬爱神爱若斯。斐德若说：爱神最古老，能让人知羞耻、求荣誉；泡赛尼阿斯却说：爱神有两位，值得赞美的只有属天的爱。轮到苏格拉底时，他会如何回应这些颂辞？</p>
+        <div class="callout">「爱若斯并非只有一位。……一位属天，生于乌拉诺斯，只爱少年的灵魂与德性；一位属民，生于宙斯与狄俄涅，爱的是肉体。只有属天的爱才值得赞美，因为它催人向善、爱慕智慧。苏格拉底，你以为如何？」<br>—— 泡赛尼阿斯的开场颂辞</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-pausanias.webp" alt="泡赛尼阿斯" loading="lazy" style="margin-left:14px"><span class="who"><b>泡赛尼阿斯</b>雅典名士，阿伽通之伴</span>
+          <img src="../Assets/images/portrait-phaedrus.webp" alt="斐德若" loading="lazy" style="margin-left:14px"><span class="who"><b>斐德若</b>雅典青年，爱慕言辞者</span>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>《申辩篇》· 雅典陪审法庭 —— 苏格拉底的申辩：哲人是否该向城邦妥协？ <span class="tag gold">苏格拉底 VS 墨勒托斯</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：面对城邦的指控，苏格拉底应当为自己辩护求生，还是坚持哲学的生活方式、宁死不屈？</span>
+        <p>公元前 399 年，七十岁的苏格拉底被指控“不敬城邦所奉之神，引入新神灵，并败坏青年”。在由数百名雅典公民组成的陪审法庭上，他必须为自己辩护。指控者墨勒托斯要求他停止哲学活动，否则便是危害城邦。面对死亡的威胁与妥协的诱惑，苏格拉底会如何选择？</p>
+        <div class="callout">「这个人名叫苏格拉底，他日复一日地追问、盘问，不敬城邦所奉的神，还引入什么新神灵；更可恶的是，他把那些跟在他身后的青年教得目无长者、怀疑城邦的礼法！……你若肯认错并收敛，城邦或许还能饶你一次。」<br>—— 墨勒托斯的开场指控</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-meletus.webp" alt="墨勒托斯" loading="lazy" style="margin-left:14px"><span class="who"><b>墨勒托斯</b>控告苏格拉底的雅典青年</span>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ==================== 辩手 ==================== -->
+<section class="block alt" id="debaters">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">PERSONAE · 辩坛人物</div>
+      <h2>七位对话录人物</h2>
+      <p>辩坛中的每位对手都有独立的身份、立场与人格设定，由 AI 智能体在辩论中扮演。</p>
+    </div>
+    <div class="people">
+      <div class="person">
+        <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy">
+        <div>
+          <h4>苏格拉底</h4>
+          <div class="role">雅典的牛虻</div>
+          <p>正义与德性是灵魂的秩序与知识；人应当经由追问与省察追求善，而不是屈从于习俗、强权或多数人的意见。</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="../Assets/images/portrait-glaucon.webp" alt="格劳孔" loading="lazy">
+        <div>
+          <h4>格劳孔</h4>
+          <div class="role">阿里斯同之子，雅典贵族青年</div>
+          <p>要证明正义本身值得追求，而不能只证明正义有好名声；为此他替不正义做“最强的论证”来挑战苏格拉底。</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="../Assets/images/portrait-thrasymachus.webp" alt="色拉叙马霍斯" loading="lazy">
+        <div>
+          <h4>色拉叙马霍斯</h4>
+          <div class="role">卡尔凯顿的智术师</div>
+          <p>正义不过是强者的利益；法律是统治者为自己制定的东西；人只应追求自己的利益，所谓“正义的人”不过是吃亏的傻瓜。</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="../Assets/images/portrait-adeimantus.webp" alt="阿得曼托斯" loading="lazy">
+        <div>
+          <h4>阿得曼托斯</h4>
+          <div class="role">阿里斯同之子，格劳孔之弟</div>
+          <p>质疑正义的教化与名声：诗人们与父辈只教人求正义之名，而非正义之实；渴望听到正义本身的辩护。</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="../Assets/images/portrait-meletus.webp" alt="墨勒托斯" loading="lazy">
+        <div>
+          <h4>墨勒托斯</h4>
+          <div class="role">控告苏格拉底的雅典青年</div>
+          <p>苏格拉底不敬城邦所奉的神、引入新神灵，并且败坏青年；为了城邦的虔敬与秩序，必须追究其罪。</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="../Assets/images/portrait-pausanias.webp" alt="泡赛尼阿斯" loading="lazy">
+        <div>
+          <h4>泡赛尼阿斯</h4>
+          <div class="role">雅典名士，阿伽通之伴</div>
+          <p>爱有两个：属天的阿佛洛狄忒（爱灵魂、爱德性）与属民的阿佛洛狄忒（爱肉体）；只有属天的爱才值得赞美。</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="../Assets/images/portrait-phaedrus.webp" alt="斐德若" loading="lazy">
+        <div>
+          <h4>斐德若</h4>
+          <div class="role">雅典青年，爱慕言辞者</div>
+          <p>爱若斯（Eros）是最古老、最伟大的神，能激发人的羞耻心与荣誉感，使人在所爱者面前变得勇敢而高贵。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 其他玩法（简略） ==================== -->
+<section class="block" id="gameplay">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">MORE GAMEPLAY</div>
+      <h2>其他玩法</h2>
+      <p>以下内容围绕辩论与阅读提供支撑，此处从简介绍。</p>
+    </div>
+    <div class="grid c3">
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-compass"></use></svg></div>
+        <h3>学园探索</h3>
+        <p>第一人称漫游柏拉图学园与学院图书馆，踏入新区域自动解锁并写入旅程手记。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-amphora"></use></svg></div>
+        <h3>古物收集</h3>
+        <p>散落学园的 14 件古物，按 E 拾取并永久记录，可在手记中全屏三维端详。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-scroll"></use></svg></div>
+        <h3>铭文释读</h3>
+        <p>石碑与器物上的 15 段古希腊铭文，走近按 E 释读，原文与释义收入手记。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-sun"></use></svg></div>
+        <h3>冥想静观</h3>
+        <p>按 B 进入冥想：画面柔焦、哲言轮播、粒子微光，退出后计入次数与成就。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-map"></use></svg></div>
+        <h3>舆图与传送</h3>
+        <p>按 M 展开全屏地图，查看朝向、区域标记与锚点，点击锚点即可传送。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-crown"></use></svg></div>
+        <h3>成就与任务</h3>
+        <p>20 个引导任务与 9 项成就，把探索、收集、辩论与阅读串成一条成长路径。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 基础操作（简略） ==================== -->
+<section class="block alt" id="controls">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">CONTROLS</div>
+      <h2>基础操作</h2>
+      <p>WASD 漫游学园，E 键与万物交互，其余面板一触即达。</p>
+    </div>
+    <div class="keyrow">
+      <div class="keyitem"><span class="keys"><span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span></span><span class="txt">移动</span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">Shift</span></span><span class="txt">奔跑</span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">Space</span></span><span class="txt">跳跃</span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">Mouse</span></span><span class="txt">视角</span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">E</span></span><span class="txt">交互</span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">B</span></span><span class="txt">冥想</span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">J</span></span><span class="txt">旅行者手记</span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">L</span></span><span class="txt">任务面板</span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">T</span></span><span class="txt">设置面板</span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">M</span></span><span class="txt">全屏地图</span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">G</span></span><span class="txt">游戏咨询</span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">Esc</span></span><span class="txt">关闭面板</span></div>
+    </div>
+    <p class="note" style="margin-top:16px">移动基于镜头朝向；输入框聚焦时键盘动作会被 TypingManager 拦截；所有面板由 UIManager 统一管理，同一时间只打开一个。</p>
+  </div>
+</section>
+
+<!-- ==================== 界面面板（简略） ==================== -->
+<section class="block" id="panels">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">INTERFACE</div>
+      <h2>界面面板</h2>
+      <p>八个功能入口覆盖阅读、辩论、手记、任务、地图、咨询与设置，此处只列用途。</p>
+    </div>
+    <div class="card" style="padding:6px 10px;overflow-x:auto">
+      <table class="table">
+        <thead>
+          <tr><th>面板</th><th>按键</th><th>用途</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>图书馆 / 阅读器</td><td>E</td><td>靠近书籍按 E 取书阅读；左侧返回 / 目录 / 上一章 / 下一章 / 书签，右侧正文，进度自动保存。</td></tr>
+          <tr><td>辩论界面</td><td>E</td><td>进入辩论触发区开始辩论；对手头像、对话记录、输入框、回合数、评判按钮与结果页。</td></tr>
+          <tr><td>旅行者手记</td><td>J</td><td>古物、铭文、旅程、成就、进度五个标签页，已收集古物可全屏三维查看。</td></tr>
+          <tr><td>任务面板</td><td>L</td><td>按进行中 / 已完成筛选任务，查看描述、目标与前置 / 互斥关系。</td></tr>
+          <tr><td>设置面板</td><td>T</td><td>个人空间、游戏配置（LLM 服务商 / 模型 / 密钥 / 强制离线）、游戏资源重置、音量与全屏偏好。</td></tr>
+          <tr><td>全屏地图</td><td>M</td><td>可拖动的学园全图：玩家朝向、区域标记、锚点详情与传送。</td></tr>
+          <tr><td>小地图</td><td>—</td><td>右下角圆形小地图，显示玩家朝向与周边标记，可展开为全屏地图。</td></tr>
+          <tr><td>游戏咨询</td><td>G</td><td>说明书模式浏览玩法与项目说明；AI 咨询模式由 ConsultAgent 直接回答游戏问题。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 任务与成就（简略） ==================== -->
+<section class="block alt" id="quests">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">TASKS &amp; ACHIEVEMENTS</div>
+      <h2>任务与成就</h2>
+      <p>20 个引导任务分布在五个类别，9 项成就分布在三个类别；翻开的第一本书或完成的第一场辩论，将决定你走上哪一条道路。</p>
+    </div>
+    <div class="grid c2">
+      <div class="card">
+        <h3>任务 · 五大类别（20）</h3>
+        <div class="ledger-row"><span class="k">5</span><div><h4>旅程指引</h4><p>启程、记下第一页、手记常客（5 次）、初获认可、学院图书馆。</p></div></div>
+        <div class="ledger-row"><span class="k">6</span><div><h4>探索收藏</h4><p>第一件古物、古物收藏家（8 件）、铭文寻访者、碑文通儒（10 段）、展开舆图、初试传送。</p></div></div>
+        <div class="ledger-row"><span class="k">4</span><div><h4>修身明理</h4><p>静观片刻、心如止水（3 次冥想）、初登辩坛（完成 1 场辩论）、开卷有益（翻开 1 本书）。</p></div></div>
+        <div class="ledger-row"><span class="k">4</span><div><h4>道路抉择</h4><p>「学者之路」（读书）与「辩者之路」（辩论）二选一互斥；各自延伸出「博览群书」（3 次阅读）与「辩才无碍」（3 场辩论且至少胜 1 场）。</p></div></div>
+        <div class="ledger-row"><span class="k">1</span><div><h4>圆满之旅</h4><p>「理想之城」：集齐全部古物、释读全部铭文并解锁全部区域。</p></div></div>
+      </div>
+      <div class="card">
+        <h3>成就 · 三大类别（9）</h3>
+        <div class="ledger-row"><span class="k">2</span><div><h4>探索历程</h4><p>初窥门径（解锁首个区域）、行者无疆（解锁全部区域）。</p></div></div>
+        <div class="ledger-row"><span class="k">4</span><div><h4>收集珍藏</h4><p>拾遗（首件古物）、博物学者（全部古物）、释读（首段铭文）、碑文通儒（全部铭文）。</p></div></div>
+        <div class="ledger-row"><span class="k">3</span><div><h4>旅程修养</h4><p>静观（首次冥想）、手记常客（翻开手记 10 次）、圆满之旅（集齐古物、铭文与区域）。</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 技术架构（简略） ==================== -->
+<section class="block" id="tech">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">ARCHITECTURE &amp; AI</div>
+      <h2>技术架构</h2>
+      <p>基于 Godot 4.7 与 Forward Plus，事件驱动信号与可降级的 AI Bot 智能体，支撑辩论与阅读两大核心体验。</p>
+    </div>
+    <div class="grid c4">
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-chip"></use></svg></div>
+        <h3>引擎与渲染</h3>
+        <p>Godot 4.7 · Forward Plus；Terrain3D 地形分块流式加载、sky_3d 程序化天空、Noesis GUI 与自定义水面 / 雾气着色器。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-cube"></use></svg></div>
+        <h3>分层与事件</h3>
+        <p>7 层职责划分与约 20 个 Autoload 单例；区域、古物、辩论等事件经信号驱动任务与成就判定，静态数据位于 Resource/Data，进度存于 user:// 的 .cfg。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-sparkles"></use></svg></div>
+        <h3>Bot 三源降级</h3>
+        <p>BotAdapter.ask() 统一接口：远程 OpenAI 兼容 API（DeepSeek / OpenAI / 通义 / Ollama）→ 本地 GGUF 模型 → 项目内 JSON/TXT 检索。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-chat"></use></svg></div>
+        <h3>辩论与咨询智能体</h3>
+        <p>DebateAgent 逐轮独立推理、引用原文库并降级到 MockRes；AI 法官独立打分；ConsultAgent 维护历史并标注来源。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <div class="eyebrow">SEE THE ACADEMY</div>
+        <h2>从古物、舆图到人物，看看学园的样子</h2>
+        <p>画面展示页收录了学园舆图、14 件古物图鉴、7 位辩手肖像与馆藏封面。</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn" href="gallery.html">前往画面展示 <svg class="i"><use href="#i-arrow"></use></svg></a>
+        <a class="btn ghost" href="download.html">下载游戏</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="../index.html">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5L12 4l9 4.5"/><path d="M5 8.5h14"/><path d="M6.5 8.5v8M10 8.5v8M14 8.5v8M17.5 8.5v8"/><path d="M4 16.5h16"/><path d="M3 20h18"/></svg></span>
+          <span class="logo-cn">理想之城</span>
+          <span class="logo-gr">ΠΟΛΙΤΕΙΑ</span>
+        </a>
+        <p>《理想之城》是一款以柏拉图学园为舞台的古希腊哲学题材第一人称 3D 探索游戏。在「探索 · 收集 · 思辨」的循环中，与两千年前的智者对谈。</p>
+      </div>
+      <div class="foot-col">
+        <h5>站内导航</h5>
+        <a href="../index.html">首页</a>
+        <a href="features.html">玩法特色</a>
+        <a href="gallery.html">画面展示</a>
+        <a href="download.html">下载游戏</a>
+        <a href="editor.html">资源编辑器</a>
+      </div>
+      <div class="foot-col">
+        <h5>当前版本</h5>
+        <p class="foot-txt">开发中 · 已开放柏拉图学园与学院图书馆场景，周边自然环境与更多内容正在搭建中。<br>引擎：Godot 4.7 · Forward Plus</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>理想之城 · ΠΟΛΙΤΕΙΑ · Ideal City</span>
+      <span>古希腊学园哲学题材 3D 探索游戏 · 官方宣传站</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../Assets/js/common.js"></script>
+</body>
+</html>

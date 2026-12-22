@@ -1,0 +1,231 @@
+{
+  "modules": [
+    {
+      "id": "game_content",
+      "title": "游戏内容",
+      "summary": "完整说明《理想之城》的游戏背景、基础操作、界面功能、特色玩法、架构分层与依赖关系。",
+      "children": [
+        {
+          "title": "游戏背景与世界观",
+          "summary": "《理想之城》是一款古希腊学院哲学题材的第一人称 3D 探索游戏，融合开放世界收集、辩论与阅读。玩家扮演一位初到柏拉图学园的旅者，在学院与周边自然环境中探索，收集古物与铭文，发掘学园的历史秘密，并通过哲学辩论与 AI 对话推进剧情。游戏场景基于柏拉图学园（Academy of Plato）的真实空间布局重建，包含走廊、大厅、庭院、图书馆、阶梯教室等核心建筑，以及周边的泉水、树林、山岩等自然环境。",
+          "children": [
+            {
+              "title": "世界观设定",
+              "content": "游戏以古希腊理想城邦为背景，聚焦于柏拉图学园这一全希腊的哲学与科学中心。学园中散布着大量承载历史记忆的古物与铭文碎片，玩家通过收集与释读逐步拼凑学园的全貌。AI 驱动的 NPC 可以在哲学辩论中检验玩家的逻辑与学识。整个体验以「探索—收集—思辨」为循环，没有强制线性剧情，玩家通过自己的选择与行动推进知识图谱的展开。",
+              "extra": "当前版本仅包含学院院落（Platonas academy）场景，周边自然环境尚在搭建中；世界观深度和剧情事件会随版本迭代逐步丰富。"
+            },
+            {
+              "title": "技术栈概述",
+              "content": "基于 Godot 4.7 引擎，三维渲染采用 Forward Plus 模式；使用 Terrain3D 插件实现大范围地形分块流式加载；游戏采用 3D Z-up 世界坐标系，混合使用 3D Canvas 层与 Noesis GUI 系统实现用户界面；对话与 AI 部分通过自研的 Bot 系统对接大语言模型 API 或本地模型；项目内置 18 个第三方插件辅助开发与运行时功能。",
+              "extra": "引擎最低要求 Godot 4.2.2+，当前开发锁定 4.7 版本；部分插件（如 nobodywho 本地推理）为可选依赖，不会阻塞核心玩法。"
+            },
+            {
+              "title": "架构分层",
+              "content": "项目按职责划分为 7 层：Global（全局逻辑与数据层）→ Character（角色组件）→ Environment（环境系统）→ UI（用户界面与交互）→ Resource（资源与数据）→ Scene（场景装配）→ Visual（画面表现）。其中 Global 层包含约 20 个 autoload 单例与多个静态管理器类，是游戏逻辑的核心中枢。",
+              "extra": "各层之间的通信主要经过 autoload 信号机制，避免直接引用导致的耦合。具体单例列表见「全局系统」模块。"
+            }
+          ]
+        },
+        {
+          "title": "基础操作",
+          "summary": "角色移动、跳跃、视角控制与基础交互方式。",
+          "children": [
+            {
+              "title": "移动",
+              "action": "W / A / S / D 或方向键",
+              "content": "控制角色朝当前镜头方向前后左右移动。移动基于摄像机朝向的四方向映射，不依赖角色自身朝向。按住 Shift 可加速奔跑。",
+              "extra": "角色控制器基于 CharacterBody3D 实现；当前版本未实现下蹲与翻滚动作。移动速度等参数在 PlayerData.gd 中定义。"
+            },
+            {
+              "title": "跳跃",
+              "action": "空格键",
+              "content": "让角色向上跃起。跳跃需要站在地面且不处于移动锁定状态。跳跃高度与重力常数在 PlayerData.gd 中可调。",
+              "extra": "水下区域暂未实现跳跃限制；部分场景边缘无阻挡，请注意勿从高处跌落。"
+            },
+            {
+              "title": "视角控制",
+              "action": "移动鼠标",
+              "content": "旋转摄像机观察角色周围环境。水平旋转控制摄像机左右环顾，垂直旋转控制俯仰角度。",
+              "extra": "垂直视角有上下限（PlayerData.gd 中定义），防止摄像机过翻；鼠标灵敏度可在设置面板中调节。"
+            },
+            {
+              "title": "交互",
+              "action": "E 键",
+              "content": "靠近可交互对象（古物、书籍、传送锚点、辩论触发区等）时屏幕会出现交互提示，按 E 键触发对应交互。部分特殊交互对象可能使用其他按键。",
+              "extra": "交互范围由检测射线长度决定，具体值在 PlayerData.gd 或对应交互脚本中定义；交互时角色会被短暂锁定移动。当 LineEdit 或 TextEdit 处于焦点时，键盘动作会被 TypingManager 拦截，避免误触。"
+            }
+          ]
+        },
+        {
+          "title": "界面面板",
+          "summary": "游戏内各个功能面板的打开方式与用途说明。所有面板由 UIManager 统一管理，同一时间只能打开一个面板（单面板互斥锁）。",
+          "children": [
+            {
+              "title": "旅行者手记",
+              "action": "J 键",
+              "content": "打开或关闭旅行者手记面板。手记包含五个标签页：古物（已发现与已收集的古物图鉴）、铭文（已释读的铭文全文）、旅程（已解锁区域的旅行记录）、成就（各分类成就列表与进度）、进度（古物/铭文/区域/成就的综合完成度统计与启阅/冥想次数）。已收集的古物支持点击进入全屏三维查看器近距离端详。",
+              "extra": "面板内容来自 CollectibleManager（古物）、InscriptionManager（铭文）、RegionManager（区域）、RecordManager（统计）以及 AchievementContent（成就），打开面板时会自动刷新数据。成就进度数据由 UIManager 管理的 AchievementSystem 提供。"
+            },
+            {
+              "title": "任务面板",
+              "action": "L 键",
+              "content": "打开或关闭任务面板。左侧为任务列表（可按进行中/已完成筛选），右侧显示选中任务的详情，包含标题、描述、状态徽章、触发条件、完成目标，以及与其他任务的前置/后置/互斥关系。面板不修改任务状态，所有任务逻辑由 TaskManager 调度。",
+              "extra": "任务数据来自 Resource/Data/Task/tasks.json，由 TaskManager 动态计算完成度。任务状态包括 HIDDEN（未激活）、ACTIVE（进行中）、COMPLETED（已完成）和 EXCLUDED（被互斥任务排除）。"
+            },
+            {
+              "title": "设置面板",
+              "action": "T 键",
+              "content": "打开或关闭设置面板。包含四个标签页：个人空间（昵称、生日信息编辑与保存）；游戏配置（LLM 服务商、接口地址、模型名、API 密钥、超时、温度等连接参数，以及强制离线模式开关）；游戏资源（日记记录重置、一键重置所有记录并重载场景）；个人偏好（音乐/场景/界面三条音量滑杆、界面音效开关、全屏切换）。",
+              "extra": "配置保存到 user://settings.cfg。音量控制三条独立总线（Music/Audio/UI）。LLM 配置由 BotManager 管理密钥优先级：运行时注入 > 定义资源 > 环境变量。API 密钥不会被记录在日志中。"
+            },
+            {
+              "title": "全屏地图",
+              "action": "M 键",
+              "content": "打开或关闭全屏地图。地图展示学园全图底图（由 MapBoard 拼接的瓦片图），其上叠加玩家位置与朝向箭头、已发现的区域标记与传送锚点标记。鼠标可拖动视口，悬停标记弹出详情弹窗（名称、类型、描述与交互按钮）：传送锚点可发起传送请求、区域标记暂未开放详情页。右上角关闭按钮可退出全屏地图。",
+              "extra": "全屏地图打开期间锁定玩家移动与视角控制（由 MapManager 协调）。地图由 MapCoordinateManager 统一换算世界坐标→地图像素坐标→瓦片坐标。底图支持临时卡通版与最终手绘版自动切换（所有瓦片齐全时优先使用最终版）。传送由 TeleportManager 协调：淡入遮罩→卸载旧区域→线程加载目标→放置玩家→淡出遮罩。"
+            },
+            {
+              "title": "小地图",
+              "action": "在全屏地图外自动显示",
+              "content": "屏幕右下角圆形小地图，玩家始终位于圆心，底图与图标随玩家移动反向平移以保持准确方位。玩家箭头随角色朝向同步旋转。小地图上所有标记为纯展示不可交互。底部提供展开按钮（进入全屏地图）与关闭按钮。地图裁切为圆形，外圈有方位刻度与北向标记。",
+              "extra": "小地图不锁定移动与视角；底图缩放与视图尺寸为脚本常量，不随视口自适应。图标在小地图中全部为不可交互状态。"
+            },
+            {
+              "title": "游戏咨询",
+              "action": "G 键",
+              "content": "打开或关闭游戏咨询面板。该面板包含两个模式：说明书模式（左侧按模块目录浏览游戏玩法与项目文件说明，右侧显示内容详情，顶部面包屑导航可逐级回退）和 AI 咨询模式（通过内置 Bot 智能体直接问答游戏相关问题）。右上角关闭按钮、Esc 键或点击暗色遮罩均可关闭。",
+              "extra": "说明书数据来自 fs_data.json 与 game_data.json；AI 咨询依赖 BotManager 管理的咨询智能体（ConsultAgent），智能体通过检索项目内资料回答问题。面板不写死快捷键，快捷键由 UIManager 通过 open_guide 输入动作接入。"
+            },
+            {
+              "title": "图书馆",
+              "action": "在 3D 世界中靠近书籍按 E 打开",
+              "content": "直接与 3D 世界中的书本交互时，播放飞入手持动画后打开阅读面板。阅读界面左侧为功能按钮（返回、目录、上一章、下一章、书签），右侧为正文区域，底部可弹出目录弹窗与书签弹窗。阅读进度自动保存，下次打开同一本书时恢复到上次位置。",
+              "extra": "世界中的书籍由 InteractableBook 实现，通过 BookInteractionManager 协调打开流程并触发图书馆解锁记录（LibraryManager）。图书馆面板（LibraryPanel）可浏览书库按作者/书目分层列表，已解锁的书籍支持在面板中直接打开阅读器（LibraryReader）。阅读器支持多书签功能。"
+            },
+            {
+              "title": "辩论界面",
+              "action": "进入 3D 世界中的辩论触发区自动开启",
+              "content": "当玩家进入辩论触发区域（DebateZone）后，屏幕弹出提示并按 E 键进入辩论。辩论界面有两种呈现模式：HUD 覆盖层模式（NPC 辩论）与全屏辩论厅模式（正式辩论）。界面包含对手头像、对话记录（带打字机效果）、输入框与发送按钮、回合数显示、待评判状态、自动评判按钮、结果页（胜/负/平）与再辩/退出选项。",
+              "extra": "辩论系统由 DebateSession 状态机驱动（IDLE→WAITING_PLAYER→AI_THINKING→WAITING_PLAYER→...→JUDGING→FINISHED），支持 EASY/NORMAL/HARD 三级难度。AI 回复通过 BotManager 获取辩论智能体（使用 BotAdapter.ask_raw()），LLM 不可用时自动降级到 MockRes 内置回复库。辩论结果会通知 TaskManager 推进任务与成就判定。"
+            }
+          ]
+        },
+        {
+          "title": "特色玩法",
+          "summary": "冥想、收集、辩论、阅读、成就与任务系统等核心游玩内容。",
+          "children": [
+            {
+              "title": "探索与区域解锁",
+              "content": "玩家在 3D 世界中自由探索学院建筑与自然环境。首次进入一个新的区域时自动解锁该区域，记录在 RegionManager 中。已解锁的区域会出现在旅行者手记的旅程页与全屏地图上。区域解锁会触发任务进度推进，并可能解锁新成就。",
+              "extra": "区域通过场景中的 RegionAnchor 节点定义，使用分组名 region_zone。区域解锁为只增不删的永久记录。当前可解锁区域包括学院的走廊、大厅、教室、庭院、图书馆、阶梯教室等核心空间。"
+            },
+            {
+              "title": "古物收集",
+              "content": "场景中散布着各种承载历史记忆的古物（如雕像、容器、石板等），靠近后按 E 键拾取。每件古物收集后永久记录在 CollectibleManager 台账中。集齐一定数量的古物会触发成就判定。古物可在旅行者手记的古物页查看全息缩略图，已收集的古物支持全屏三维近距离查看。",
+              "extra": "古物台账只增不减，唯一清空途径是设置面板中的重置记录。古物的模型路径在第一次注册时被永久记忆，因此即使对应子场景未被加载，手记中仍能显示该古物的条目。CollectibleManager 会实时弹出收集反馈提示框，并在全部收集完成时触发祝贺信号。"
+            },
+            {
+              "title": "铭文发现",
+              "content": "场景中墙面或石板上刻有古代铭文，靠近后按 E 键释读。每段铭文被记录在 InscriptionManager 中，内容会在旅行者手记的铭文页以富文本形式展示。铭文内容通常包含学园历史的线索或古希腊哲学名句。",
+              "extra": "铭文发现记录只增不删。铭文内容受限于场景中预设的铭文节点数量。铭文文本编辑在铭文数据文件中维护，无需修改场景。"
+            },
+            {
+              "title": "冥想",
+              "action": "B 键进入/退出冥想状态",
+              "content": "进入冥想后画面变暗并出现暗角效果，视野拉近，以柔焦模糊呈现。屏幕上方轮播古希腊哲学名言语录，背景音乐切换为冥想专用音轨，画面四周漂浮粒子光点。退出冥想后完成一次冥想计数，该记录会推进相关成就判定并计入旅行者进度页。",
+              "extra": "冥想系统由 MeditationSystem（autoload）实现。语录数据来自古希腊哲学语录库。冥想效果的视觉参数（暗角强度、模糊程度、FOV 变化量等）可调整。"
+            },
+            {
+              "title": "哲学辩论",
+              "content": "辩论是游戏的核心思辨玩法。触发辩论后，玩家与 AI 对手围绕给定辩题依次发言。AI 会引用原始哲学文本（如柏拉图《理想国》原文）作为论据来源。辩论在达到预设回合数后进入自动评判阶段，由 LLM 法官从逻辑、修辞、引证等维度打分并判定胜方。胜负结果会影响任务推进与成就解锁。",
+              "extra": "辩论系统支持三档难度（EASY 5 回合 / NORMAL 8 回合 / HARD 12 回合），影响 AI 回复质量与评判严格度。引用原文来自 debate_source_library.gd，缺原文的辩题会标注不可用。全局同一时间只允许一场辩论（由 DebateCore 互斥锁保证）。辩论配置（模型温度、最大 Token、强制离线等）在设置面板的游戏配置页中管理。"
+            },
+            {
+              "title": "书籍阅读",
+              "content": "玩家可以在 3D 世界中发现并拾取书籍，或在图书馆面板中浏览已解锁的书目并打开阅读器。阅读器支持上一章/下一章、按目录跳转、添加/删除书签、自动保存阅读进度。所有阅读数据跨局保留。已解锁的书籍包括亚里士多德的著作（10 本）和柏拉图的著作（《申辩篇》《游叙弗伦篇》《克里托篇》）。",
+              "extra": "书籍数据（BookData 资源）存储在 Resource/Book/Content/ 和 Resource/Book/Invocation/ 目录下。阅读进度保存在 user:// 下的 ConfigFile 中。图书馆面板中的书目索引来自 library_index.json。3D 世界中书籍的封面贴图与交互动画由 InteractableBook 制作。阅读界面支持开合动画与音效反馈。"
+            },
+            {
+              "title": "成就系统",
+              "content": "游戏内置了覆盖多个维度的成就体系，按分类在旅行者手记中展示。成就触发条件涵盖区域解锁（全部/特定）、古物收集（全部/特定数量）、铭文发现（全部/特定数量）、冥想次数、启阅次数、书籍阅读、地图使用、传送使用、辩论结果（胜/负/平/参与）、辩论配置完成与任务完成。隐藏成就在解锁前显示为问号。",
+              "extra": "成就数据存储在 Resource/Data/Achievement/achievements.json 中。触发条件支持 18 种游戏事件的组合逻辑。成就解锁由 AchievementSystem 监听各管理器的信号评估，AchievementSystem 是 UIManager 的子节点，非 autoload。成就判定完全基于事件驱动，不依赖轮询。"
+            },
+            {
+              "title": "任务系统",
+              "content": "任务系统将玩家的探索、收集与辩论行为组织成结构化的引导链条。任务状态经过 HIDDEN→ACTIVE→COMPLETED 或 EXCLUDED（被互斥任务排除）的流转。任务可以设置前置条件（先完成特定任务）和互斥关系（二选一）。任务管理器监听约 20 个来自各系统的信号，事件驱动地推进进度与状态切换。",
+              "extra": "任务定义存储在 Resource/Data/Task/tasks.json。任务管理器（TaskManager）是 autoload，负责条件评估与状态维护。任务条件支持丰富的逻辑组合，包括事件计数、区域成员检查、古物收集检查等。完成任务会通知成就系统触发对应成就判定。"
+            }
+          ]
+        },
+        {
+          "title": "全局系统",
+          "summary": "项目核心架构与全局管理器（autoload / class_name）说明。所有 autoload 在项目启动时自动初始化，class_name 静态管理器在使用时按需加载。",
+          "children": [
+            {
+              "title": "Autoload 单例",
+              "content": "项目注册了 20 个 autoload 单例：UIManager（UI 面板调度与互斥）、TaskManager（任务调度引擎）、RecordManager（手记与冥想计数，桥接成就）、BotManager（LLM 配置与智能体注册）、LibraryManager（图书馆索引与阅读记录）、BookInteractionManager（3D 书籍交互流程）、AudioManager（界面音效）、MeditationSystem（冥想全流程控制）、CollectibleManager（古物台账）、InscriptionManager（铭文台账）、RegionManager（区域解锁台账）、MapManager（地图生命周期与输入锁定）、TeleportManager（传送流程协调）、TypingManager（输入框拦截）、DialogueManager（对话系统）、PhantomCameraManager（虚拟相机系统）、MCPRuntimeServer（MCP 桥接服务）等。",
+              "extra": "部分单例之间存在信号依赖关系，启动顺序在 project.godot 中已固定。静态管理器（ChunkManager、RenderManager、MusicManager、SoundManager、DebateCore）无 autoload，导入 class_name 后直接使用。"
+            },
+            {
+              "title": "数据持久化层级",
+              "content": "游戏数据分为两层：静态只读数据（Resource/Data/ 目录下的 JSON、.tres 文件，运行时只读不写）和动态用户数据（通过 Info 模块存入 user:// 目录下的 .cfg 文件，包括古物台账 collectibles.cfg、铭文记录 inscriptions.cfg、区域记录 regions.cfg、阅读进度 reading_progress.cfg、书签 library_bookmarks.cfg、任务记录 tasks.cfg、手记进度 journal_progress.cfg、设置 settings.cfg、LLM 配置 bot_llm.cfg 等）。",
+              "extra": "所有动态数据路径在 Global/Setting/Paths/ 相关脚本中统一定义。重置功能（设置面板中的日记重置与一键重置）会删除对应的 .cfg 文件。打包为只读后无法写入动态数据，因此开发调试使用编辑器运行。"
+            },
+            {
+              "title": "事件驱动架构",
+              "content": "游戏核心玩法围绕事件驱动架构构建：玩家的任何操作（移动、交互、收集、辩论等）都不是直接触发逻辑，而是触发对应管理器的信号，再由 TaskManager 与 AchievementSystem 监听信号进行任务进度推进与成就判定。主要信号包括：region_unlocked、relic_collected、inscription_discovered、meditation_finished、book_opened、map_opened、teleport_used、debate_finished/won/lost/draw、task_completed、achievement_unlocked 等。",
+              "extra": "这种架构的好处是新增玩法时只需在对应管理器发出新信号，TaskManager 和 AchievementSystem 添加对应监听即可，无需修改既有逻辑。信号使用 Godot 内置信号机制。"
+            }
+          ]
+        },
+        {
+          "title": "环境与渲染",
+          "summary": "3D 世界环境系统、地形流式加载、区域管理与渲染优化。",
+          "children": [
+            {
+              "title": "地形流式加载",
+              "content": "主世界采用 Terrain3D 插件与自定义 ChunkManager 结合的分块流式加载方案。世界被划分为多个地形区块（chunk），每个区块有高细节（完整场景）和低细节（代理模型）两个层级。玩家接近时按 FIFO 队列线程加载高细节场景并激活，远离后经延迟（3-15 秒）自动卸载。同一时刻只允许一个高细节区块加载中。",
+              "extra": "区块加载受 ChunkManager 的每帧预算限制（instantiate_per_frame=1, attach_node_budget=40 节点, attach_time_budget_msec=2.0ms），避免因同时加载过多节点导致卡顿。RenderManager 在区块激活后进一步管理节点级 LOD，按距离卸载远距离网格的 Mesh。区块生命周期由 ChunkLifecycle 状态机管理（STAGING→ACTIVE→INACTIVE）。"
+            },
+            {
+              "title": "区域音乐系统",
+              "content": "场景中分布着 MusicAnchor 区域（Area3D），玩家进入时触发对应区域的背景音乐播放。MusicManager 按优先级仲裁：高优先级的区域覆盖低优先级的，离开时支持淡出或 ducking（降低音量）。切换有 0.5 秒的防抖延迟，避免在边界频繁切换。",
+              "extra": "当前定义了四种播放模式：单曲循环、随机选曲、序列播放与无变化。MusicAnchor 支持淡入淡出时长参数。音乐资源配置在 Resource/Audio 目录中。"
+            },
+            {
+              "title": "场景光照与天空",
+              "content": "场景使用 Godot 3D 前向渲染（Forward Plus）模式。天空盒由 sky_3d 插件生成程序化大气散射天空，支持昼夜循环参数调节。场景中主要使用烘焙光照（Baked Lightmap）结合 OmniLight3D 补光。喷泉等水体使用自定义着色器（fountain_pond_water.gd）模拟动态水面效果。",
+              "extra": "喷泉和水面效果使用程序化 Shader 材质，不依赖外部贴图，复制到任何场景即可复用。环境雾气通过 fog.gd 的 GPU 粒子系统模拟。"
+            }
+          ]
+        },
+        {
+          "title": "AI 与 Bot 系统",
+          "summary": "大模型集成、检索增强生成（RAG）与智能体架构。",
+          "children": [
+            {
+              "title": "Bot 智能体架构",
+              "content": "Bot 智能体采用组件化架构：BaseAgent 基座节点（场景）组装了 Adapter（统一适应接口）、LanguageProcessor（语言调度中枢）、FallbackRouter（降级路由）、APIClient（远程 API）、ModelRunner（本地模型）、JSONMatcher/TXTMatcher（资料检索）与 BotHSM（分层状态机）等组件。统一适应接口 BotAdapter 提供 ask() 方法，屏蔽底层的模型选择、检索与降级复杂度。",
+              "extra": "智能体通过依赖注入绑定 PersonaRes（人格设置）、DefinitionRes（模型配置）、RetrievalRes（检索配置）和 SpecialtyBase（特化能力）四个资源。咨询面板和辩论系统各自创建独立的智能体实例，互不干扰。"
+            },
+            {
+              "title": "语言来源与降级",
+              "content": "智能体支持三种语言来源：远程大模型 API（OpenAI 兼容协议）、本地 GGUF 模型推理（通过 nobodywho 或 Godot Llama 插件）与项目内资料检索（JSON/TXT 关键词匹配）。从业者按优先顺序自动降级：远程 API→本地模型→资料检索。FallbackRouter 负责路由选择，API 超时或密钥错误时自动降级。",
+              "extra": "远程 API 支持 DeepSeek、OpenAI、通义、Ollama 等服务。本地模型为可选项，插件未安装时安静报告不可用。资料检索使用 CJK 双字词元与英文单词混合分词法，不依赖外部分词库。检索来源包括 fs_data.json（文件级说明）和 game_data.json（玩法说明）。"
+            },
+            {
+              "title": "辩论智能体",
+              "content": "辩论系统使用独立的辩论智能体（DebateAgent），通过 BotManager.get_debate_agent() 创建，使用 BotAdapter.ask_raw() 方法（不维护对话历史，逐轮独立推理）。AI 回复会引用 debate_source_library.gd 中的原文库内容。LLM 不可用时自动降级到 MockRes 内置的预设回复。评判环节由 LLM 法官独立评审辩论过程并给出评分与胜负判定。",
+              "extra": "辩论智能体的配置（服务商、模型名、温度、最大 Token）可在设置面板的游戏配置页中调整。评判 JSON 包含分数（0-100）、胜者与评语，非 JSON 返回会被兜底解析。"
+            },
+            {
+              "title": "咨询智能体",
+              "content": "咨询智能体（ConsultAgent）服务于游戏咨询面板的 AI 问答模式。与辩论智能体的区别在于：维护完整对话历史（可配置回溯轮数）、配置了针对游戏玩法与文件阐述的检索知识库（覆盖 fs_data.json 与 game_data.json）、输出包含回答来源标识（remote/local/retrieval）。",
+              "extra": "咨询智能体支持对话重置（清空历史后重新以问候语开场）。回复中会显示来源（provider）与耗时（elapsed_ms），便于玩家了解回答来自远程 API、本地模型还是离线检索。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

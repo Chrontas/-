@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>画面展示 · 理想之城 ΠΟΛΙΤΕΙΑ</title>
+  <meta name="description" content="《理想之城》画面与视觉展示：学园舆图与传送锚点、14 件古物图鉴、7 位辩手肖像、馆藏典籍封面与古希腊学园氛围概念图。">
+  <link rel="icon" type="image/svg+xml" href="../Assets/images/favicon.svg">
+  <link rel="stylesheet" href="../Assets/css/main.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="理想之城 首页">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5L12 4l9 4.5"/><path d="M5 8.5h14"/><path d="M6.5 8.5v8M10 8.5v8M14 8.5v8M17.5 8.5v8"/><path d="M4 16.5h16"/><path d="M3 20h18"/></svg></span>
+      <span class="logo-cn">理想之城</span>
+      <span class="logo-gr">ΠΟΛΙΤΕΙΑ</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="展开导航" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="../index.html">首页</a>
+      <a href="features.html">玩法特色</a>
+      <a href="gallery.html">画面展示</a>
+      <a href="download.html">下载游戏</a>
+      <a href="editor.html">资源编辑器</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero small">
+  <div class="hero-bg" style="background-image:url('../Assets/images/map-cartoon.webp')"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-greek reveal">GALLERY · 舆图 · 古物 · 群像</div>
+    <h1 class="reveal">画面展示</h1>
+    <p class="hero-tag reveal">学园舆图、十四件古物图鉴、七位辩手肖像、馆藏封面与古希腊学园的氛围概念图。点击任意图片可放大查看。</p>
+  </div>
+</section>
+
+<nav class="subnav" aria-label="本页目录">
+  <div class="wrap">
+    <a href="#map">学园舆图</a>
+    <a href="#relics">古物图鉴</a>
+    <a href="#debate-squad">辩坛群像</a>
+    <a href="#library">馆藏封面</a>
+    <a href="#atmosphere">学园风物</a>
+  </div>
+</nav>
+
+<section class="block flush" id="map">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">MAP · 舆图</div>
+      <h2>学园舆图与传送锚点</h2>
+      <p>全屏地图（M）展示学园全图，叠加玩家朝向、区域标记与传送锚点。底图支持临时卡通版与最终手绘版自动切换：所有瓦片齐全时优先使用最终版。</p>
+    </div>
+    <div class="split">
+      <div>
+        <div class="map-switch" role="group" aria-label="切换舆图底图">
+          <button type="button" class="on" data-src="../Assets/images/map-cartoon.webp" data-alt="学园舆图 · 临时卡通版">手绘舆图</button>
+          <button type="button" data-src="../Assets/images/map-scan.webp" data-alt="学园舆图 · 线稿扫描版">线稿扫描</button>
+        </div>
+        <div class="map-stage frame" style="margin:0;padding:10px">
+          <img id="mapImg" class="zoomable" src="../Assets/images/map-cartoon.webp" alt="学园舆图 · 临时卡通版" data-zoom data-cap="学园舆图 · 游戏内地图底图（可点击切换手绘舆图 / 线稿扫描）">
+        </div>
+        <p class="note" style="margin-top:12px">小地图常驻屏幕右下角：玩家位于圆心，底图与图标随移动反向平移，箭头随角色朝向旋转；底部提供展开与关闭按钮。</p>
+      </div>
+      <div>
+        <div class="map-caps" style="grid-template-columns:1fr;margin-top:0">
+          <div class="mini-card">
+            <h4>柏拉图学园 <span class="tag">区域 · Platonas academy</span></h4>
+            <p>学园的回廊环抱中庭，红瓦与白石在树影间交错。清晨的柱廊下常有辩者往来，中庭的喷泉是全园的水声与谈资之源。</p>
+          </div>
+          <div class="mini-card">
+            <h4>学院图书馆 <span class="tag">区域 · College library</span></h4>
+            <p>林间高台上矗立的圆形藏书馆，穹顶如星盘般收拢。馆内书架排列如环，收藏着来自各地的抄本与对话录，是学园最安静也最喧哗的角落。</p>
+          </div>
+          <div class="mini-card">
+            <h4>学园南门锚点 <span class="tag">传送锚点</span></h4>
+            <p>位于学园南侧林荫入口的传送锚点。踏上此处，可瞬间回到学园门前，面向红瓦回廊。</p>
+          </div>
+          <div class="mini-card">
+            <h4>图书馆前庭锚点 <span class="tag">传送锚点</span></h4>
+            <p>立在圆形藏书馆西侧林间空地的传送锚点。由此出发，几步便可踏入穹顶下的书廊。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="relics">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">RELICS · 古物图鉴</div>
+      <h2>十四件古物</h2>
+      <p>每件古物拾取后永久记入手记，可在旅行者手记中进入全屏三维查看器近距离端详。以下图标均来自游戏内古物资源。</p>
+    </div>
+    <div class="relics">
+      <figure class="relic" data-zoom data-cap="金常春藤花冠 · 常春藤是狄奥尼索斯与诗人的圣物，金色花冠象征着竞赛与诗艺的荣光。">
+        <img src="../Assets/images/relic-ivy-crown.webp" alt="金常春藤花冠" loading="lazy">
+        <figcaption>金常春藤花冠</figcaption>
+      </figure>
+      <figure class="relic" data-zoom data-cap="海洋生物纹陶瓶 · 瓶身绘有章鱼与海豚等海族纹样，是科林斯与爱琴海陶工的典型母题。">
+        <img src="../Assets/images/relic-sea-pottery.webp" alt="海洋生物纹陶瓶" loading="lazy">
+        <figcaption>海洋生物纹陶瓶</figcaption>
+      </figure>
+      <figure class="relic" data-zoom data-cap="雅典娜猫头鹰银币 · 正面为女神雅典娜，背面为猫头鹰与橄榄枝——古典时期雅典的流通银币。">
+        <img src="../Assets/images/relic-owl-coin.webp" alt="雅典娜猫头鹰银币" loading="lazy">
+        <figcaption>雅典娜猫头鹰银币</figcaption>
+      </figure>
+      <figure class="relic" data-zoom data-cap="麦穗银币 · 以麦穗为纹的银币，见证着古希腊殖民城邦的农业与贸易。">
+        <img src="../Assets/images/relic-wheat-coin.webp" alt="麦穗银币" loading="lazy">
+        <figcaption>麦穗银币</figcaption>
+      </figure>
+      <figure class="relic" data-zoom data-cap="科林斯飞马银币 · 珀伽索斯飞马是科林斯城的标志，铸于银币之上，流传于整个地中海。">
+        <img src="../Assets/images/relic-pegasus-coin.webp" alt="科林斯飞马银币" loading="lazy">
+        <figcaption>科林斯飞马银币</figcaption>
+      </figure>
+      <figure class="relic" data-zoom data-cap="黄金蛇形手镯 · 盘绕的蛇形金镯，是希腊化时期贵族常见的饰物。">
+        <img src="../Assets/images/relic-gold-bracelet.webp" alt="黄金蛇形手镯" loading="lazy">
+        <figcaption>黄金蛇形手镯</figcaption>
+      </figure>
+      <figure class="relic" data-zoom data-cap="陶土船模型 · 一件手工捏制的陶船，寄托着古希腊人对远航与海神的祈愿。">
+        <img src="../Assets/images/relic-clay-ship.webp" alt="陶土船模型" loading="lazy">
+        <figcaption>陶土船模型</figcaption>
+      </figure>
+      <figure class="relic" data-zoom data-cap="宙斯的雷霆 · 雷霆是神王宙斯最著名的标志与武器，象征不可抗拒的权威。">
+        <img src="../Assets/images/relic-zeus-thunder.webp" alt="宙斯的雷霆" loading="lazy">
+        <figcaption>宙斯的雷霆</figcaption>
+      </figure>
+      <figure class="relic" data-zoom data-cap="阿尔忒弥斯的猎弓 · 月神与狩猎女神阿尔忒弥斯的猎弓，常伴于山林之间。">
+        <img src="../Assets/images/relic-artemis-bow.webp" alt="阿尔忒弥斯的猎弓" loading="lazy">
+        <figcaption>阿尔忒弥斯的猎弓</figcaption>
+      </figure>
+      <figure class="relic" data-zoom data-cap="阿波罗的银弓 · 光明与预言之神阿波罗的银弓，传说其箭从不失手。">
+        <img src="../Assets/images/relic-apollo-bow.webp" alt="阿波罗的银弓" loading="lazy">
+        <figcaption>阿波罗的银弓</figcaption>
+      </figure>
+      <figure class="relic" data-zoom data-cap="赫尔墨斯的带翼凉鞋 · 信使之神赫尔墨斯的带翼凉鞋，令其往来神界与人间。">
+        <img src="../Assets/images/relic-hermes-sandals.webp" alt="赫尔墨斯的带翼凉鞋" loading="lazy">
+        <figcaption>赫尔墨斯的带翼凉鞋</figcaption>
+      </figure>
+      <figure class="relic" data-zoom data-cap="埃勾斯的剑与凉鞋 · 雅典国王埃勾斯以剑与凉鞋认出亲子忒修斯。">
+        <img src="../Assets/images/relic-aegeus-sword.webp" alt="埃勾斯的剑与凉鞋" loading="lazy">
+        <figcaption>埃勾斯的剑与凉鞋</figcaption>
+      </figure>
+      <figure class="relic" data-zoom data-cap="厄洛斯的金箭与铅箭 · 爱神厄洛斯的两支箭：金箭点燃爱火，铅箭熄灭情意。">
+        <img src="../Assets/images/relic-eros-arrows.webp" alt="厄洛斯的金箭与铅箭" loading="lazy">
+        <figcaption>厄洛斯的金箭与铅箭</figcaption>
+      </figure>
+      <figure class="relic" data-zoom data-cap="赫菲斯托斯的隐形罗网 · 工匠之神赫菲斯托斯锻造的罗网，曾以无形之线缚住偷情者。">
+        <img src="../Assets/images/relic-hephaestus-net.webp" alt="赫菲斯托斯的隐形罗网" loading="lazy">
+        <figcaption>赫菲斯托斯的隐形罗网</figcaption>
+      </figure>
+    </div>
+    <div class="callout" style="margin-top:26px">
+      <b>十五段铭文</b>：除 14 件古物之外，学园里还藏着 15 段古希腊铭文（如「认识你自己」「凡事勿过度」「全希腊立于刀锋之上」）。靠近石碑按 <span class="kbd-inline">E</span> 释读，原文与释义会一起收入手记。
+    </div>
+  </div>
+</section>
+
+<section class="block" id="debate-squad">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">PERSONAE · 辩坛群像</div>
+      <h2>七位辩手</h2>
+      <p>每位人物都有独立的人格设定、身份立场与专属立绘，由 AI 智能体在辩论中扮演。</p>
+    </div>
+    <div class="people wide">
+      <div class="person">
+        <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy">
+        <div>
+          <h4>苏格拉底</h4>
+          <div class="role">雅典的牛虻</div>
+          <p>正义与德性是灵魂的秩序与知识；人应当经由追问与省察追求善，而不是屈从于习俗、强权或多数人的意见。</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="../Assets/images/portrait-glaucon.webp" alt="格劳孔" loading="lazy">
+        <div>
+          <h4>格劳孔</h4>
+          <div class="role">阿里斯同之子，雅典贵族青年</div>
+          <p>要证明正义本身值得追求，而不能只证明正义有好名声；为此他替不正义做“最强的论证”来挑战苏格拉底。</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="../Assets/images/portrait-thrasymachus.webp" alt="色拉叙马霍斯" loading="lazy">
+        <div>
+          <h4>色拉叙马霍斯</h4>
+          <div class="role">卡尔凯顿的智术师</div>
+          <p>正义不过是强者的利益；法律是统治者为自己制定的东西；人只应追求自己的利益，所谓“正义的人”不过是吃亏的傻瓜。</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="../Assets/images/portrait-adeimantus.webp" alt="阿得曼托斯" loading="lazy">
+        <div>
+          <h4>阿得曼托斯</h4>
+          <div class="role">阿里斯同之子，格劳孔之弟</div>
+          <p>质疑正义的教化与名声：诗人们与父辈只教人求正义之名，而非正义之实；渴望听到正义本身的辩护。</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="../Assets/images/portrait-meletus.webp" alt="墨勒托斯" loading="lazy">
+        <div>
+          <h4>墨勒托斯</h4>
+          <div class="role">控告苏格拉底的雅典青年</div>
+          <p>苏格拉底不敬城邦所奉的神、引入新神灵，并且败坏青年；为了城邦的虔敬与秩序，必须追究其罪。</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="../Assets/images/portrait-pausanias.webp" alt="泡赛尼阿斯" loading="lazy">
+        <div>
+          <h4>泡赛尼阿斯</h4>
+          <div class="role">雅典名士，阿伽通之伴</div>
+          <p>爱有两个：属天的阿佛洛狄忒（爱灵魂、爱德性）与属民的阿佛洛狄忒（爱肉体）；只有属天的爱才值得赞美。</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="../Assets/images/portrait-phaedrus.webp" alt="斐德若" loading="lazy">
+        <div>
+          <h4>斐德若</h4>
+          <div class="role">雅典青年，爱慕言辞者</div>
+          <p>爱若斯（Eros）是最古老、最伟大的神，能激发人的羞耻心与荣誉感，使人在所爱者面前变得勇敢而高贵。</p>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a class="btn ghost sm" href="features.html#debaters">查看完整人物资料 <svg class="i"><use href="#i-arrow"></use></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="library">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">LIBRARY · 馆藏</div>
+      <h2>馆藏典籍封面</h2>
+      <p>学院图书馆共有 50 部典籍，以下是馆藏《理想国》的封面。</p>
+    </div>
+    <div class="split">
+      <figure class="frame portrait" style="margin:0 auto">
+        <img src="../Assets/images/cover-politeia.webp" alt="《理想国》Platonas Politeia 封面" class="zoomable" data-zoom data-cap="《理想国》· Platonas Politeia · 馆藏封面">
+        <figcaption>《理想国》· Platonas Politeia</figcaption>
+      </figure>
+      <div>
+        <h2 style="margin-top:0">七位作者，五十部作品</h2>
+        <p>从柏拉图的二十二部对话录，到亚里士多德的十五部著作，再到埃斯库罗斯的悲剧、荷马的史诗、德谟克利特的残篇、希罗多德的历史与泰勒斯的断简——馆内书架排列如环，等待旅者逐一启封。</p>
+        <div class="shelf-compact">
+          <span class="chip"><b>Platonas</b>22 部</span>
+          <span class="chip"><b>Aristoteles</b>15 部</span>
+          <span class="chip"><b>Aischylos</b>7 部</span>
+          <span class="chip"><b>Homeros</b>2 部</span>
+          <span class="chip"><b>Demokritos</b>2 部</span>
+          <span class="chip"><b>Herodotos</b>1 部</span>
+          <span class="chip"><b>Thales</b>1 部</span>
+        </div>
+        <ul class="check-list">
+          <li>靠近书架上的书按 E 翻开，阅读进度自动保存</li>
+          <li>目录跳转、上一章 / 下一章与多书签</li>
+          <li>已解锁书籍可在图书馆面板中直接打开阅读器</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn sm" href="features.html#library">查看完整书目</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="atmosphere">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">ATMOSPHERE · 学园风物</div>
+      <h2>古希腊学园的氛围概念图</h2>
+      <p>从神庙山门到市集、会饮、剧场与陶坊，这组画面描绘了《理想之城》所追寻的古典世界气息。</p>
+    </div>
+    <div class="gallery">
+      <figure class="shot" data-zoom data-cap="卫城与神庙 · 古希腊时代氛围概念图">
+        <img src="../Assets/images/scene-parthenon.webp" alt="卫城与神庙氛围概念图" loading="lazy">
+        <figcaption>卫城与神庙</figcaption>
+      </figure>
+      <figure class="shot" data-zoom data-cap="学园回廊与山门 · 古希腊时代氛围概念图">
+        <img src="../Assets/images/scene-temple.webp" alt="学园山门氛围概念图" loading="lazy">
+        <figcaption>山门与回廊</figcaption>
+      </figure>
+      <figure class="shot" data-zoom data-cap="市集中的哲学辩谈 · 古希腊时代氛围概念图">
+        <img src="../Assets/images/scene-agora.webp" alt="市集辩谈氛围概念图" loading="lazy">
+        <figcaption>市集辩谈</figcaption>
+      </figure>
+      <figure class="shot" data-zoom data-cap="会饮 · 古希腊时代氛围概念图">
+        <img src="../Assets/images/scene-symposium.webp" alt="会饮氛围概念图" loading="lazy">
+        <figcaption>会饮</figcaption>
+      </figure>
+      <figure class="shot" data-zoom data-cap="露天剧场 · 古希腊时代氛围概念图">
+        <img src="../Assets/images/scene-theatre.webp" alt="露天剧场氛围概念图" loading="lazy">
+        <figcaption>露天剧场</figcaption>
+      </figure>
+      <figure class="shot" data-zoom data-cap="陶坊与彩绘陶瓶 · 古希腊时代氛围概念图">
+        <img src="../Assets/images/scene-pottery.webp" alt="陶坊氛围概念图" loading="lazy">
+        <figcaption>陶坊</figcaption>
+      </figure>
+      <figure class="shot" data-zoom data-cap="雅典宅邸（Oikos）· 古希腊时代氛围概念图">
+        <img src="../Assets/images/scene-oikos.webp" alt="雅典宅邸氛围概念图" loading="lazy">
+        <figcaption>宅邸内院</figcaption>
+      </figure>
+      <figure class="shot" data-zoom data-cap="辩坛上的交锋 · 古希腊时代氛围概念图">
+        <img src="../Assets/images/scene-debate.webp" alt="辩坛交锋氛围概念图" loading="lazy">
+        <figcaption>辩坛交锋</figcaption>
+      </figure>
+    </div>
+    <div class="callout" style="margin-top:24px">
+      <b>说明</b>：本页的舆图、14 件古物图标、7 位辩手立绘与《理想国》封面均取自游戏内资源；「学园风物」一组为古希腊时代氛围概念图，用于呈现美术方向，并非实机运行截图。当前开发版本仅包含学院院落（Platonas Academy）与学院图书馆场景，实机画面待后续公开。
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <div class="eyebrow">READY FOR THE JOURNEY</div>
+        <h2>想亲自走进这座学园？</h2>
+        <p>留下邮箱，开放试玩或上线时第一时间通知你。</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn" href="download.html">下载游戏 <svg class="i"><use href="#i-arrow"></use></svg></a>
+        <a class="btn ghost" href="features.html">回看玩法特色</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="../index.html">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5L12 4l9 4.5"/><path d="M5 8.5h14"/><path d="M6.5 8.5v8M10 8.5v8M14 8.5v8M17.5 8.5v8"/><path d="M4 16.5h16"/><path d="M3 20h18"/></svg></span>
+          <span class="logo-cn">理想之城</span>
+          <span class="logo-gr">ΠΟΛΙΤΕΙΑ</span>
+        </a>
+        <p>《理想之城》是一款以柏拉图学园为舞台的古希腊哲学题材第一人称 3D 探索游戏。在「探索 · 收集 · 思辨」的循环中，与两千年前的智者对谈。</p>
+      </div>
+      <div class="foot-col">
+        <h5>站内导航</h5>
+        <a href="../index.html">首页</a>
+        <a href="features.html">玩法特色</a>
+        <a href="gallery.html">画面展示</a>
+        <a href="download.html">下载游戏</a>
+        <a href="editor.html">资源编辑器</a>
+      </div>
+      <div class="foot-col">
+        <h5>当前版本</h5>
+        <p class="foot-txt">开发中 · 已开放柏拉图学园与学院图书馆场景，周边自然环境与更多内容正在搭建中。<br>引擎：Godot 4.7 · Forward Plus</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>理想之城 · ΠΟΛΙΤΕΙΑ · Ideal City</span>
+      <span>古希腊学园哲学题材 3D 探索游戏 · 官方宣传站</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../Assets/js/common.js"></script>
+<script src="../Assets/js/gallery.js"></script>
+</body>
+</html>

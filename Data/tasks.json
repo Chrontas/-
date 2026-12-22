@@ -1,0 +1,258 @@
+{
+  "instructions": "id 是任务记录层存档标识，请勿随意修改；categories 定义分类名称与排序，tasks 定义任务名称、描述、触发/完成条件及前置、互斥、后续关系，修改保存后重新运行游戏即可生效。条件结构见 Global/General/Task/Core/task_condition.gd。特例化条件统一写 {\"type\": \"special\", \"id\": \"特例化条件id\"}（type 也可写中文别名 \"特殊\"）：在代码 res://Global/General/Task/Condition/special_conditions.gd 中实现并用 SpecialCondition.register(id, evaluator, describer) 注册后，数据文件直接填 type=special 并选择对应 id 即可；当前已提供 debate_ai_configured（成功配置一次辩论游戏内容的 AI 大模型）。",
+  "categories": [
+	{ "id": "journey", "name": "旅程指引", "order": 10 },
+	{ "id": "explore", "name": "探索收藏", "order": 20 },
+	{ "id": "culture", "name": "修身明理", "order": 30 },
+	{ "id": "choice", "name": "道路抉择", "order": 40 },
+	{ "id": "grand", "name": "圆满之旅", "order": 50 }
+  ],
+  "tasks": [
+	{
+	  "id": "first_steps",
+	  "title": "启程",
+	  "description": "踏上理想之城的土地，迈出探索的第一步。解锁任意一处区域锚点，让旅途正式开始。",
+	  "category": "journey",
+	  "order": 10,
+	  "trigger": { "type": "always" },
+	  "completion": { "type": "counter", "name": "region_unlocked", "min": 1 },
+	  "prerequisites": [],
+	  "mutually_exclusive": [],
+	  "successors": ["open_journal", "library_visit", "first_relic"]
+	},
+	{
+	  "id": "open_journal",
+	  "title": "记下第一页",
+	  "description": "打开旅行者手记，让见过的风景与走过的路落成文字。",
+	  "category": "journey",
+	  "order": 12,
+	  "trigger": { "type": "always" },
+	  "completion": { "type": "counter", "name": "journal_opened", "min": 1 },
+	  "prerequisites": ["first_steps"],
+	  "mutually_exclusive": [],
+	  "successors": ["journal_regular"]
+	},
+	{
+	  "id": "journal_regular",
+	  "title": "手记常客",
+	  "description": "多次翻阅手记，把旅途中的见闻与思考一点点沉淀下来。累计翻开手记 5 次。",
+	  "category": "journey",
+	  "order": 14,
+	  "trigger": { "type": "always" },
+	  "completion": { "type": "counter", "name": "journal_opened", "min": 5 },
+	  "prerequisites": ["open_journal"],
+	  "mutually_exclusive": [],
+	  "successors": []
+	},
+	{
+	  "id": "first_achievement",
+	  "title": "初获认可",
+	  "description": "达成任意一项成就，在理想之城留下值得纪念的里程碑。",
+	  "category": "journey",
+	  "order": 16,
+	  "trigger": { "type": "always" },
+	  "completion": { "type": "counter", "name": "achievement_unlocked", "min": 1 },
+	  "prerequisites": [],
+	  "mutually_exclusive": [],
+	  "successors": []
+	},
+	{
+	  "id": "library_visit",
+	  "title": "学院图书馆",
+	  "description": "走进学院图书馆，在书架与卷轴之间寻找知识的回响。",
+	  "category": "journey",
+	  "order": 18,
+	  "trigger": { "type": "always" },
+	  "completion": { "type": "member", "set": "region", "item": "College library" },
+	  "prerequisites": [],
+	  "mutually_exclusive": [],
+	  "successors": []
+	},
+	{
+	  "id": "first_relic",
+	  "title": "第一件古物",
+	  "description": "找到并拾取旅途中的第一件古物，聆听它承载的故事。",
+	  "category": "explore",
+	  "order": 20,
+	  "trigger": { "type": "always" },
+	  "completion": { "type": "counter", "name": "relic_collected", "min": 1 },
+	  "prerequisites": ["first_steps"],
+	  "mutually_exclusive": [],
+	  "successors": ["relic_collector"]
+	},
+	{
+	  "id": "relic_collector",
+	  "title": "古物收藏家",
+	  "description": "继续寻访散落各地的古物，累计收集 8 件收藏。",
+	  "category": "explore",
+	  "order": 22,
+	  "trigger": { "type": "always" },
+	  "completion": { "type": "counter", "name": "relic_collected", "min": 8 },
+	  "prerequisites": ["first_relic"],
+	  "mutually_exclusive": [],
+	  "successors": []
+	},
+	{
+	  "id": "inscription_seeker",
+	  "title": "铭文寻访者",
+	  "description": "留意石碑与器物上的文字，发现第一段古代铭文。",
+	  "category": "explore",
+	  "order": 24,
+	  "trigger": { "type": "always" },
+	  "completion": { "type": "counter", "name": "inscription_discovered", "min": 1 },
+	  "prerequisites": [],
+	  "mutually_exclusive": [],
+	  "successors": ["inscription_scholar"]
+	},
+	{
+	  "id": "inscription_scholar",
+	  "title": "碑文通儒",
+	  "description": "累计发现 10 段铭文，读懂更多古人的心声与告诫。",
+	  "category": "explore",
+	  "order": 26,
+	  "trigger": { "type": "always" },
+	  "completion": { "type": "counter", "name": "inscription_discovered", "min": 10 },
+	  "prerequisites": ["inscription_seeker"],
+	  "mutually_exclusive": [],
+	  "successors": []
+	},
+	{
+	  "id": "map_explorer",
+	  "title": "展开舆图",
+	  "description": "打开地图查看周围区域，了解自己身在何处、路向何方。",
+	  "category": "explore",
+	  "order": 28,
+	  "trigger": { "type": "always" },
+	  "completion": { "type": "counter", "name": "map_opened", "min": 1 },
+	  "prerequisites": [],
+	  "mutually_exclusive": [],
+	  "successors": []
+	},
+	{
+	  "id": "first_teleport",
+	  "title": "初试传送",
+	  "description": "通过地图上的区域锚点完成一次传送。",
+	  "category": "explore",
+	  "order": 30,
+	  "trigger": { "type": "always" },
+	  "completion": { "type": "counter", "name": "teleport_used", "min": 1 },
+	  "prerequisites": [],
+	  "mutually_exclusive": [],
+	  "successors": []
+	},
+	{
+	  "id": "first_meditation",
+	  "title": "静观片刻",
+	  "description": "寻一处安静角落完成一次冥想，让匆忙的心绪慢下来。",
+	  "category": "culture",
+	  "order": 40,
+	  "trigger": { "type": "always" },
+	  "completion": { "type": "counter", "name": "meditation_finished", "min": 1 },
+	  "prerequisites": [],
+	  "mutually_exclusive": [],
+	  "successors": ["meditation_regular"]
+	},
+	{
+	  "id": "meditation_regular",
+	  "title": "心如止水",
+	  "description": "累计完成三次冥想，在静坐中磨砺心性。",
+	  "category": "culture",
+	  "order": 42,
+	  "trigger": { "type": "always" },
+	  "completion": { "type": "counter", "name": "meditation_finished", "min": 3 },
+	  "prerequisites": ["first_meditation"],
+	  "mutually_exclusive": [],
+	  "successors": []
+	},
+	{
+	  "id": "first_debate",
+	  "title": "初登辩坛",
+	  "description": "参与并完成一场辩论，在问答交锋中阐明自己的观点。",
+	  "category": "culture",
+	  "order": 44,
+	  "trigger": { "type": "always" },
+	  "completion": { "type": "counter", "name": "debate_finished", "min": 1 },
+	  "prerequisites": [],
+	  "mutually_exclusive": [],
+	  "successors": []
+	},
+	{
+	  "id": "first_book",
+	  "title": "开卷有益",
+	  "description": "在学院图书馆翻开一本书，静心阅读其中一章。",
+	  "category": "culture",
+	  "order": 46,
+	  "trigger": { "type": "always" },
+	  "completion": { "type": "counter", "name": "book_opened", "min": 1 },
+	  "prerequisites": [],
+	  "mutually_exclusive": [],
+	  "successors": []
+	},
+	{
+	  "id": "scholar_path",
+	  "title": "学者之路",
+	  "description": "选择以阅读与思辨认识这座城：翻开任意一本书，走上学者之路。此道路与「辩者之路」互斥。",
+	  "category": "choice",
+	  "order": 50,
+	  "trigger": { "type": "counter", "name": "book_opened", "min": 1 },
+	  "completion": { "type": "counter", "name": "book_opened", "min": 1 },
+	  "prerequisites": [],
+	  "mutually_exclusive": ["debater_path"],
+	  "successors": ["scholar_master"]
+	},
+	{
+	  "id": "debater_path",
+	  "title": "辩者之路",
+	  "description": "选择以辩论与交锋认识这座城：完成一场辩论，走上辩者之路。此道路与「学者之路」互斥。",
+	  "category": "choice",
+	  "order": 51,
+	  "trigger": { "type": "counter", "name": "debate_finished", "min": 1 },
+	  "completion": { "type": "counter", "name": "debate_finished", "min": 1 },
+	  "prerequisites": [],
+	  "mutually_exclusive": ["scholar_path"],
+	  "successors": ["debater_master"]
+	},
+	{
+	  "id": "scholar_master",
+	  "title": "博览群书",
+	  "description": "沿着学者之路继续前行，累计翻阅书籍 3 次。",
+	  "category": "choice",
+	  "order": 52,
+	  "trigger": { "type": "always" },
+	  "completion": { "type": "counter", "name": "book_opened", "min": 3 },
+	  "prerequisites": ["scholar_path"],
+	  "mutually_exclusive": [],
+	  "successors": []
+	},
+	{
+	  "id": "debater_master",
+	  "title": "辩才无碍",
+	  "description": "沿着辩者之路继续前行：累计完成 3 场辩论，并至少赢得其中 1 场。",
+	  "category": "choice",
+	  "order": 53,
+	  "trigger": { "type": "always" },
+	  "completion": {
+		"type": "all",
+		"conditions": [
+		  { "type": "counter", "name": "debate_finished", "min": 3 },
+		  { "type": "counter", "name": "debate_won", "min": 1 }
+		]
+	  },
+	  "prerequisites": ["debater_path"],
+	  "mutually_exclusive": [],
+	  "successors": []
+	},
+	{
+	  "id": "city_completion",
+	  "title": "理想之城",
+	  "description": "集齐全部古物、释读全部铭文并解锁全部区域，完成这段理想之旅。",
+	  "category": "grand",
+	  "order": 60,
+	  "trigger": { "type": "always" },
+	  "completion": { "type": "flag", "name": "completion" },
+	  "prerequisites": ["first_steps"],
+	  "mutually_exclusive": [],
+	  "successors": []
+	}
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "instructions": "所有成就分类、成就文案、隐藏标记与触发条件都在本文件中配置，保存后重新打开手记或重新运行即可生效。trigger 支持两种写法：① 带事件过滤：{\"event\": \"事件名\", \"condition\": {条件树}} 或 {\"events\": [\"事件A\", \"事件B\"], \"condition\": {条件树}}；省略 event/events 表示任意事件都可评估。② 直接写条件树，例如 {\"type\": \"counter\", \"name\": \"relic_collected\", \"min\": 1}。condition 内置条件类型：always / counter(name,min,max,value) / flag(name,value) / member(set,item,present) / completed_task(id) / all(conditions) / any(conditions) / not(condition)。计数与集合名称：region_unlocked、relic_collected、inscription_discovered、journal_opened、meditation_finished、achievement_unlocked、task_completed、debate_finished、map_opened、teleport_used、book_opened 等；集合：region、relic、inscription、achievement、completed_task；标志：all_regions、all_relics、all_inscriptions、completion、has_achievement、has_progress。新条件类型可通过 AchievementCondition.register_condition_type() 扩展，新事件可通过 AchievementSystem.handle_event() 上报。特例化条件统一写 {\"type\": \"special\", \"id\": \"特例化条件id\"}（type 也可写中文别名 \"特殊\"）：在代码 res://Global/General/Task/Condition/special_conditions.gd 中实现并用 SpecialCondition.register(id, evaluator, describer) 注册后，数据文件直接填写 type=special 并选择对应 id 即可；当前已提供 debate_ai_configured（成功配置一次辩论游戏内容的 AI 大模型）。",
+  "categories": [
+	{
+	  "name": "探索历程",
+	  "achievements": [
+		{
+		  "id": "first_region",
+		  "title": "初窥门径",
+		  "description": "首次解锁一个区域锚点",
+		  "hidden": false,
+		  "trigger": {
+			"event": "region_unlocked",
+			"condition": { "type": "counter", "name": "region_unlocked", "min": 1 }
+		  }
+		},
+		{
+		  "id": "all_regions",
+		  "title": "行者无疆",
+		  "description": "解锁世界中全部的区域锚点",
+		  "hidden": false,
+		  "trigger": {
+			"events": ["region_unlocked", "all_regions_unlocked"],
+			"condition": { "type": "flag", "name": "all_regions" }
+		  }
+		}
+	  ]
+	},
+	{
+	  "name": "收集珍藏",
+	  "achievements": [
+		{
+		  "id": "first_relic",
+		  "title": "拾遗",
+		  "description": "拾取第一件古物",
+		  "hidden": false,
+		  "trigger": {
+			"event": "relic_collected",
+			"condition": { "type": "counter", "name": "relic_collected", "min": 1 }
+		  }
+		},
+		{
+		  "id": "all_relics",
+		  "title": "博物学者",
+		  "description": "拾取世界中全部的古物",
+		  "hidden": false,
+		  "trigger": {
+			"event": "all_relics_collected",
+			"condition": { "type": "flag", "name": "all_relics" }
+		  }
+		},
+		{
+		  "id": "first_inscription",
+		  "title": "释读",
+		  "description": "发现第一段铭文",
+		  "hidden": false,
+		  "trigger": {
+			"event": "inscription_discovered",
+			"condition": { "type": "counter", "name": "inscription_discovered", "min": 1 }
+		  }
+		},
+		{
+		  "id": "all_inscriptions",
+		  "title": "碑文通儒",
+		  "description": "发现世界中全部的铭文",
+		  "hidden": false,
+		  "trigger": {
+			"event": "all_inscriptions_discovered",
+			"condition": { "type": "flag", "name": "all_inscriptions" }
+		  }
+		}
+	  ]
+	},
+	{
+	  "name": "旅程修养",
+	  "achievements": [
+		{
+		  "id": "first_meditation",
+		  "title": "静观",
+		  "description": "完成第一次冥想",
+		  "hidden": false,
+		  "trigger": {
+			"event": "meditation_finished",
+			"condition": { "type": "counter", "name": "meditation_finished", "value": 1 }
+		  }
+		},
+		{
+		  "id": "journal_regular",
+		  "title": "手记常客",
+		  "description": "累计翻开旅行者手记 10 次",
+		  "hidden": false,
+		  "trigger": {
+			"event": "journal_opened",
+			"condition": { "type": "counter", "name": "journal_opened", "min": 10 }
+		  }
+		},
+		{
+		  "id": "perfectionist",
+		  "title": "圆满之旅",
+		  "description": "集齐全部古物、释读全部铭文，并解锁全部区域",
+		  "hidden": false,
+		  "trigger": {
+			"event": "completion_check",
+			"condition": {
+			  "type": "all",
+			  "conditions": [
+				{ "type": "flag", "name": "all_relics" },
+				{ "type": "flag", "name": "all_inscriptions" },
+				{ "type": "flag", "name": "all_regions" }
+			  ]
+			}
+		  }
+		}
+	  ]
+	}
+  ]
+}

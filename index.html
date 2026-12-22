@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>理想之城 · ΠΟΛΙΤΕΙΑ — 古希腊学园第一人称 3D 探索游戏</title>
+  <meta name="description" content="《理想之城》是一款以柏拉图学园为舞台的古希腊哲学题材第一人称 3D 探索游戏：收集古物、释读铭文、与 AI 展开哲学辩论，并在图书馆中翻阅古希腊典籍。">
+  <link rel="icon" type="image/svg+xml" href="Assets/images/favicon.svg">
+  <link rel="stylesheet" href="Assets/css/main.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="理想之城 首页">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5L12 4l9 4.5"/><path d="M5 8.5h14"/><path d="M6.5 8.5v8M10 8.5v8M14 8.5v8M17.5 8.5v8"/><path d="M4 16.5h16"/><path d="M3 20h18"/></svg></span>
+      <span class="logo-cn">理想之城</span>
+      <span class="logo-gr">ΠΟΛΙΤΕΙΑ</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="展开导航" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="Pages/features.html">玩法特色</a>
+      <a href="Pages/gallery.html">画面展示</a>
+      <a href="Pages/download.html">下载游戏</a>
+      <a href="Pages/editor.html">资源编辑器</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg" style="background-image:url('Assets/images/hero-academy.webp')"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-greek reveal">ΠΟΛΙΤΕΙΑ · 古希腊学园 3D 探索</div>
+    <h1 class="reveal">理想之城</h1>
+    <p class="hero-sub-greek reveal">Ἀκαδημία Πλάτωνος · 探索 · 收集 · 思辨</p>
+    <p class="hero-tag reveal">在柏拉图学园的第一人称 3D 世界里，与 AI 扮演的先哲登上辩坛逐轮交锋，在学院图书馆翻开五十部古希腊典籍；探索、收集与静观，都是通往思辨的道路。</p>
+    <div class="hero-cta reveal">
+      <a class="btn" href="Pages/download.html">下载游戏 <svg class="i"><use href="#i-arrow"></use></svg></a>
+      <a class="btn ghost" href="Pages/features.html">探索玩法</a>
+      <a class="btn ghost" href="Pages/gallery.html">学园舆图与古物</a>
+    </div>
+    <div class="hero-chips reveal">
+      <span class="chip"><b>7</b> 道柏拉图对话录辩题</span>
+      <span class="chip"><b>50</b> 部古希腊典籍</span>
+      <span class="chip">AI 哲学辩论与咨询</span>
+      <span class="chip">第一人称 3D 探索</span>
+      <span class="chip">Godot 4.7 · Forward Plus</span>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="world">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">THE ACADEMY</div>
+      <h2>在柏拉图学园，<br>与两千年前的智者对谈</h2>
+      <p>《理想之城》以古希腊柏拉图学园为舞台，依真实空间布局重建了回廊、大厅、庭院、图书馆与阶梯教室，并延伸至周边的泉水、树林与山岩。你将以第一人称视角扮演一位初到学园的旅者，循着「探索—收集—思辨」的循环，拼凑出这座学园的历史全貌。</p>
+      <p>这里没有强制的线性剧情：踏足新的区域、拾起一件古物、读懂一段铭文、赢下一场辩论，都会推动知识图谱与旅程手记徐徐展开。AI 驱动的 NPC 会在哲学辩论中检验你的逻辑与学识，而书籍与铭文则把古希腊的对话录与格言带到眼前。</p>
+      <ul class="check-list">
+        <li>依柏拉图学园真实布局重建的核心建筑与自然环境</li>
+        <li>探索、收集、辩论、阅读并进的开放玩法循环</li>
+        <li>AI 大模型辩论与咨询，可降级至本地模型或离线资料检索</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn sm" href="Pages/features.html">查看完整玩法</a>
+        <a class="btn ghost sm" href="Pages/download.html">开发进度</a>
+      </div>
+    </div>
+    <figure class="frame">
+      <img src="Assets/images/scene-agora.webp" alt="市集中的哲学辩谈 · 氛围概念图" loading="lazy">
+      <figcaption>市集辩谈 · 古希腊时代氛围概念图</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block alt" id="numbers">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>14</b><span>可收集古物</span></div>
+      <div class="stat"><b>15</b><span>古希腊铭文</span></div>
+      <div class="stat"><b>7</b><span>哲学辩题</span></div>
+      <div class="stat"><b>50</b><span>馆藏典籍</span></div>
+      <div class="stat"><b>20</b><span>引导任务</span></div>
+      <div class="stat"><b>9</b><span>成就徽记</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">CORE GAMEPLAY</div>
+      <h2>以哲学辩论与古希腊文献阅读为核心的玩法</h2>
+      <p>走进辩坛与 AI 扮演的先哲逐轮交锋，或在学院图书馆翻开古希腊典籍——其余探索、收集与静观，都围绕这两件事展开。</p>
+    </div>
+    <div class="grid c2">
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-chat"></use></svg></div>
+        <h3>哲学辩论 · 核心</h3>
+        <p>走进辩坛，与 AI 扮演的苏格拉底、格劳孔、色拉叙马霍斯等 7 位对话录人物逐轮交锋。7 道辩题全部取自《理想国》《会饮篇》《申辩篇》；三档难度（5 / 8 / 12 回合），AI 对手逐轮引用原始文本立论，AI 法官从「逻辑 / 文献 / 角色 / 修辞」四个维度评判胜负，结果推进任务与成就。</p>
+        <div class="card-foot"><a class="btn ghost sm" href="Pages/features.html#debate">查看辩论玩法</a></div>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-book"></use></svg></div>
+        <h3>古希腊文献阅读 · 核心</h3>
+        <p>学院图书馆藏着 7 位作者的 50 部古希腊典籍：柏拉图 22 部、亚里士多德 15 部、埃斯库罗斯 7 部，以及荷马、德谟克利特、希罗多德与泰勒斯的篇章。靠近书本按 E 取下翻阅，支持目录跳转、上一章 / 下一章、多书签与阅读进度自动保存；在读的对话录，正是辩坛上的论据来源。</p>
+        <div class="card-foot"><a class="btn ghost sm" href="Pages/features.html#library">查看典籍阅读</a></div>
+      </div>
+    </div>
+    <div class="grid c3" style="margin-top:18px">
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-compass"></use></svg></div>
+        <h3>学园探索</h3>
+        <p>第一人称漫游学园与图书馆，踏入新区域自动解锁。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-amphora"></use></svg></div>
+        <h3>古物与铭文</h3>
+        <p>拾取 14 件古物、释读 15 段铭文，收入旅行者手记。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-map"></use></svg></div>
+        <h3>舆图与传送</h3>
+        <p>按 M 展开全屏舆图，点击锚点即可传送。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-sun"></use></svg></div>
+        <h3>冥想静观</h3>
+        <p>按 B 进入冥想，哲言轮播、粒子微光，计入成就。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-journal"></use></svg></div>
+        <h3>旅行者手记</h3>
+        <p>按 J 查看古物、铭文、旅程、成就与进度。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-sparkles"></use></svg></div>
+        <h3>AI 游戏咨询</h3>
+        <p>按 G 浏览说明书，或向咨询智能体提问。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="debate">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">CORE I · 辩坛</div>
+      <h2>以柏拉图对话录为题的哲学辩论</h2>
+      <p>走进场景中的辩坛触发区，与 AI 扮演的对话录人物逐轮交锋。评判由 AI 法官从「逻辑 / 文献 / 角色 / 修辞」四个维度展开，胜负会推进任务与成就。</p>
+    </div>
+    <div class="topics">
+      <article class="topic">
+        <span class="work">《理想国》· 第一卷</span>
+        <h3>何为正义？</h3>
+        <p class="motion">正义究竟是强者的利益，还是某种值得人追求的善？</p>
+        <p>比雷埃夫斯港的祭典之后，话题转到「何为正义」。智术师色拉叙马霍斯猛然插话：正义不过是强者的利益。苏格拉底必须回应这个挑战。</p>
+        <div class="roles">
+          <img src="Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy">
+          <span>苏格拉底</span><span class="vs">VS</span>
+          <img src="Assets/images/portrait-thrasymachus.webp" alt="色拉叙马霍斯" loading="lazy">
+          <span>色拉叙马霍斯</span>
+        </div>
+      </article>
+      <article class="topic">
+        <span class="work">《理想国》· 第七卷</span>
+        <h3>洞穴寓言：教育是“转向”还是“灌输”？</h3>
+        <p class="motion">教育究竟是向灵魂中灌输知识，还是引导灵魂整体转向光明？</p>
+        <p>囚徒自幼被锁在洞穴里，把洞壁上的影子当作全部的真实。若有一人被解开锁链、被拖出洞穴见到太阳，他会经历什么？</p>
+        <div class="roles">
+          <img src="Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy">
+          <span>苏格拉底</span><span class="vs">VS</span>
+          <img src="Assets/images/portrait-glaucon.webp" alt="格劳孔" loading="lazy">
+          <span>格劳孔</span>
+        </div>
+      </article>
+      <article class="topic">
+        <span class="work">《理想国》· 第二卷</span>
+        <h3>古各斯之戒：人为何行正义？</h3>
+        <p class="motion">人之所以行正义，是因为正义本身值得追求，还是仅仅因为害怕惩罚与在乎名声？</p>
+        <p>格劳孔要苏格拉底把「不正义」的论证做到最好：假如有一枚能让人隐身的戒指，戴上它的人还会行正义吗？</p>
+        <div class="roles">
+          <img src="Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy">
+          <span>苏格拉底</span><span class="vs">VS</span>
+          <img src="Assets/images/portrait-glaucon.webp" alt="格劳孔" loading="lazy">
+          <span>格劳孔</span>
+        </div>
+      </article>
+      <article class="topic">
+        <span class="work">《申辩篇》· 雅典陪审法庭</span>
+        <h3>苏格拉底的申辩：哲人是否该向城邦妥协？</h3>
+        <p class="motion">面对城邦的指控，苏格拉底应当为自己辩护求生，还是坚持哲学的生活方式、宁死不屈？</p>
+        <p>公元前 399 年，七十岁的苏格拉底被控不敬城邦之神、败坏青年。面对死亡的威胁与妥协的诱惑，他会如何选择？</p>
+        <div class="roles">
+          <img src="Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy">
+          <span>苏格拉底</span><span class="vs">VS</span>
+          <img src="Assets/images/portrait-meletus.webp" alt="墨勒托斯" loading="lazy">
+          <span>墨勒托斯</span>
+        </div>
+      </article>
+    </div>
+    <div class="btn-row">
+      <a class="btn ghost sm" href="Pages/features.html#debate-topics">全部 7 道辩题与 7 位对手 <svg class="i"><use href="#i-arrow"></use></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="library">
+  <div class="wrap split rev">
+    <figure class="frame">
+      <img src="Assets/images/cover-politeia.webp" alt="馆藏典籍《理想国》封面" loading="lazy">
+      <figcaption>馆藏典籍 ·《理想国》（Platonas Politeia）</figcaption>
+    </figure>
+    <div>
+      <div class="eyebrow">CORE II · 图书馆</div>
+      <h2>五十部典籍，<br>可翻阅、可书签、可续读</h2>
+      <p>学院图书馆收藏着来自各地的抄本与对话录：柏拉图的二十二部作品、亚里士多德的十五部著作，以及埃斯库罗斯、荷马、希罗多德、德谟克利特与泰勒斯的篇章。靠近书架上的书按 E 翻开，阅读进度会自动保存，下次打开时回到上次停下的位置。</p>
+      <div class="shelf-compact">
+        <span class="chip"><b>Platonas</b><b>22</b> 部</span>
+        <span class="chip"><b>Aristoteles</b><b>15</b> 部</span>
+        <span class="chip"><b>Aischylos</b><b>7</b> 部</span>
+        <span class="chip"><b>Homeros</b><b>2</b> 部</span>
+        <span class="chip"><b>Demokritos</b><b>2</b> 部</span>
+        <span class="chip"><b>Herodotos</b><b>1</b> 部</span>
+        <span class="chip"><b>Thales</b><b>1</b> 部</span>
+      </div>
+      <blockquote class="callout" style="margin:20px 0 0">
+        「图书馆是这座学院的心脏。……架上摆着的书可以取下来翻开——比起走马观花，不如挑一个安静的角落，与两千年前的人对谈一整个下午。」<br><span style="color:var(--muted);font-size:13px">—— 旅行者手记 · 学院图书馆</span>
+      </blockquote>
+      <div class="btn-row">
+        <a class="btn sm" href="Pages/features.html#library">查看典籍目录</a>
+        <a class="btn ghost sm" href="Pages/gallery.html#library">馆藏封面</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="keys">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">CONTROLS</div>
+      <h2>基础操作</h2>
+      <p>WASD 漫游学园，E 键与万物交互，其余面板一触即达。</p>
+    </div>
+    <div class="keyrow">
+      <div class="keyitem"><span class="keys"><span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span></span><span class="txt">移动<small>按住 Shift 奔跑</small></span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">Space</span></span><span class="txt">跳跃<small>需站在地面</small></span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">E</span></span><span class="txt">交互<small>古物 · 书籍 · 锚点 · 辩坛</small></span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">B</span></span><span class="txt">冥想<small>进入 / 退出静观</small></span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">J</span></span><span class="txt">旅行者手记<small>古物 · 铭文 · 旅程 · 成就</small></span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">L</span></span><span class="txt">任务面板<small>进行中 / 已完成</small></span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">M</span></span><span class="txt">全屏地图<small>区域标记 · 锚点传送</small></span></div>
+      <div class="keyitem"><span class="keys"><span class="kbd">G</span></span><span class="txt">游戏咨询<small>说明书 · AI 问答</small></span></div>
+    </div>
+    <div class="btn-row">
+      <a class="btn ghost sm" href="Pages/features.html#controls">完整按键与面板说明 <svg class="i"><use href="#i-arrow"></use></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="tech">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">ENGINE &amp; AI</div>
+      <h2>技术与 AI 架构</h2>
+      <p>基于 Godot 4.7 与 Forward Plus 构建，从地形流式加载到三源降级的 Bot 智能体，支撑一个可离线运行的古希腊世界。</p>
+    </div>
+    <div class="grid c4">
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-chip"></use></svg></div>
+        <h3>Godot 4.7 · Forward Plus</h3>
+        <p>前向渲染管线搭配 sky_3d 程序化天空，支持昼夜循环参数；喷泉与水面使用自定义着色器，环境雾气由 GPU 粒子模拟。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-layers"></use></svg></div>
+        <h3>分块流式加载</h3>
+        <p>Terrain3D 与 ChunkManager 将世界划分为高/低细节两级区块：靠近时按帧预算线程加载，远离后延迟 3–15 秒自动卸载。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-sparkles"></use></svg></div>
+        <h3>三源 AI 降级</h3>
+        <p>辩论与咨询智能体按「远程大模型 API → 本地 GGUF 模型 → 项目内资料检索」依次降级；远程接口兼容 DeepSeek、OpenAI、通义、Ollama 等。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg class="i"><use href="#i-cube"></use></svg></div>
+        <h3>事件驱动架构</h3>
+        <p>约 20 个 Autoload 单例分工协作：区域解锁、古物拾取、铭文释读、冥想与辩论等事件经信号驱动任务系统与成就系统。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <div class="eyebrow">BEGIN THE JOURNEY</div>
+        <h2>行囊已理好，路在脚下展开</h2>
+        <p>当前版本开放柏拉图学园与学院图书馆场景，周边自然环境与更多内容正在搭建中。</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn" href="Pages/download.html">下载游戏</a>
+        <a class="btn ghost" href="Pages/editor.html">打开资源编辑器</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="index.html">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5L12 4l9 4.5"/><path d="M5 8.5h14"/><path d="M6.5 8.5v8M10 8.5v8M14 8.5v8M17.5 8.5v8"/><path d="M4 16.5h16"/><path d="M3 20h18"/></svg></span>
+          <span class="logo-cn">理想之城</span>
+          <span class="logo-gr">ΠΟΛΙΤΕΙΑ</span>
+        </a>
+        <p>《理想之城》是一款以柏拉图学园为舞台的古希腊哲学题材第一人称 3D 探索游戏。在「探索 · 收集 · 思辨」的循环中，与两千年前的智者对谈。</p>
+      </div>
+      <div class="foot-col">
+        <h5>站内导航</h5>
+        <a href="index.html">首页</a>
+        <a href="Pages/features.html">玩法特色</a>
+        <a href="Pages/gallery.html">画面展示</a>
+        <a href="Pages/download.html">下载游戏</a>
+        <a href="Pages/editor.html">资源编辑器</a>
+      </div>
+      <div class="foot-col">
+        <h5>当前版本</h5>
+        <p class="foot-txt">开发中 · 已开放柏拉图学园与学院图书馆场景，周边自然环境与更多内容正在搭建中。<br>引擎：Godot 4.7 · Forward Plus</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>理想之城 · ΠΟΛΙΤΕΙΑ · Ideal City</span>
+      <span>古希腊学园哲学题材 3D 探索游戏 · 官方宣传站</span>
+    </div>
+  </div>
+</footer>
+
+<script src="Assets/js/common.js"></script>
+</body>
+</html>
