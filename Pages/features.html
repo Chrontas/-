@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>玩法特色 · 理想之城 ΠΟΛΙΤΕΙΑ</title>
-  <meta name="description" content="《理想之城》玩法特色：以哲学辩论（含自由辩坛 K 键随时开辩）与古希腊文献阅读为核心——七道柏拉图对话录辩题、七位辩坛人物、五十部馆藏典籍与阅读器；另有学园主控台、三维学园加载切换、探索、收集、冥想、任务与成就的简要说明。">
+  <meta name="description" content="《理想之城》玩法特色：以哲学辩论（含自由辩坛 K 键随时开辩）与古希腊文献阅读为核心——六十五道馆藏文献辩题（覆盖七位作者六十一部典籍）、十四位辩坛人物、六十一部馆藏典籍与阅读器；另有学园主控台、三维学园加载切换、探索、收集、冥想、任务与成就的简要说明。">
   <link rel="icon" type="image/svg+xml" href="../Assets/images/favicon.svg">
   <link rel="stylesheet" href="../Assets/css/main.css">
 </head>
@@ -62,19 +62,19 @@
     </div>
     <div class="split">
       <div>
-        <p>辩论是《理想之城》的核心思辨玩法。每场辩论由 DebateSession 状态机驱动，依次经历「等待玩家发言 → AI 思考回复 → 下一轮」的交替，达到预设回合数后进入自动评判，最终给出胜 / 负 / 平的结果页，并可选择再辩或退出。除三维世界中的辩论触发区外，主控台与 K 键打开的自由辩坛可自由选择全部 7 道辩题、三档难度、玩家身份与 AI 对手，并复用同一套辩论核心与辩论厅。</p>
-        <p>七道辩题全部取自柏拉图对话录——《理想国》《会饮篇》《申辩篇》；七位对话录人物由 AI 智能体（DebateAgent）扮演，各有身份、立场与言辞风格。你的立论会被 AI 法官从逻辑、文献、角色、修辞四个维度逐项审阅。</p>
+        <p>辩论是《理想之城》的核心思辨玩法。每场辩论由 DebateSession 状态机驱动，依次经历「等待玩家发言 → AI 思考回复 → 下一轮」的交替，达到预设回合数后进入自动评判，最终给出胜 / 负 / 平的结果页，并可选择再辩或退出。除三维世界中的辩论触发区外，主控台与 K 键打开的自由辩坛可自由选择全部 65 道辩题、三档难度、玩家身份与 AI 对手，并复用同一套辩论核心与辩论厅。</p>
+        <p>65 道辩题覆盖馆藏全部 61 部文献：从柏拉图对话录（《理想国》《会饮篇》《申辩篇》《克力同篇》《法篇》《蒂迈欧篇》等）与亚里士多德全集（《范畴篇》《形而上学》《物理学》《尼各马可伦理学》《政治学》《诗学》等），到埃斯库罗斯悲剧、荷马史诗、德谟克利特原子论、希罗多德《历史》与泰勒斯残篇；14 位辩手——7 位对话录人物与 7 位作者先哲——由 AI 智能体（DebateAgent）扮演，各有身份、立场与言辞风格。你的立论会被 AI 法官从逻辑、文献、角色、修辞四个维度逐项审阅。</p>
         <p>辩论结果会通过事件通知 TaskManager 与 AchievementSystem：完成第一场辩论、累计三场并至少获胜一次，都会推进「辩者之路」的任务与成就进度。</p>
         <ul class="check-list">
-          <li>7 道辩题、7 位 AI 辩手，逐轮交锋直至自动评判</li>
+          <li>65 道辩题、14 位 AI 辩手，逐轮交锋直至自动评判</li>
           <li>自由辩坛：按 K 或主控台入口，自由搭配辩题、难度、身份与对手</li>
           <li>三档难度：EASY 5 回合 / NORMAL 8 回合 / HARD 12 回合</li>
           <li>AI 对手逐轮独立推理并引用原文库，离线也有内置回复</li>
           <li>AI 法官四维评分（0–100）并判定胜方、输出评语</li>
         </ul>
         <div class="btn-row">
-          <a class="btn sm" href="#debate-topics">查看 7 道辩题 <svg class="i"><use href="#i-arrow"></use></svg></a>
-          <a class="btn ghost sm" href="#debaters">认识 7 位辩手</a>
+          <a class="btn sm" href="#debate-topics">查看 65 道辩题 <svg class="i"><use href="#i-arrow"></use></svg></a>
+          <a class="btn ghost sm" href="#debaters">认识 14 位辩手</a>
         </div>
       </div>
       <figure class="frame">
@@ -157,8 +157,8 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">CORE II · 古希腊文献阅读</div>
-      <h2>古希腊文献阅读：五十部典籍</h2>
-      <p>学院图书馆收藏 7 位作者的 50 部古希腊文献。它们不是摆设——走到书架前按 E，就能把书取下来翻阅，并把阅读进度与书签保留下来。</p>
+      <h2>古希腊文献阅读：六十一部典籍</h2>
+      <p>学院图书馆收藏 7 位作者的 61 部古希腊文献（近期新增 11 部：柏拉图 6 部、亚里士多德 5 部）。它们不是摆设——走到书架前按 E，就能把书取下来翻阅，并把阅读进度与书签保留下来。</p>
     </div>
     <div class="split rev">
       <figure class="frame">
@@ -166,7 +166,7 @@
         <figcaption>馆藏封面 ·《理想国》（Platonas Politeia）</figcaption>
       </figure>
       <div>
-        <p>馆藏以柏拉图与亚里士多德为骨架：柏拉图 22 部对话录、亚里士多德 15 部著作，另有埃斯库罗斯 7 部悲剧，以及荷马、德谟克利特、希罗多德与泰勒斯的篇章。标题保留原文，便于与馆藏封面一一对照。</p>
+        <p>馆藏以柏拉图与亚里士多德为骨架：柏拉图 28 部对话录（含新增《克里提亚篇》《欧绪德谟篇》《大希庇亚篇》《小希庇亚篇》《书信集》《墨涅克塞努斯篇》）、亚里士多德 20 部著作（含新增《雅典政制》《论宇宙》《动物诸论》《自然诸短篇》《论题篇》），另有埃斯库罗斯 7 部悲剧，以及荷马、德谟克利特、希罗多德与泰勒斯的篇章。每部书都配有独立绘制的封面与中译文名，标题保留原文以便与馆藏对照。</p>
         <p>阅读器左侧是返回、目录、上一章、下一章、书签五项按钮，正文在右侧；目录与书签以弹窗形式呈现，支持多书签。阅读进度自动保存，下次打开同一本书时回到上次停下的位置。</p>
         <ul class="check-list">
           <li>3D 世界中靠近书籍按 E：书本飞入手中，翻开阅读面板</li>
@@ -175,8 +175,8 @@
           <li>阅读进度保存于 user://reading_progress.cfg，书签保存于 library_bookmarks.cfg</li>
         </ul>
         <div class="shelf-compact">
-          <span class="chip"><b>Platonas</b>22 部</span>
-          <span class="chip"><b>Aristoteles</b>15 部</span>
+          <span class="chip"><b>Platonas</b>28 部</span>
+          <span class="chip"><b>Aristoteles</b>20 部</span>
           <span class="chip"><b>Aischylos</b>7 部</span>
           <span class="chip"><b>Homeros</b>2 部</span>
           <span class="chip"><b>Demokritos</b>2 部</span>
@@ -194,7 +194,7 @@
       <div class="card">
         <div class="ico"><svg class="i"><use href="#i-book"></use></svg></div>
         <h3>为辩论而读</h3>
-        <p>七道辩题全部出自馆藏对话录：读《理想国》理解正义、洞穴与哲学王，读《申辩篇》体会苏格拉底在法庭上的抉择，读《会饮篇》认识爱神的两种面相。读过的书，会成为你在辩坛上的论据。</p>
+        <p>65 道辩题全部出自馆藏 61 部文献：读《理想国》理解正义、洞穴与哲学王，读《克力同篇》追问公民义务，读《伊利亚特》与埃斯库罗斯悲剧体会荣誉、血债与城邦正义，读亚里士多德《形而上学》《物理学》《尼各马可伦理学》进入目的论与德性之争，读《历史》《论自然》与泰勒斯残篇思考史家之责、原子与万物的本原。读过的书，会成为你在辩坛上的论据。</p>
       </div>
       <div class="card">
         <div class="ico"><svg class="i"><use href="#i-layers"></use></svg></div>
@@ -208,38 +208,96 @@
       </div>
     </div>
 
-    <h3 id="book-map" style="font-size:21px;letter-spacing:.06em;margin:34px 0 14px;color:#f5ecda">辩题与馆藏文献对照</h3>
+    <h3 id="book-map" style="font-size:21px;letter-spacing:.06em;margin:34px 0 14px;color:#f5ecda">辩题与馆藏文献对照（65 道辩题 · 61 部文献）</h3>
     <div class="card" style="padding:6px 10px;overflow-x:auto">
       <table class="table">
         <thead>
           <tr><th>辩题</th><th>取自</th><th>对应馆藏</th></tr>
         </thead>
         <tbody>
-          <tr><td>何为正义？</td><td>《理想国》· 第一卷</td><td>Platonas · Politeia</td></tr>
-          <tr><td>古各斯之戒：人为何行正义？</td><td>《理想国》· 第二卷</td><td>Platonas · Politeia</td></tr>
-          <tr><td>城邦与灵魂的正义</td><td>《理想国》· 第四卷</td><td>Platonas · Politeia</td></tr>
-          <tr><td>哲学王：城邦应由哲人统治吗？</td><td>《理想国》· 第五卷</td><td>Platonas · Politeia</td></tr>
-          <tr><td>洞穴寓言：教育是“转向”还是“灌输”？</td><td>《理想国》· 第七卷</td><td>Platonas · Politeia</td></tr>
-          <tr><td>爱神颂：爱究竟是什么？</td><td>《会饮篇》· 第一至三篇颂辞</td><td>Platonas · Symposium</td></tr>
           <tr><td>苏格拉底的申辩：哲人是否该向城邦妥协？</td><td>《申辩篇》· 雅典陪审法庭</td><td>Platonas · Apology</td></tr>
+          <tr><td>节制是什么：自知其无知，还是各做各的事？</td><td>《卡尔米德篇》· 节制与自知</td><td>Platonas · Charmides</td></tr>
+          <tr><td>名称是自然生成的，还是人为约定的？</td><td>《克拉底鲁篇》· 名称与自然</td><td>Platonas · Cratylus</td></tr>
+          <tr><td>亚特兰蒂斯的覆灭：傲慢还是天灾？</td><td>《克里提亚篇》· 亚特兰蒂斯</td><td>Platonas · Critias</td></tr>
+          <tr><td>苏格拉底该不该越狱：服从不义判决是否正当？</td><td>《克力同篇》· 法律与公民义务</td><td>Platonas · Crito</td></tr>
+          <tr><td>诡辩与助产术：谁在败坏青年？</td><td>《欧绪德谟篇》· 智术与反诘</td><td>Platonas · Euthydemus</td></tr>
+          <tr><td>虔诚是因为神爱，还是因其本身可敬？</td><td>《欧绪弗洛篇》· 虔诚的本质</td><td>Platonas · Euthyphro</td></tr>
+          <tr><td>行不义与受不义：哪一种更糟？</td><td>《高尔吉亚篇》· 修辞与正义</td><td>Platonas · Gorgias</td></tr>
+          <tr><td>美是什么：美的东西与美本身能否同一？</td><td>《大希庇亚篇》· 美的定义</td><td>Platonas · HippiasMajor</td></tr>
+          <tr><td>善谎者与善真者：能力与德性能否分开？</td><td>《小希庇亚篇》· 有意说谎与无意说谎</td><td>Platonas · HippiasMinor</td></tr>
+          <tr><td>诗人的才华来自技艺还是神启？</td><td>《伊安篇》· 灵感与朗诵</td><td>Platonas · Ion</td></tr>
+          <tr><td>勇敢是坚守阵地，还是关于恐惧的知识？</td><td>《拉凯斯篇》· 勇敢的定义</td><td>Platonas · Laches</td></tr>
+          <tr><td>最好的城邦：法律至上还是哲人王？</td><td>《法篇》· 立法与教育</td><td>Platonas · Laws</td></tr>
+          <tr><td>哲人书信：哲学能写成文字吗？哲人该介入政治吗？</td><td>《书信集》· 叙拉古的教训</td><td>Platonas · Letters</td></tr>
+          <tr><td>友谊源于相似、有用，还是对善的渴望？</td><td>《吕西斯篇》· 友谊的本性</td><td>Platonas · Lysis</td></tr>
+          <tr><td>葬礼演说：颂扬德性还是编造城邦神话？</td><td>《墨涅克塞努斯篇》· 公共悼词</td><td>Platonas · Menexenus</td></tr>
+          <tr><td>美德可教吗？知识是回忆还是习得？</td><td>《美诺篇》· 德性、回忆与学习</td><td>Platonas · Meno</td></tr>
+          <tr><td>理念能否被分有：第三人论证与分有难题</td><td>《巴门尼德篇》· 理念论的检省</td><td>Platonas · Parmenides</td></tr>
+          <tr><td>灵魂不朽：哲学是练习死亡还是逃避生命？</td><td>《斐多篇》· 灵魂与死亡</td><td>Platonas · Phaedo</td></tr>
+          <tr><td>迷狂与书写：爱若斯与对话的界限</td><td>《斐德罗篇》· 爱、修辞与书写</td><td>Platonas · Phaedrus</td></tr>
+          <tr><td>快乐与智慧：哪一种生活更好？</td><td>《斐莱布篇》· 快乐与善</td><td>Platonas · Philebus</td></tr>
+          <tr><td>洞穴寓言：教育是“转向”还是“灌输”？</td><td>《理想国》· 第七卷</td><td>Platonas · Politeia</td></tr>
+          <tr><td>古各斯之戒：人为何行正义？</td><td>《理想国》· 第二卷</td><td>Platonas · Politeia</td></tr>
+          <tr><td>何为正义？</td><td>《理想国》· 第一卷</td><td>Platonas · Politeia</td></tr>
+          <tr><td>哲学王：城邦应由哲人统治吗？</td><td>《理想国》· 第五卷</td><td>Platonas · Politeia</td></tr>
+          <tr><td>城邦与灵魂的正义</td><td>《理想国》· 第四卷</td><td>Platonas · Politeia</td></tr>
+          <tr><td>美德可教吗：人是万物的尺度？</td><td>《普罗泰戈拉篇》· 德性与相对主义</td><td>Platonas · Protagoras</td></tr>
+          <tr><td>智者是伪知的制造者还是真知的贩卖者？</td><td>《智者篇》· 存在与非存在</td><td>Platonas · Sophistes</td></tr>
+          <tr><td>政治家：牧者般的智者还是守法者？</td><td>《政治家篇》· 政治技艺与法律</td><td>Platonas · Statesman</td></tr>
+          <tr><td>爱神颂：爱究竟是什么？</td><td>《会饮篇》· 第一至三篇颂辞</td><td>Platonas · Symposium</td></tr>
+          <tr><td>知识是什么：知觉、真意见还是真意见加说理？</td><td>《泰阿泰德篇》· 知识的定义</td><td>Platonas · Theaetetus</td></tr>
+          <tr><td>造物主与必然性：宇宙的生成如何理解？</td><td>《蒂迈欧篇》· 宇宙的生成</td><td>Platonas · Timaeus</td></tr>
+          <tr><td>雅典政制：多数人的统治还是法治的典范？</td><td>《雅典政制》· 政制沿革与公民大会</td><td>Aristoteles · AthenaionPoliteia</td></tr>
+          <tr><td>第一实体：个别事物还是普遍形式？</td><td>《范畴篇》· 实体与属性</td><td>Aristoteles · Categories</td></tr>
+          <tr><td>灵魂是身体的形式，还是独立的实体？</td><td>《论灵魂》· 灵魂与生命</td><td>Aristoteles · DeAnima</td></tr>
+          <tr><td>宇宙有限还是无限？</td><td>《论天》· 宇宙的界限与秩序</td><td>Aristoteles · DeCaelo</td></tr>
+          <tr><td>明日海战：未来偶然事件已有真假吗？</td><td>《解释篇》· 命题与未来偶然</td><td>Aristoteles · DeInterpretatione</td></tr>
+          <tr><td>宇宙的和谐：神意还是自然本身？</td><td>《论宇宙》· 秩序与天意</td><td>Aristoteles · DeMundo</td></tr>
+          <tr><td>生成与毁灭：元素的聚散还是形式的更替？</td><td>《论生成与毁灭》· 元素与变化</td><td>Aristoteles · GenerationAndCorruption</td></tr>
+          <tr><td>动物的构造处处有目的吗？</td><td>《动物志》· 观察与分类</td><td>Aristoteles · HistoryOfAnimals</td></tr>
+          <tr><td>第一推动者与四因：世界为何需要一个不动的根源？</td><td>《形而上学》· 存在与原因</td><td>Aristoteles · Metaphysics</td></tr>
+          <tr><td>天象与地质：冷热干湿足以解释吗？</td><td>《气象学》· 蒸腾、虹霓与地震</td><td>Aristoteles · Meteorology</td></tr>
+          <tr><td>幸福是什么：德性的活动还是快乐与满足？</td><td>《尼各马可伦理学》· 幸福与德性</td><td>Aristoteles · NicomacheanEthics</td></tr>
+          <tr><td>动物的部分：目的因还是必然性？</td><td>《动物诸论》· 论动物的部分与运动</td><td>Aristoteles · OnAnimals</td></tr>
+          <tr><td>感觉、记忆与梦：灵魂的功能还是身体的功能？</td><td>《自然诸短篇》· 睡眠与梦</td><td>Aristoteles · ParvaNaturalia</td></tr>
+          <tr><td>自然有目的吗？目的论与原子论之争</td><td>《物理学》· 自然与目的</td><td>Aristoteles · Physics</td></tr>
+          <tr><td>悲剧何以净化：情节优先还是性格决定？</td><td>《诗学》· 悲剧与净化</td><td>Aristoteles · Poetics</td></tr>
+          <tr><td>谁应当统治：法治、中产还是哲学王？</td><td>《政治学》· 城邦与政制</td><td>Aristoteles · Politics</td></tr>
+          <tr><td>科学的第一原理：必须不可证明吗？</td><td>《后分析篇》· 证明与原理</td><td>Aristoteles · PosteriorAnalytics</td></tr>
+          <tr><td>三段论的法庭：思维的法则还是语言的约定？</td><td>《前分析篇》· 三段论</td><td>Aristoteles · PriorAnalytics</td></tr>
+          <tr><td>修辞：说服的技艺还是操纵的工具？</td><td>《修辞学》· 说服的三要素</td><td>Aristoteles · Rhetoric</td></tr>
+          <tr><td>辩证术：胜辩之术还是通向真理之路？</td><td>《论题篇》· 辩证的论证</td><td>Aristoteles · Topics</td></tr>
+          <tr><td>阿伽门农之死：血债复仇还有正义吗？</td><td>《阿伽门农》· 阿特柔斯家族的诅咒</td><td>Aischylos · Agamemnon</td></tr>
+          <tr><td>慈惠女神的审判：城邦法庭能终结复仇吗？</td><td>《慈惠女神》· 从血仇到法庭</td><td>Aischylos · Eumenides</td></tr>
+          <tr><td>奠酒人的誓言：弑母复仇是正义还是更深的罪？</td><td>《奠酒人》· 俄瑞斯忒斯的复仇</td><td>Aischylos · LibationBearers</td></tr>
+          <tr><td>波斯之败：骄横的惩罚还是帝国的必然？</td><td>《波斯人》· 萨拉米斯海战</td><td>Aischylos · Persians</td></tr>
+          <tr><td>被缚的普罗米修斯：恩人还是僭越者？</td><td>《被缚的普罗米修斯》· 盗火</td><td>Aischylos · PrometheusBound</td></tr>
+          <tr><td>七将攻忒拜：城邦忠诚能否压过兄弟私仇？</td><td>《七将攻忒拜》· 城邦与家族</td><td>Aischylos · SevenAgainstThebes</td></tr>
+          <tr><td>乞援人的庇护：礼法是否高于城邦安全？</td><td>《乞援人》· 逃婚的达那伊得斯</td><td>Aischylos · Suppliants</td></tr>
+          <tr><td>阿喀琉斯的愤怒：荣誉能否高于生命与同伴？</td><td>《伊利亚特》· 阿喀琉斯的愤怒</td><td>Homeros · Iliad</td></tr>
+          <tr><td>奥德修斯归乡：智谋与残忍的界限在哪里？</td><td>《奥德赛》· 归乡与复仇</td><td>Homeros · Odyssey</td></tr>
+          <tr><td>灵魂的宁静就是幸福吗？</td><td>《伦理箴言集》· 笑的哲学</td><td>Demokritos · MoralFragments</td></tr>
+          <tr><td>原子与虚空：世界还需要目的与意义吗？</td><td>《论自然》· 原子论</td><td>Demokritos · OnNature</td></tr>
+          <tr><td>史家之责：如实记下所闻，还是筛择以求真？</td><td>《历史》· 探究与记载</td><td>Herodotos · Historiae</td></tr>
+          <tr><td>万物源于水：单一本原能解释世界吗？</td><td>《残篇》· 米利都的伊始</td><td>Thales · Fragments</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3 id="books" style="font-size:21px;letter-spacing:.06em;margin:34px 0 16px;color:#f5ecda">馆藏书目 · 7 位作者（50 部）</h3>
+    <h3 id="books" style="font-size:21px;letter-spacing:.06em;margin:34px 0 16px;color:#f5ecda">馆藏书目 · 7 位作者（61 部）</h3>
     <details class="acc" open>
-      <summary>Platonas（柏拉图） <span class="tag gold">22 部</span></summary>
+      <summary>Platonas（柏拉图） <span class="tag gold">28 部</span></summary>
       <div class="acc-body">
         <div class="book-tags">
-          <span>Apology</span><span>Charmides</span><span>Cratylus</span><span>Crito</span><span>Euthyphro</span><span>Gorgias</span><span>Ion</span><span>Laches</span><span>Laws</span><span>Lysis</span><span>Meno</span><span>Parmenides</span><span>Phaedo</span><span>Phaedrus</span><span>Philebus</span><span>Politeia</span><span>Protagoras</span><span>Sophistes</span><span>Statesman</span><span>Symposium</span><span>Theaetetus</span><span>Timaeus</span>
+          <span>Apology</span><span>Charmides</span><span>Cratylus</span><span>Critias</span><span>Crito</span><span>Euthydemus</span><span>Euthyphro</span><span>Gorgias</span><span>HippiasMajor</span><span>HippiasMinor</span><span>Ion</span><span>Laches</span><span>Laws</span><span>Letters</span><span>Lysis</span><span>Menexenus</span><span>Meno</span><span>Parmenides</span><span>Phaedo</span><span>Phaedrus</span><span>Philebus</span><span>Politeia</span><span>Protagoras</span><span>Sophistes</span><span>Statesman</span><span>Symposium</span><span>Theaetetus</span><span>Timaeus</span>
         </div>
       </div>
     </details>
     <details class="acc">
-      <summary>Aristoteles（亚里士多德） <span class="tag gold">15 部</span></summary>
+      <summary>Aristoteles（亚里士多德） <span class="tag gold">20 部</span></summary>
       <div class="acc-body">
         <div class="book-tags">
-          <span>Categories</span><span>DeAnima</span><span>DeCaelo</span><span>DeInterpretatione</span><span>GenerationAndCorruption</span><span>HistoryOfAnimals</span><span>Metaphysics</span><span>Meteorology</span><span>NicomacheanEthics</span><span>Physics</span><span>Poetics</span><span>Politics</span><span>PosteriorAnalytics</span><span>PriorAnalytics</span><span>Rhetoric</span>
+          <span>AthenaionPoliteia</span><span>Categories</span><span>DeAnima</span><span>DeCaelo</span><span>DeInterpretatione</span><span>DeMundo</span><span>GenerationAndCorruption</span><span>HistoryOfAnimals</span><span>Metaphysics</span><span>Meteorology</span><span>NicomacheanEthics</span><span>OnAnimals</span><span>ParvaNaturalia</span><span>Physics</span><span>Poetics</span><span>Politics</span><span>PosteriorAnalytics</span><span>PriorAnalytics</span><span>Rhetoric</span><span>Topics</span>
         </div>
       </div>
     </details>
@@ -282,9 +340,9 @@
 <section class="block" id="debate-topics">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow">DIALECTIC · 七道辩题</div>
-      <h2>哲学辩题</h2>
-      <p>全部辩题取自柏拉图对话录。点击展开可查看立论、背景、出场人物与 AI 的开场诘问。</p>
+      <div class="eyebrow">DIALECTIC · 六十五道辩题</div>
+      <h2>六十五道哲学辩题</h2>
+      <p>全部 65 道辩题覆盖馆藏 61 部文献，横跨柏拉图、亚里士多德、埃斯库罗斯、荷马、德谟克利特、希罗多德与泰勒斯七位作者。上方七道为原有的柏拉图对话录经典辩题，下方 58 道为随新文献扩充的辩题；点击任意一条可查看立论、背景、出场人物与 AI 的开场诘问。</p>
     </div>
     <div class="callout" style="margin-bottom:22px">
       <b>辩论规则</b>：每场辩论由 DebateSession 状态机驱动（等待玩家 → AI 思考 → …… → 自动评判 → 结束）。三档难度分别进行 <b>5 / 8 / 12</b> 回合；评判维度为 <b>逻辑 · 文献 · 角色 · 修辞</b>；影响 AI 回复质量与评判严格度。胜负结果会通知 TaskManager 推进任务与成就判定。
@@ -381,6 +439,713 @@
         </div>
       </div>
     </details>
+
+    <h3 id="new-topics" style="font-size:21px;letter-spacing:.06em;margin:34px 0 8px;color:#f5ecda">新增文献辩题 · 58 道</h3>
+    <p class="note" style="margin:0 0 18px">以下 58 道辩题与此前 7 道合计 65 道，覆盖馆藏 61 部文献；其中新增的 11 部文献均有对应辩题，涵盖柏拉图《克力同篇》《法篇》《蒂迈欧篇》等、亚里士多德《形而上学》《物理学》《尼各马可伦理学》《政治学》《诗学》等，以及埃斯库罗斯悲剧、荷马史诗、德谟克利特、希罗多德与泰勒斯。</p>
+    <h4 style="font-size:17px;letter-spacing:.06em;margin:26px 0 12px;color:#f5ecda">柏拉图 Platonas · 25 道</h4>
+    <details class="acc">
+      <summary>《卡尔米德篇》· 节制与自知 —— 节制是什么：自知其无知，还是各做各的事？ <span class="tag">苏格拉底 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：节制不是“各做各的事”或羞怯安静，而是某种关于善与恶的知识，最终指向自知其无知。</span>
+        <p>苏格拉底回到雅典，与青年卡尔米德讨论“节制”（sophrosyne）。卡尔米德先说是安静、羞怯，又说节制是“做自己的事”；克里提亚斯则提出节制是“认识自己”，最终苏格拉底追问：节制若是知识，它究竟是关于什么的知识？若它只是“关于知识的知识”，能否分辨善恶并带来幸福？</p>
+        <div class="callout">「（柏拉图温和地接过话头）苏格拉底，你在《卡尔米德篇》里把“做自己的事”和“认识你自己”一层层拆开，最后却承认自己也陷入困惑。可我要问：若节制必须是对善恶的知识，那么它和智慧还有什么区别？一个人若已知道善恶，他为何还需要节制？若节制只是“知道自己知道什么、不知道什么”，它又能教人做出什么善的行动？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《克拉底鲁篇》· 名称与自然 —— 名称是自然生成的，还是人为约定的？ <span class="tag">苏格拉底 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：名称的正确性既非纯出自然本性，也非纯出任意约定；它依靠约定而传递，又应以事物的本性与真理为标准。</span>
+        <p>赫拉克利特派哲人克拉底鲁主张每个名称都按自然本性正确地属于其对象，甚至认为连名称也不能说错；赫尔墨革涅斯则主张名称由人为约定。苏格拉底在对话中考察名称的 etymologia、模仿与约定，最后提醒：不能因为名称能说明事物，就把研究名称当作研究事物本身。</p>
+        <div class="callout">「（柏拉图复盘对话）苏格拉底，你在《克拉底鲁篇》中既反驳了“名称纯凭约定”，又指出“名称模拟自然”也有许多牵强之处；最后你把问题引向“研究事物本身而非名称”。可我要问：若名称既非自然必然、也非任意约定，那它到底凭什么指导我们的认识？若连改名都可能使名称失去相似，我们还能信任语言吗？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《克里提亚篇》· 亚特兰蒂斯 —— 亚特兰蒂斯的覆灭：傲慢还是天灾？ <span class="tag">苏格拉底 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：亚特兰蒂斯的覆灭主要源于其统治者的贪欲与傲慢，神明降下的海水与地震只是对僭越秩序的惩罚。</span>
+        <p>《克里提亚篇》续接《蒂迈欧》，克里提亚讲述雅典先祖如何抵抗来自大西洋的亚特兰蒂斯帝国。亚特兰蒂斯原本富庶、制度优良，后来岛民逐渐沉溺于财富与权势，宙斯与众神决定惩罚他们：一夜之间地震与洪水吞没了岛屿。</p>
+        <div class="callout">「（柏拉图声音低沉，像在回忆祖辈的故事）苏格拉底，这故事听起来像上天因亚特兰蒂斯人的傲慢而降下天灾；可我要问：一场地震与洪水夺走的，不仅是那些傲慢的统治者，还有无数普通岛民与儿童。若他们并未参与贪欲，神明为何要让他们一同沉没？把一切归于道德惩罚，是否只是给无法抵抗的自然灾难套上正义的外衣？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《克力同篇》· 法律与公民义务 —— 苏格拉底该不该越狱：服从不义判决是否正当？ <span class="tag">苏格拉底 VS 色拉叙马霍斯</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：即使城邦对苏格拉底的判决不义，他也应当服从法律、拒绝越狱，因为破坏法律比承受不义更伤害城邦与灵魂。</span>
+        <p>苏格拉底被判死刑后，朋友克力同安排他越狱逃往他乡。苏格拉底在狱中与克力同讨论：是否应当服从不义的判决？他主张，公民若享受城邦法律的养育与保护，就该守约服从；若法律判决不公便以逃亡破坏它，城邦将因人人擅断而瓦解。</p>
+        <div class="callout">「（色拉叙马霍斯抱着双臂冷笑）苏格拉底，你又来了：雅典人用不义的票判你死刑，你却说要服从法律，因为法律养育了你。可法律不正是强者写的吗？判决是多数人的私欲假借法律之名，你坚持不逃，不过是把自己送上强者的祭坛，还美其名曰正义！」<br>—— 色拉叙马霍斯的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-thrasymachus.webp" alt="色拉叙马霍斯" loading="lazy" style="margin-left:14px"><span class="who"><b>色拉叙马霍斯</b>卡尔凯顿的智术师</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《欧绪德谟篇》· 智术与反诘 —— 诡辩与助产术：谁在败坏青年？ <span class="tag">苏格拉底 VS 色拉叙马霍斯</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：智术兄弟以语言游戏驳倒一切、教人“只要会说话便能在辩论中取胜”，这比苏格拉底的追问更败坏青年，也更远离德性。</span>
+        <p>欧绪德谟与狄奥尼索多洛两兄弟以层出不穷的诡辩闻名，他们用“你认识狗吗？你认识你的父亲吗？”一类悖论逼得对方张口结舌。他们声称能教人德性，却只训练人如何用言辞取胜。苏格拉底在对话中试图引导青年克利尼亚斯走向哲学与智慧，并回应兄弟对哲学的攻击。</p>
+        <div class="callout">「（色拉叙马霍斯拍案大笑）苏格拉底，你说他们败坏青年？我倒觉得他们比你可敬：他们至少让年轻人学会在辩论里不输，无论对方说什么都能反击。你这套助产术，问来问去只让人承认自己无知，能给青年什么？在这个强者说了算的城邦里，口才就是力量，诡辩兄弟教的正是生存技艺！」<br>—— 色拉叙马霍斯的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-thrasymachus.webp" alt="色拉叙马霍斯" loading="lazy" style="margin-left:14px"><span class="who"><b>色拉叙马霍斯</b>卡尔凯顿的智术师</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《欧绪弗洛篇》· 虔诚的本质 —— 虔诚是因为神爱，还是因其本身可敬？ <span class="tag">苏格拉底 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：虔诚不是“神所喜爱的东西”，而是因其本身在正义与善之中而值得神与人之爱；神爱它，正因为它本身虔诚。</span>
+        <p>苏格拉底在迈向法庭前遇见欧绪弗洛，后者要告发自己的父亲因疏忽致一名雇工死亡，并自认这是虔诚之举。苏格拉底请欧绪弗洛定义“虔诚”。欧绪弗洛先说虔诚是神所喜爱之事，苏格拉底追问：神爱它是因为它虔诚，还是它虔诚是因为神爱它？最终对话陷入循环。</p>
+        <div class="callout">「（柏拉图在学园中回忆）苏格拉底，你问欧绪弗洛“虔诚是否因为被神爱”，最后把问题逼回“虔诚为何被神爱”；可你也没能给出最终定义。若神有许多、彼此争论，什么算神爱之事也莫衷一是；若只有一个善神，虔诚不就在神所喜悦之中吗？你现在究竟想说虔诚是自然可敬的，还是仍要在神意里找根据？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《高尔吉亚篇》· 修辞与正义 —— 行不义与受不义：哪一种更糟？ <span class="tag">苏格拉底 VS 色拉叙马霍斯</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：行不义并逃脱惩罚，比受不义之罚更糟；因为行不义使灵魂败坏，而受不义至多伤害身体。</span>
+        <p>修辞家高尔吉亚以能说服众人著称。苏格拉底与他讨论修辞术是否为正义的技艺，继而引向“行不义与受不义哪一个更糟”。当被问及若自己行不义而受审、无法自辩时会如何，苏格拉底说：若我的修辞只能害我，我宁愿不用。对话最终激烈争论。</p>
+        <div class="callout">「（色拉叙马霍斯拍案而起）苏格拉底，你又玩这套倒转黑白！行不义的人掌权、发财、受人敬畏，受不义的人被打倒、被流放、被处死，你却说行不义更糟？若一个人能靠不义得到城邦，只要他足够聪明、不被抓住，他过得比谁都好。你所谓的“灵魂败坏”在哪里？我看不见，只看见受不义的人流血流泪。」<br>—— 色拉叙马霍斯的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-thrasymachus.webp" alt="色拉叙马霍斯" loading="lazy" style="margin-left:14px"><span class="who"><b>色拉叙马霍斯</b>卡尔凯顿的智术师</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《大希庇亚篇》· 美的定义 —— 美是什么：美的东西与美本身能否同一？ <span class="tag">苏格拉底 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：“美”不是某些美的事物（少女、黄金、财富、好生活），而是一种使一切美的东西成其为“美”的普遍性质；二者不能混同。</span>
+        <p>苏格拉底与智者希庇亚斯讨论“美是什么”。希庇亚斯先答“美丽的少女”，又答“黄金能使一切显得美”，再答“生而富有、长寿且受人尊敬的荣耀生活”。苏格拉底一一追问：若美本身等于少女，那女神或锅呢？若黄金使一切美，象牙与石像又如何？最终双方承认难以找到定义。</p>
+        <div class="callout">「（柏拉图坐在学园中，语气从容）苏格拉底，你追问希庇亚斯“美是什么”，要他把美的东西和美本身分开；可你最后也承认找不到定义。若美不是少女、不是黄金、不是好生活，那它到底是什么？若我们永远指不出它，空谈一个“美本身”会不会只是把无法回答的问题抬到天上？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《小希庇亚篇》· 有意说谎与无意说谎 —— 善谎者与善真者：能力与德性能否分开？ <span class="tag">苏格拉底 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：说真话与说假话属于同一种能力（都需懂得所说之事），因此“有意说谎者”在能力上并不逊于说真话者；但能力不等于德性，故意说谎仍是更坏的选择。</span>
+        <p>苏格拉底与希庇亚斯讨论《伊利亚特》中的阿喀琉斯与《奥德赛》中的奥德修斯：谁更善？希庇亚斯认为阿喀琉斯坦率诚实，奥德修斯狡猾善谎。苏格拉底却推演：善谎者必须知道真相才能有意说谎，因此善谎者与善真者具有同一能力，甚至“善谎者”是更好的人——这一结论令人不安，对话以困惑收场。</p>
+        <div class="callout">「（柏拉图皱眉）苏格拉底，你在《小希庇亚篇》里的推论把我绕进去了：你说有意说谎者因为懂得真相，所以与说真话者同样有能力，甚至更“善”。可这分明与常识冲突：奥德修斯明明比阿喀琉斯更狡猾，难道我们该赞美他撒谎的本事？能力与德性怎能这样混在一起？你不觉得这个结论是在为不义打圆场吗？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《伊安篇》· 灵感与朗诵 —— 诗人的才华来自技艺还是神启？ <span class="tag">苏格拉底 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：诗人与诵诗人并非凭一门可传授的专门技艺创作，而是受神灵凭附的灵感驱动；他们能打动听众，却未必能说明所唱之事。</span>
+        <p>苏格拉底与诵诗人伊安讨论其才能来源。伊安能出色地朗诵荷马，却对 Hesiod 等诗人不感兴趣，也无法系统解说荷马；苏格拉底以磁石吸引铁环比喻：神如磁石，诗人是第一个铁环，诵诗人与听众是相连的铁环，灵感层层传递。</p>
+        <div class="callout">「（柏拉图若有所思）苏格拉底，你以磁石比喻灵感，说诗人与诵诗人都靠神启而非技艺；可我要问：若他们只是被牵动的铁环，那他们对自己的政治、伦理与神话叙述还有什么责任？若诗人只是神意的传声筒，我们为何还要向他们学习？难道灵感不反而剥夺了他们的理性吗？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《拉凯斯篇》· 勇敢的定义 —— 勇敢是坚守阵地，还是关于恐惧的知识？ <span class="tag">苏格拉底 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：勇敢不是“坚守阵地、不逃跑”这类具体行为，而是关于什么值得恐惧、什么值得希望的知识。</span>
+        <p>两位父亲请拉凯斯与尼基亚斯讨论如何教育儿子成为勇敢的人。拉凯斯先说勇敢是“在战斗中坚守阵地而不逃跑”，苏格拉底追问：骑兵、水手、病人的勇敢呢？尼基亚斯提出勇敢是对可怕与可希望之事的认识；拉凯斯嘲笑他过于聪明，苏格拉底则引导众人继续澄清。</p>
+        <div class="callout">「（柏拉图在学园中发问）苏格拉底，你们在《拉凯斯篇》里先问父亲们怎样教孩子勇敢，拉凯斯说坚守阵地，尼基亚斯说是对可怕之事的认识，最后你们却连勇敢本身也没定清楚。我要问：若勇敢真的需要知道什么可怕、什么不可怕，那一个不明白战局却仍冲上去的士兵，算勇敢还是愚蠢？孩童与动物不怕蟑螂，那叫勇敢吗？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《法篇》· 立法与教育 —— 最好的城邦：法律至上还是哲人王？ <span class="tag">柏拉图 VS 苏格拉底</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：在现实可行的最好城邦中，法律应当高于统治者，即使没有哲人王，依靠良法、混合政制与公民教育也能使城邦走向正义。</span>
+        <p>《法篇》是柏拉图晚年的巨著。与《理想国》中由哲人王统治不同，这里的城邦以法律为最高权威，立法者要像织工一样把自由、智慧与节制编织在一起，并通过清晨的教育与公民宗教塑造德性。对话中的雅典来客与克里特、斯巴达的立法者讨论城邦制度。</p>
+        <div class="callout">「（苏格拉底追问）柏拉图，你在《理想国》里说除非哲人成为王、或者王者真正哲学，否则城邦不能摆脱祸患；如今在《法篇》里，你却说法律应当高于一切统治者。可法律若没有真正掌握善的人来制定与解释，它不也可能只是多数人的意见、甚至是坏政制的工具吗？你是在向现实妥协，还是放弃了哲人王？」<br>—— 苏格拉底的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy"><span class="who"><b>柏拉图</b>学园创始人</span>
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy" style="margin-left:14px"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《书信集》· 叙拉古的教训 —— 哲人书信：哲学能写成文字吗？哲人该介入政治吗？ <span class="tag">柏拉图 VS 苏格拉底</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：哲学的核心洞见不能靠文字传授，必须经由长期共同生活与灵魂的对话；哲人应谨慎介入政治，在三度叙拉古之行中，柏拉图试图以哲学影响僭主政治。</span>
+        <p>《书信集》收录十三封信，其中第七封信叙述柏拉图三赴叙拉古、试图通过僭主狄奥尼修斯与狄翁推行立法与哲学教育的经历；他感叹文字若被写成著作，会落入他人手中或流于僵死，真正的哲学交往需要长期对话。</p>
+        <div class="callout">「（苏格拉底坐在学园廊下）柏拉图，你三次去叙拉古，想用哲学影响僭主，结果却屡遭猜忌、招来政变与流血；你在第七封信里说哲学不能靠文字传授，只能靠长期对话。既然你明知文字无言、哲人难为，为何还要冒险介入僭主政治？这是哲学的责任，还是哲人的自负？」<br>—— 苏格拉底的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy"><span class="who"><b>柏拉图</b>学园创始人</span>
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy" style="margin-left:14px"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《吕西斯篇》· 友谊的本性 —— 友谊源于相似、有用，还是对善的渴望？ <span class="tag">苏格拉底 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：真正的友谊不能只建立在相似、快乐或有用之上，而是因对方本身值得爱，并最终指向对善的渴望。</span>
+        <p>苏格拉底与青年吕西斯、墨涅克塞努斯讨论“朋友是什么”。有人说说朋友要彼此相似，又有人说相反才相吸；有人说朋友是有用之人，但苏格拉底追问：若我们因有用而爱朋友，那么我们爱的其实是好处，不是朋友本身。最终对话以困惑告终，却把友谊引向“为善而爱”。</p>
+        <div class="callout">「（柏拉图在学园里回忆）苏格拉底，你们讨论朋友最终绕得一团乱：先说是相似者，后说是相异者，再说是有用者，最后连自己是否知道什么是友谊都答不上。我要问：若朋友必须对自己有好处，那当他不能再帮你时，友谊岂不就要结束？这样的爱能叫朋友吗？若不是，真正的朋友又凭什么被爱？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《墨涅克塞努斯篇》· 公共悼词 —— 葬礼演说：颂扬德性还是编造城邦神话？ <span class="tag">苏格拉底 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：葬礼演说虽以颂扬城邦与阵亡者为目的，却常将历史简化为高贵神话；城邦既需要这种公共记忆来培养公民德性，也应以省察防止它滑向自欺。</span>
+        <p>苏格拉底向墨涅克塞努斯转述一段阿斯帕西娅风格的葬礼演说：它以雅典为自由与民主的摇篮，串联马拉松、萨拉米斯等战功，赞美阵亡者为城邦牺牲并劝慰其父母。演讲辞华美动人，却省略了雅典历史中的失败与不义。</p>
+        <div class="callout">「（柏拉图语气审慎）苏格拉底，你把这段葬礼演说讲得如此庄严：雅典是自由之源，阵亡者死得其所；可你难道不知道，雅典也曾在米洛斯屠杀、在叙拉古惨败？若公共演说只选光荣而删去耻辱，它是在赞美德性，还是在编造一个让公民自豪却盲目的神话？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《美诺篇》· 德性、回忆与学习 —— 美德可教吗？知识是回忆还是习得？ <span class="tag">苏格拉底 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：美德不是可传授的知识，而是神赐的真意见；但真正的知识可以通过灵魂对理念的回忆获得，因此学习是回忆而非从无到有的接受。</span>
+        <p>美诺问苏格拉底：德性可教吗？苏格拉底说还不知道德性是什么，便不能回答；美诺先列出各种德性，后提出“探究悖论”：若不知道要寻找什么，如何寻找？苏格拉底以回忆说回应，并通过童奴解几何题展示“学习即回忆”。最终对话区分知识与真意见，认为德性若为知识则可教，现实中的德性更像神赐。</p>
+        <div class="callout">「（柏拉图坐在学园中）苏格拉底，你借童奴解几何题说明学习是回忆，可那个孩子能推出正方形对角线，难道不是因为你用提问引导？若他前世真的看见过理念，为什么不问就不记得？还有，你最后又说现实的美德更像神赐而非可教的知识，这岂不是把教育者最要紧的事推给了神？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《巴门尼德篇》· 理念论的检省 —— 理念能否被分有：第三人论证与分有难题 <span class="tag">柏拉图 VS 亚里士多德</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：理念若存在于可感事物之外，便会产生“分有”无法说明与“第三人”无限倒退的困难；但完全放弃理念，又会使思想与知识失去统一的对象。</span>
+        <p>《巴门尼德篇》中，年迈的巴门尼德与青年苏格拉底讨论理念。苏格拉底承认美、正义、善有理念，却又对杂物、头发、泥巴是否有理念感到尴尬。巴门尼德追问：可感事物如何“分有”理念？若分有就是全部拥有或部分拥有，皆不可思议；他又提出“第三人”论证：若大者之大与大的事物之间有共同的形式，则需另设一个更大的理念，如此无穷。</p>
+        <div class="callout">「（亚里士多德冷静地开口）柏拉图老师，您在《巴门尼德篇》中借巴门尼德之口提出第三人论证，几乎亲手击穿了自己的理念论。若理念与事物之间需要一个共同形式来解释它们相似，那个形式又需另一个形式，如此无穷；而“分有”要么让事物全部吞下理念，要么只取一部分。请问，您既然看见这些困难，为何还要保留不变的分离理念？」<br>—— 亚里士多德的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy"><span class="who"><b>柏拉图</b>学园创始人</span>
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy" style="margin-left:14px"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《斐多篇》· 灵魂与死亡 —— 灵魂不朽：哲学是练习死亡还是逃避生命？ <span class="tag">苏格拉底 VS 色拉叙马霍斯</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：灵魂是不朽的，死亡是灵魂从身体中的解脱；真正的哲学就是练习死亡，使人在生前就尽量摆脱肉体的干扰、转向真理。</span>
+        <p>苏格拉底临刑前与朋友讨论灵魂不朽。他以相反相成、回忆说、身体与灵魂的区分等论证说明灵魂不灭，并说哲学家一生都在练习死亡：视觉、听觉与欲望常扰乱真理，灵魂唯有尽量脱离身体才能接近纯粹存在。色拉叙马霍斯则代表对生命与世俗的执着。</p>
+        <div class="callout">「（色拉叙马霍斯嗤笑一声）苏格拉底，你临死前还说服朋友说灵魂不朽、哲学是练习死亡？我看这不过是美化的逃避：你被判了死刑，没法再活，于是把死说成解脱，把肉体说成牢笼。可要是能活，谁愿意练习死亡？你说灵魂脱离身体才接近真理，那活着的人吃饭、恋爱、奔走，难道都只是污浊的干扰？」<br>—— 色拉叙马霍斯的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-thrasymachus.webp" alt="色拉叙马霍斯" loading="lazy" style="margin-left:14px"><span class="who"><b>色拉叙马霍斯</b>卡尔凯顿的智术师</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《斐德罗篇》· 爱、修辞与书写 —— 迷狂与书写：爱若斯与对话的界限 <span class="tag">苏格拉底 VS 斐德若</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：爱情的迷狂是神灵赐予的祝福，能令灵魂回忆起美本身；而文字是对话的影像，不能真正传授知识，哲学的活知识只存在于活生生的对话中。</span>
+        <p>苏格拉底与斐德罗出城散步，先讨论吕西亚斯关于“爱者与非爱者”的演说，随后苏格拉底转向真正的爱若斯：灵魂在美的观照中长出翅膀，爱的迷狂是神灵的恩赐。对话后半讨论修辞与书写：文字写下的言辞不会回答追问，真正有生命的言辞写在灵魂中，以对话传扬。</p>
+        <div class="callout">「（斐德罗急切地问）苏格拉底，你说爱的迷狂是神灵恩赐，可爱情不是常常让人失去理智、做出疯狂的事吗？还有你批评书写：若不是文字，我们怎能记住这么多？吕西亚斯的演说若只写在沙上，岂不随潮水消失？你喜欢对话，但对话也只能靠记忆，是不是太高傲了？」<br>—— 斐德若的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-phaedrus.webp" alt="斐德若" loading="lazy" style="margin-left:14px"><span class="who"><b>斐德若</b>雅典青年，爱慕言辞者</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《斐莱布篇》· 快乐与善 —— 快乐与智慧：哪一种生活更好？ <span class="tag">苏格拉底 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：普遍认为智慧的生活高于只求快乐的生活；但最善的生活不是纯粹理性，而是快乐与智慧以正确比例混合的生活。</span>
+        <p>《斐莱布篇》讨论“善究竟是快乐还是知识”。斐莱布主张快乐是最高的善，苏格拉底则认为若只追求快乐，人与草履虫无异；但纯粹知识的生活也缺少快乐。苏格拉底主张善是“一、尺度、比例”的统一，最好的生活是智慧与快乐结合，并以最精确的知识为统帅。</p>
+        <div class="callout">「（柏拉图语气从容）苏格拉底，你在《斐莱布篇》里说最好的生活是智慧与快乐的混合，还让智慧做统帅、快乐做随从。可我要问：若智慧不带来快乐，我们为何还要追求它？若快乐不包含智慧，它又为何一定低贱？你这种“混合”到底以什么尺度为准？说到底，人活着不是为了快乐，难道是为了合乎比例吗？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《普罗泰戈拉篇》· 德性与相对主义 —— 美德可教吗：人是万物的尺度？ <span class="tag">苏格拉底 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：普罗泰戈拉主张“人是万物的尺度”与美德可教；但若一切真理都相对于个人，美德教育便失去公共标准，因此美德并不能以严格知识的方式传授。</span>
+        <p>苏格拉底与智者普罗泰戈拉讨论“美德是否可教”。普罗泰戈拉声称能教人城邦德性，并以普罗米修斯盗火与分配正义的寓言说明人皆有羞耻与正义；苏格拉底追问：若美德是知识，它可教；可若美德不是知识，何必称可教？对话中普罗泰戈拉还提出“人是万物的尺度”，苏格拉底以“尺度”问题反复追问。</p>
+        <div class="callout">「（柏拉图缓缓开口）苏格拉底，你在《普罗泰戈拉篇》里与他绕了很久，最后却让他承认美德是否可教仍未定论。普罗泰戈拉说人是万物的尺度，听起来是相对主义，可他也确实相信通过教育能让城邦人变得更好。既然他相信教育有效，你为何要绕到“美德是知识”才肯承认它可教？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《智者篇》· 存在与非存在 —— 智者是伪知的制造者还是真知的贩卖者？ <span class="tag">柏拉图 VS 苏格拉底</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：智者不是掌握真知的教师，而是“伪知的模仿者”：他们以言辞制造看似真实的知识，其技艺与辩证法和哲学截然不同。</span>
+        <p>《智者篇》中，来自爱利亚的客人应苏格拉底之请定义“智者”。他先以钓者作比，将智者比作猎取富家青年的“灵魂猎手”、贩卖知识的商人、制造伪知识的模仿者；最终把智者规定为“制造似是而非、以假乱真的模仿者”。对话同时深入“非存在”与“存在”的问题。</p>
+        <div class="callout">「（苏格拉底微笑着发问）柏拉图，你借爱利亚来客之口把智者说成灵魂的猎人、知识的商贩、伪知的模仿者，最后几乎把他说成一切诡辩的化身。可我要问：若智者只是伪知者，他们为何能在城邦里如此受欢迎？若他们贩卖的东西只是假货，为何许多青年和城邦都愿付钱？把他们一棍子打成骗子，是否太容易了？」<br>—— 苏格拉底的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy"><span class="who"><b>柏拉图</b>学园创始人</span>
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy" style="margin-left:14px"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《政治家篇》· 政治技艺与法律 —— 政治家：牧者般的智者还是守法者？ <span class="tag">柏拉图 VS 苏格拉底</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：真正的政治家的最高技艺是超越成文法律、依智慧统治的政治知识；但在现实缺乏真正政治家的城邦中，遵守良法是第二好的选择。</span>
+        <p>《政治家篇》继续由爱利亚来客与苏格拉底讨论“政治家”。对话以牧养兽群作比，又区分纺织与政治；来客指出，真正的政治家掌握政治知识，像纺工一样把城邦中勇敢与节制的品质编织在一起；理想中政治家可超越法律，但法律若太僵化也会有害，而现实中守法仍是次优安排。</p>
+        <div class="callout">「（苏格拉底语气审慎）柏拉图，你借爱利亚来客之口把政治家说成懂政治知识的牧者，又说他可以超越法律；可这不又回到了哲人王吗？若政治家只凭智慧而非法律统治，他如何保证不滑向僭主？世上哪有那么可靠的牧者？你若一边说现实应以法律为次优，一边又赞美超越法律的智慧，岂不自相矛盾？」<br>—— 苏格拉底的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy"><span class="who"><b>柏拉图</b>学园创始人</span>
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy" style="margin-left:14px"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《泰阿泰德篇》· 知识的定义 —— 知识是什么：知觉、真意见还是真意见加说理？ <span class="tag">苏格拉底 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：知识既不是单纯的知觉，也不是单纯的真意见，更不是简单加上“可说出来”的真意见；知识的本质是哲学探究的难题。</span>
+        <p>苏格拉底与青年泰阿泰德讨论“知识是什么”。泰阿泰德先答知识是知觉，苏格拉底联系普罗泰戈拉“人是万物的尺度”加以追问；后又改为真意见，苏格拉底以陪审员判断与鸟棚比喻说明真意见仍可能虚假；最后提出“真意见加说理”，却因“说理”含义不明而陷入困惑。</p>
+        <div class="callout">「（柏拉图在学园里问）苏格拉底，你们最后把知识定义为“真意见加上说理”，可你又说“说理”要么太弱、要么会变成循环。我要问：陪审员若凭公正与证据投出正确判决，即使说不出全部理由，那不算知识吗？为何非得加上可讲授的说理？若不能，知识岂不成了只有极少数哲人才能拥有的消遣？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《蒂迈欧篇》· 宇宙的生成 —— 造物主与必然性：宇宙的生成如何理解？ <span class="tag">柏拉图 VS 苏格拉底</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：宇宙由造物主按永恒理念塑造，是理性与目的的产物；但必然性（受容器与元素的机械运动）作为第二原因与造物主共同作用，并非纯粹偶然。</span>
+        <p>《蒂迈欧篇》中，蒂迈欧讲述宇宙生成：造物主（Demiurge）是善的，因而希望万物尽可能善，便按永恒理念塑造混沌；他制造世界灵魂与天体，再由次级神造人。宇宙生成同时受“必然性”制约，如受容器（chora）的机械运动与元素的混合。对话最后以亚特兰蒂斯故事开启。</p>
+        <div class="callout">「（苏格拉底听完蒂迈欧的长篇叙述，缓缓开口）柏拉图，蒂迈欧把宇宙说成一位慈善的造物主按其理念塑造的产物，又引入必然性来解释物质世界的失调与恶。可我要问：若造物主真是善而全能，为何会让必然性留下这么多混乱、疾病与灾难？若他不能完全克服必然性，那他还算神吗？你这不是用一个造物主为宇宙的秩序背书，又用必然性为其中的恶开脱吗？」<br>—— 苏格拉底的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy"><span class="who"><b>柏拉图</b>学园创始人</span>
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy" style="margin-left:14px"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+        </div>
+      </div>
+    </details>
+    <h4 style="font-size:17px;letter-spacing:.06em;margin:26px 0 12px;color:#f5ecda">亚里士多德 Aristoteles · 20 道</h4>
+    <details class="acc">
+      <summary>《雅典政制》· 政制沿革与公民大会 —— 雅典政制：多数人的统治还是法治的典范？ <span class="tag">亚里士多德 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：雅典的民主政制虽然经历僭主与寡头的反复，却仍是以法治与公民参与为特征的优良政制，而不是多数人凭一时意见统治的暴民政制。</span>
+        <p>《雅典政制》叙述雅典从王政、贵族政制到梭伦、克利斯提尼、伯里克利改革的政治沿革，并详述公民大会、五百人议事会、陪审法庭与官员抽签等制度。柏拉图则在《理想国》中批评民主政制让每个人随心所欲，把城邦交给多数人的意见。</p>
+        <div class="callout">「（柏拉图在学园中摇头）亚里士多德，你把雅典的抽签、陪审与公民大会说得井然有序；可我在《理想国》里看到的却是另一番景象：船上的水手们争着掌舵，谁声音大谁就当家，今天判这个、明天赦那个。若统治不需要专门的知识，仅凭多数人的票与抽签，城邦如何避免被巧言者牵着走？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《范畴篇》· 实体与属性 —— 第一实体：个别事物还是普遍形式？ <span class="tag">亚里士多德 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：第一实体是个别具体事物（如这一个人、这一匹马），而普遍的形式或种属只是第二实体。</span>
+        <p>亚里士多德在《范畴篇》中提出，实体是存在的中心，第一实体是个别事物，它们既不述说别的载体，也不存在于别的载体中；普遍概念如“人”“动物”只能述说个别事物，是第二实体。柏拉图则主张永恒不变的普遍理念才是真正的实在。</p>
+        <div class="callout">「（柏拉图沉思片刻）亚里士多德，你说“这一个人”才是第一实体，普遍者只能述说它；可若没有“人”与“动物”这些共同的形式，你凭什么把苏格拉底称作人，又凭什么说苏格拉底与卡里亚斯具有同样的理性？个别事物生灭变化，真正可被认识、可被定义的，难道不是那不变的形式吗？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《论灵魂》· 灵魂与生命 —— 灵魂是身体的形式，还是独立的实体？ <span class="tag">亚里士多德 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：灵魂是活的身体的形式（第一现实性），不能独立于身体而存在；它不能与身体分离。</span>
+        <p>亚里士多德在《论灵魂》中把灵魂定义为“具有器官的自然身体的第一现实性”，如同视力之于眼睛；灵魂使身体成为活的身体，营养、感觉、欲望、运动与理性是其能力。柏拉图则在《斐多》等对话中主张灵魂是不朽的、与身体分离的存在。</p>
+        <div class="callout">「（柏拉图语气沉静）亚里士多德，你把灵魂说成身体的形式，仿佛没有身体它便不存在，这样一来，你如何解释死亡之后灵魂的归宿？若灵魂只是身体的功能，那么人死亡时，正义者与不义者便一同消散，我们一生追求德性与真理，难道只为了一场终将熄灭的灯火？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《论天》· 宇宙的界限与秩序 —— 宇宙有限还是无限？ <span class="tag">亚里士多德 VS 德谟克利特</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：宇宙是有限而有序、以地球为中心的整体，而不是无限、偶然的原子虚空。</span>
+        <p>亚里士多德在《论天》中主张宇宙是有边界的球体，天球层层环绕，重物趋向中心、轻物趋向外缘；无限的宇宙不可完成、不可解释运动。德谟克利特则认为原子与虚空都是无限的，在无限虚空中无数世界生成又毁灭。</p>
+        <div class="callout">「（德谟克利特大笑）亚里士多德，你说宇宙有限得像一只水晶球，可我要问：如果宇宙有边界，那边界之外是什么？虚空吗？若有虚空，宇宙便不止于此；若没有，你又怎么知道外面不能有原子？原子与虚空若无限，便有无数世界在无限中聚散，你的天球不过是其中一个角落。」<br>—— 德谟克利特的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+          <img src="../Assets/images/portrait-demokritos.webp" alt="德谟克利特" loading="lazy" style="margin-left:14px"><span class="who"><b>德谟克利特</b>原子论者</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《解释篇》· 命题与未来偶然 —— 明日海战：未来偶然事件已有真假吗？ <span class="tag">亚里士多德 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：关于未来偶然事件的命题目前既非真也非假，直到事件发生后才获得确定的真假。</span>
+        <p>亚里士多德在《解释篇》第九章讨论“明天将有一场海战”。若今天说“明天有海战”已经是真或假，那么明天的一切似乎早已被确定，人的筹划与努力便失去意义。亚里士多德试图捍卫未来偶然性，使人的行动仍有作用。柏拉图与后来的斯多亚派则更倾向于凡事有其确定秩序。</p>
+        <div class="callout">「（柏拉图缓缓开口）亚里士多德，你说“明天有海战”今天既非真也非假，可我要问：排中律到哪里去了？一条陈述若既不真也不假，它还能称作有意义的命题吗？若海战明天发生，那么今天说它会发生的命题，难道不就是真的吗？不为偶然开例外，岂不是更守护逻辑的严密？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《论宇宙》· 秩序与天意 —— 宇宙的和谐：神意还是自然本身？ <span class="tag">柏拉图 VS 亚里士多德</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：宇宙的秩序与和谐源于神意的安排，而不是仅靠自然本身的力量自发形成。</span>
+        <p>《论宇宙》托名亚里士多德，系统描述天地结构、元素、海洋与气象，并主张宇宙由神意维系与安排，整体如一座和谐的城邦。柏拉图的《蒂迈欧》也塑造了宇宙由造物主按理念赋予秩序的观点。亚里士多德本人则更强调自然目的论：自然物在自身之内就有运动与目的，不必由外在神意随时操持。</p>
+        <div class="callout">「（亚里士多德冷静地摇头）柏拉图，或者该说写这篇托名文章的哲人，你们把宇宙的和谐归于神意，可我要问：如果自然本身就有形式与目的，天体的圆周运动、重物下落、种子萌发都出于它们的本性，那为什么还要另设一个外在的神意来安排一切？把自然解释成神手中的木偶，反而取消了自然之为自然的根据。」<br>—— 亚里士多德的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy"><span class="who"><b>柏拉图</b>学园创始人</span>
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy" style="margin-left:14px"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《论生成与毁灭》· 元素与变化 —— 生成与毁灭：元素的聚散还是形式的更替？ <span class="tag">亚里士多德 VS 德谟克利特</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：生成与毁灭是元素在形式间的转化，而非仅仅原子在虚空中的聚散。</span>
+        <p>亚里士多德在《论生成与毁灭》中讨论火、气、水、土四种元素的相互转化：元素有冷热干湿的性质，冷热干湿的组合变化导致元素生成与毁灭，事物则在形式与质料中获得或丧失。德谟克利特则认为生成只是原子的组合，毁灭只是原子的分离。</p>
+        <div class="callout">「（德谟克利特笑着问）亚里士多德，你说火能变成气、水能变成土，可这不是原子的重新组合吗？冷热干湿只是我们感官的约定，你拿这些性质当作元素的本性，难道不是把感官印象当成真实？原子彼此结合与分离，才是生成与毁灭的全部，何必再添形式？」<br>—— 德谟克利特的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+          <img src="../Assets/images/portrait-demokritos.webp" alt="德谟克利特" loading="lazy" style="margin-left:14px"><span class="who"><b>德谟克利特</b>原子论者</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《动物志》· 观察与分类 —— 动物的构造处处有目的吗？ <span class="tag">亚里士多德 VS 德谟克利特</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：动物的器官与习性虽然在许多方面适合其生活，但并非处处都可用目的因解释；必须同时承认质料与必然性造成的特征。</span>
+        <p>《动物志》是亚里士多德对动物分类、器官、繁殖、习性、智慧与寿命的系统观察。他指出雌雄、有血与无血、胎生与卵生等类型，也记录某些构造的用途；但面对某些无明确用途的特征，他承认还需考虑质料与必然性。德谟克利特则认为动物形态由原子构造与环境的必然性决定。</p>
+        <div class="callout">「（德谟克利特笑着问）亚里士多德，你花那么大力气记录动物的角和齿、卵和胎，难道不就是想证明它们都是为了生活而被造？可你看看有些鱼鳍、毛色、角形，既无用也不总是方便，若自然处处有目的，这些偏偏又算什么？我说还是原子与必然性在塑造它们，你分类得再细，也找不到每个构造的“为了什么”。」<br>—— 德谟克利特的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+          <img src="../Assets/images/portrait-demokritos.webp" alt="德谟克利特" loading="lazy" style="margin-left:14px"><span class="who"><b>德谟克利特</b>原子论者</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《形而上学》· 存在与原因 —— 第一推动者与四因：世界为何需要一个不动的根源？ <span class="tag">亚里士多德 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：世界必须有一个不动的第一推动者作为一切运动的最终根源，而存在与实体必须通过四因、尤其是形式与目的来理解。</span>
+        <p>亚里士多德在《形而上学》中讨论“作为存在的存在”，提出质料因、形式因、动力因、目的因，并以“不动的推动者”作为永恒运动的终极原因：它自身不被推动，却以目的因的方式吸引万物运动。柏拉图则以善的理念作为最高本原。</p>
+        <div class="callout">「（柏拉图坐在学园的回廊里）亚里士多德，你说宇宙需要一个不动的推动者，而且它靠“被爱”与“被渴望”推动万物，自己却不动；这说法很迷人，可我要问：一个不动的推动者如何去推动？若它不能接触、不能变化，它与你所批评的、悬在自然之外的善理念又有何不同？你既然反对分离的理念，为何又留下这样一个孤高的第一者？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《气象学》· 蒸腾、虹霓与地震 —— 天象与地质：冷热干湿足以解释吗？ <span class="tag">亚里士多德 VS 德谟克利特</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：彗星、虹、雨雪、地震等自然现象都可以用干湿冷热的蒸腾与运动来解释，而不必诉诸神意或原子论。</span>
+        <p>亚里士多德在《气象学》中把天空与地界之间的事物——流星、彗星、银河、雨、雪、虹、风、地震——归入“气象学”，以干湿冷热四种性质、蒸发与运动来解释。德谟克利特则把许多天象归于原子的漩涡与偶然聚合。</p>
+        <div class="callout">「（德谟克利特笑着摇头）亚里士多德，你用干湿冷热解释一切天气，可这些不过是物体的性质，能解释天上为何有彗星、银河为何横贯夜空吗？你说干热之气被点燃，可我倒想问：若没有原子在虚空中汇聚、旋转，这些气为什么会聚到一处、又为什么会发光？你的冷热干湿听起来宏大，其实只是给现象换了一套说法。」<br>—— 德谟克利特的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+          <img src="../Assets/images/portrait-demokritos.webp" alt="德谟克利特" loading="lazy" style="margin-left:14px"><span class="who"><b>德谟克利特</b>原子论者</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《尼各马可伦理学》· 幸福与德性 —— 幸福是什么：德性的活动还是快乐与满足？ <span class="tag">亚里士多德 VS 苏格拉底</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：幸福在于合乎德性的灵魂活动，而不在于快乐、荣誉、财富或外在满足。</span>
+        <p>亚里士多德在《尼各马可伦理学》中认为，幸福是人的最高善，是“合乎德性的灵魂活动”，需要一生去实现；德性是中道，通过习惯养成。苏格拉底则追问德性与善本身，主张无人自愿作恶、德性即知识。</p>
+        <div class="callout">「（苏格拉底笑着发问）亚里士多德，你说幸福是合乎德性的活动，可我得先问你：一个正直的人若整日贫穷、病痛缠身、被城邦流放，他还能算幸福吗？你又说靠习惯养成德性，那若一个人从小缺少好的教养，岂非注定难以幸福？比起把幸福系于德性活动，快乐、安宁与安好岂不更直接？」<br>—— 苏格拉底的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy" style="margin-left:14px"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《动物诸论》· 论动物的部分与运动 —— 动物的部分：目的因还是必然性？ <span class="tag">亚里士多德 VS 德谟克利特</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：动物各部分的构造与生成必须用目的因来说明，而不能仅用质料与必然性来解释。</span>
+        <p>《动物诸论》讨论动物部分的区分、器官、运动、行进、生殖与胚胎发育。亚里士多德主张：动物的部分是为了整体生命活动而存在，如手为了抓握、眼为了看；同时动物生来就具有各种器官，不像石头那样偶然。德谟克利特则把动物体的形成归于原子必然性与环境。</p>
+        <div class="callout">「（德谟克利特哈哈大笑）亚里士多德，你又来了！你看见眼睛就说它是为了看，看见手就说它是为了抓，可我问你：若人的手天生为了抓，那为何有人生来六指？若眼睛为了看，为何有人天生盲？你说质料与必然性只能解释例外，我倒说：必然性是常态，你所谓目的只是把看见的用途追认成设计。」<br>—— 德谟克利特的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+          <img src="../Assets/images/portrait-demokritos.webp" alt="德谟克利特" loading="lazy" style="margin-left:14px"><span class="who"><b>德谟克利特</b>原子论者</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《自然诸短篇》· 睡眠与梦 —— 感觉、记忆与梦：灵魂的功能还是身体的功能？ <span class="tag">亚里士多德 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：感觉、记忆、睡眠与梦都属于灵魂与身体的共同功能，而不能只归于灵魂或只归于身体。</span>
+        <p>《自然诸短篇》讨论感觉、记忆、睡眠、梦、呼吸、青年与老年等。亚里士多德认为感觉需要感官与对象共同作用，影像留存于身体，梦与睡眠涉及身体状态；但也强调这些活动都属于灵魂与身体的复合体，不能只归于无关身体的心灵。柏拉图则强调灵魂的理性与欲望部分的冲突，梦常被解释为灵魂中非理性部分的显现。</p>
+        <div class="callout">「（柏拉图缓缓开口）亚里士多德，你说梦与感光都离不开身体，这我明白；可你也清楚，最清醒的思索与最高的德性活动，恰恰发生在人摆脱感官之时。若把灵魂的活动处处绑在身体上，那么一个人临死或弥留之际的洞见、梦中对真理的忽然瞥见，难道只是消化与血液在你口中的“共同功能”吗？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《物理学》· 自然与目的 —— 自然有目的吗？目的论与原子论之争 <span class="tag">亚里士多德 VS 德谟克利特</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：自然的运动与构造应当用目的因来解释，而不能只用质料与必然性解释。</span>
+        <p>亚里士多德在《物理学》中提出自然事物的四因，尤其强调目的因：种子长成植物、器官形成眼与手，其结构有“为了什么”的目的；自然像技艺一样按某种形式运作。德谟克利特则主张万物只是原子在虚空中因必然性而聚散，所谓目的只是人的追加解释。</p>
+        <div class="callout">「（德谟克利特笑着开口）亚里士多德朋友，你又把自然说成一位有手艺的匠人了！原子在虚空里碰撞，因必然性聚成石头、云与眼睛，哪里有什么“为了什么”？你若看见牙齿整齐，便说它生来为了咀嚼；可我也看见畸牙、瞎眼与畸胎，这些目的怎么解释？别把偶然的秩序当成先行的设计。」<br>—— 德谟克利特的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+          <img src="../Assets/images/portrait-demokritos.webp" alt="德谟克利特" loading="lazy" style="margin-left:14px"><span class="who"><b>德谟克利特</b>原子论者</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《诗学》· 悲剧与净化 —— 悲剧何以净化：情节优先还是性格决定？ <span class="tag">埃斯库罗斯 VS 亚里士多德</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：悲剧的首要要素是情节而非性格，悲剧通过引发怜悯与恐惧实现情感净化，而不是靠性格说教。</span>
+        <p>亚里士多德在《诗学》中定义悲剧是“对一个严肃、完整、有一定长度的行动的摹仿”，认为情节是悲剧的灵魂与目的，性格次之；悲剧通过引起怜悯与恐惧，使这些情感得到净化。埃斯库罗斯则以其庄严的英雄性格、合唱与神意交织的剧作闻名。</p>
+        <div class="callout">「（亚里士多德在学园里翻开《诗学》）埃斯库罗斯，我敬重您剧中的英雄与合唱，可若按悲剧的结构说，性格是从情节中派生出来的；没有完整而必然的情节，再高贵的人物也只是一幅肖像。悲剧是否主要以情节为灵魂，通过行动的转折引发怜悯与恐惧，而性格只居其次？您愿意接受这一点吗？」<br>—— 亚里士多德的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aischylos.webp" alt="埃斯库罗斯" loading="lazy"><span class="who"><b>埃斯库罗斯</b>悲剧之父</span>
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy" style="margin-left:14px"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《政治学》· 城邦与政制 —— 谁应当统治：法治、中产还是哲学王？ <span class="tag">亚里士多德 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：在现实城邦中，依靠法治与中产阶级的混合政制比由哲学王亲自统治更可行、也更正义。</span>
+        <p>亚里士多德在《政治学》中比较各种政制，主张最好的可行城邦是以中产阶级为主的法治政制：法律是不带激情的理性，中产者稳定而不走极端。柏拉图在《理想国》中则主张城邦应由真正掌握善知识的哲学家王来统治，除非哲学王当政，否则城邦的病不会止。</p>
+        <div class="callout">「（柏拉图语气坚定）亚里士多德，你说法律是不带激情的理性，可法律是从哪来的？没有掌握善的哲人立法，法律本身也可能是多数人或富人的偏见。你推崇中产阶级，不过是在现实面前妥协：若城邦没有对最高善的洞见，它最多只能维持不坏的秩序，却永远不能真正正义。」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《后分析篇》· 证明与原理 —— 科学的第一原理：必须不可证明吗？ <span class="tag">亚里士多德 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：任何严格科学知识都必须从不可再证明的第一原理出发，经由三段论演绎出结论；否则知识会陷入无穷倒退或循环论证。</span>
+        <p>亚里士多德在《后分析篇》中提出，科学知识是通过证明获得的知识，而证明必须从真实、首要、直接可知的第一原理出发。若一切知识都需证明，就会无限倒退。柏拉图则以辩证法与“善的理念”作为最高原理，并主张知识是对理念的回忆。</p>
+        <div class="callout">「（柏拉图注视着学园的柱廊）亚里士多德，你说一切证明都要停在不可证明的第一原理上，仿佛把它们当成公理便够；可我要问：这些第一原理从哪里来？若它们靠归纳从感官经验得出，怎能承担“严格科学”的确定基础？若靠理性直观把握，又为何偏偏停在你们所谓的第一原理，而不是继续上升到更高的“善”？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《前分析篇》· 三段论 —— 三段论的法庭：思维的法则还是语言的约定？ <span class="tag">亚里士多德 VS 苏格拉底</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：三段论的有效性来自事物的存在结构，而不仅是语言或思维约定的形式规则；因此它既是思维的形式，也真正约束着我们的推理。</span>
+        <p>亚里士多德在《前分析篇》中系统建立三段论：由两个前提推出必然结论，并研究格与式。例如“所有人都是动物，苏格拉底是人，所以苏格拉底是动物”。苏格拉底以反诘法在对话中检验定义与推理；这里他追问：三段论究竟揭示事物的必然联系，还是只是人约定的语言游戏？</p>
+        <div class="callout">「（苏格拉底笑着问）亚里士多德，你的三段论写得真整齐：所有人都是动物，苏格拉底是人，所以苏格拉底是动物。可我得问你：这结论是因为“苏格拉底”这个词的用法，还是因为苏格拉底这个人？若换一种语言、换一套约定，三段论还成立吗？若它只是我们整理词句的规则，它凭什么说具有“必然性”？」<br>—— 苏格拉底的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy" style="margin-left:14px"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《修辞学》· 说服的三要素 —— 修辞：说服的技艺还是操纵的工具？ <span class="tag">亚里士多德 VS 苏格拉底</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：修辞术是发现每一场合中可说之说服力式样的正当技艺，而非单纯操纵人心的工具。</span>
+        <p>亚里士多德在《修辞学》中把修辞定义为“在每一事例上发现可行的说服方式的才能”，提出信誉、情感与论证三种说服手段，并分析法庭、议事与典礼三类演说。苏格拉底在《高尔吉亚篇》中批评修辞者靠迎合听众行不义，认为它不是关于正义的技艺。</p>
+        <div class="callout">「（苏格拉底微笑着质问）亚里士多德，你把修辞术弄得如此体面，仿佛它只是寻找说服的“才能”；可我在雅典见过太多演说家，他们靠煽动愤怒与恐惧、靠讨好大众，让不义的决议通过。你说它是一种技艺，但若一门技艺既能说服人献血也能说服人作恶，它和烹调的谄媚有什么分别？」<br>—— 苏格拉底的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy" style="margin-left:14px"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《论题篇》· 辩证的论证 —— 辩证术：胜辩之术还是通向真理之路？ <span class="tag">亚里士多德 VS 苏格拉底</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：辩证术（论题术）的目的不只是训练在辩论中取胜，而是通过常见意见与定义检验，通向对原理的探究与真知。</span>
+        <p>亚里士多德在《论题篇》中把辩证法定义为从多数人或智者所接受的意见出发进行推理的技艺，用来训练、交际与哲学探究，尤其是检验定义。篇末《辩谬篇》又讨论诡辩式反驳。苏格拉底以问答法著称，常被视为辩证法的典范。</p>
+        <div class="callout">「（苏格拉底饶有兴味地问）亚里士多德，你说辩证术能从大家的意见出发、检验定义并通向原理，可我也见过太多人把它当作在口舌上胜过对方的手艺：谁问得巧、谁把对方逼到说不出话，谁便是赢家。你如何保证辩证术不滑向诡辩？检验定义若只求驳倒对方，它和智者的诡辩还有多少区别？」<br>—— 苏格拉底的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy" style="margin-left:14px"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+        </div>
+      </div>
+    </details>
+    <h4 style="font-size:17px;letter-spacing:.06em;margin:26px 0 12px;color:#f5ecda">埃斯库罗斯 Aischylos · 7 道</h4>
+    <details class="acc">
+      <summary>《阿伽门农》· 阿特柔斯家族的诅咒 —— 阿伽门农之死：血债复仇还有正义吗？ <span class="tag">埃斯库罗斯 VS 苏格拉底</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：克吕泰墨斯特拉杀死阿伽门农为女儿复仇，是正当的报应，还是不可饶恕的弑夫之罪？</span>
+        <p>阿伽门农为求顺风献祭了女儿伊菲革涅亚，十年后带着胜利与女俘卡珊德拉回到阿尔戈斯。王后克吕泰墨斯特拉在浴池中以布网与利斧杀死丈夫。她宣称这是为女儿讨还血债；歌队却看见阿特柔斯家族的血腥诅咒又一次转动。</p>
+        <div class="callout">「（苏格拉底在庭外听完歌队的叙述，缓缓开口）朋友，你把这桩弑夫说成正义的报复，可我得先问清楚：克吕泰墨斯特拉所杀的，是一个亲手献祭女儿的父亲，还是一个城邦的统帅？若她因为女儿流血而流丈夫的血，那么血债究竟在谁那里止住？请别急着以家族的诅咒作答——先告诉我，究竟什么样的“正义”允许一个人用另一桩血案去偿还血案？」<br>—— 苏格拉底的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aischylos.webp" alt="埃斯库罗斯" loading="lazy"><span class="who"><b>埃斯库罗斯</b>悲剧之父</span>
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy" style="margin-left:14px"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《慈惠女神》· 从血仇到法庭 —— 慈惠女神的审判：城邦法庭能终结复仇吗？ <span class="tag">埃斯库罗斯 VS 苏格拉底</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：雅典娜设立法庭审判俄瑞斯忒斯，是以城邦法治取代血亲复仇的进步，还是以多数票轻轻掩埋了古老神圣的血债？</span>
+        <p>俄瑞斯忒斯逃到雅典，在卫城向雅典娜求庇护。复仇女神指控他弑母，阿波罗为他辩护。雅典娜挑选公民组成陪审团，亲自投票，最终判俄瑞斯忒斯无罪，又劝慰复仇女神留在雅典，化为“慈惠女神”，受城邦供奉。</p>
+        <div class="callout">「（苏格拉底走近卫城的高台）朋友，你把这称作从复仇走向法治的伟大时刻，可我要先问：陪审团投票之前，雅典娜自己承认这案子难断；人间的票数与神明的争执，凭什么就能决定血债的清算？若多数票可以赦免弑母，那昨天被复仇女神追索的血，又由谁来安慰？请告诉我，法庭的判决为什么比古老的复仇更“正义”？」<br>—— 苏格拉底的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aischylos.webp" alt="埃斯库罗斯" loading="lazy"><span class="who"><b>埃斯库罗斯</b>悲剧之父</span>
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy" style="margin-left:14px"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《奠酒人》· 俄瑞斯忒斯的复仇 —— 奠酒人的誓言：弑母复仇是正义还是更深的罪？ <span class="tag">埃斯库罗斯 VS 苏格拉底</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：俄瑞斯忒斯遵从阿波罗神谕杀死母亲克吕泰墨斯特拉，是为父复仇的正义之举，还是更深的血亲之罪？</span>
+        <p>阿伽门农之子俄瑞斯忒斯在流亡中被阿波罗神谕命令回到阿尔戈斯，为父报仇。他在父亲坟前与姐姐厄勒克特拉相认，乔装成带来死讯的旅人进入王宫，亲手杀死母亲与她的情夫埃癸斯托斯。复仇完成，他却被复仇女神的追逐逼得发狂。</p>
+        <div class="callout">「（苏格拉底眉头紧锁）亲爱的朋友，你说俄瑞斯忒斯替父报仇是正义，可我要问你：阿波罗的命令就一定是正义吗？倘若神命令你杀死亲手哺育你的母亲，你照做了，那么受审的是你还是神？若一个人无法分辨父仇与母恩之间的界限，单凭神谕便举刃相向，这究竟是虔敬还是逃避自己的责任？」<br>—— 苏格拉底的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aischylos.webp" alt="埃斯库罗斯" loading="lazy"><span class="who"><b>埃斯库罗斯</b>悲剧之父</span>
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy" style="margin-left:14px"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《波斯人》· 萨拉米斯海战 —— 波斯之败：骄横的惩罚还是帝国的必然？ <span class="tag">埃斯库罗斯 VS 希罗多德</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：波斯在萨拉米斯的惨败，主要源于薛西斯的骄横与僭越，而不是帝国扩张与远征本身的必然局限。</span>
+        <p>波斯王薛西斯率大军渡海远征希腊，却在萨拉米斯海战与普拉提亚陆战中惨败。雅典悲剧诗人埃斯库罗斯在剧中没有庆祝希腊胜利，而是借波斯王太后阿托萨与先王大流士的亡灵，展现波斯宫廷的震惊与哀痛，并警示骄横招致毁灭。</p>
+        <div class="callout">「（希罗多德摊开旅途笔记，语气不紧不慢）诸位，我记下过许多民族的风俗：波斯人豪饮议事，埃及人敬奉尼罗河，希腊人各据城邦。你说是薛西斯的骄横招致失败，可我在旅途中听到的说法何止一种——有人说那是天意，有人说那是雅典人善于海战，还有人说远征军太大，粮食与港口都容不下。只把一切归给骄横，是不是把历史讲得太轻巧了？」<br>—— 希罗多德的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aischylos.webp" alt="埃斯库罗斯" loading="lazy"><span class="who"><b>埃斯库罗斯</b>悲剧之父</span>
+          <img src="../Assets/images/portrait-herodotos.webp" alt="希罗多德" loading="lazy" style="margin-left:14px"><span class="who"><b>希罗多德</b>历史之父</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《被缚的普罗米修斯》· 盗火 —— 被缚的普罗米修斯：恩人还是僭越者？ <span class="tag">埃斯库罗斯 VS 苏格拉底</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：普罗米修斯盗火给人类、又隐瞒宙斯将被推翻的秘密，他是人类的恩人与反抗暴政者，还是破坏神界秩序、给人类带来灾难的僭越者？</span>
+        <p>普罗米修斯先是从神界窃火给尚无技艺的人类，又因预见宙斯将被推翻而拒绝吐露秘密，被宙斯用铁链锁在高加索悬崖，日日遭巨鹰啄食肝脏。他宣称自己早已预见今日苦难，却绝不向宙斯的暴力低头。</p>
+        <div class="callout">「（苏格拉底仰头望着悬崖上的锁链，声音温和）亲爱的朋友，你称他是人类的恩人，可我得问：火是神赐的礼物，如今被偷到人间，人类未必懂得如何使用，他们用它烹食、锻造，也用它焚城、杀戮。若一份礼物让人变得聪明却更傲慢、更会作恶，这还算恩惠吗？普罗米修斯可曾替人类承担后果？」<br>—— 苏格拉底的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aischylos.webp" alt="埃斯库罗斯" loading="lazy"><span class="who"><b>埃斯库罗斯</b>悲剧之父</span>
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy" style="margin-left:14px"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《七将攻忒拜》· 城邦与家族 —— 七将攻忒拜：城邦忠诚能否压过兄弟私仇？ <span class="tag">埃斯库罗斯 VS 苏格拉底</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：厄忒俄克勒斯在城头迎战亲兄弟波吕涅刻斯，是忠于城邦、保卫家园的正当选择，还是被家族诅咒与私怨吞没的执念？</span>
+        <p>俄狄浦斯之子厄忒俄克勒斯与波吕涅刻斯为争夺忒拜王位反目。波吕涅刻斯带着七位英雄与阿尔戈斯大军围攻七门，厄忒俄克勒斯安排守将后，决定亲自镇守由波吕涅刻斯攻打的城门，最终兄弟阵前相杀而死。</p>
+        <div class="callout">「（苏格拉底站在城门前，语气平缓）朋友，你说厄忒俄克勒斯是在保卫城邦，可他与进攻者波吕涅刻斯是同一对父母所生，一方要求分治，一方独揽王位。若兄弟相争本来就起于王座与私怨，你如何确定他亲自迎战是“忠于城邦”，而不是借城邦大义了结私仇？请先告诉我，城邦的善与这个家族的荣誉，究竟哪一个在推着他走上城头？」<br>—— 苏格拉底的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aischylos.webp" alt="埃斯库罗斯" loading="lazy"><span class="who"><b>埃斯库罗斯</b>悲剧之父</span>
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy" style="margin-left:14px"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《乞援人》· 逃婚的达那伊得斯 —— 乞援人的庇护：礼法是否高于城邦安全？ <span class="tag">埃斯库罗斯 VS 苏格拉底</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：阿尔戈斯王佩拉斯戈斯收留逃婚的达那伊得斯姐妹们，即便可能引来埃及人的战争，这一选择是敬神守礼的正当之举，还是拿城邦安全冒险的鲁莽决定？</span>
+        <p>达那俄斯带着五十个女儿从埃及逃到阿尔戈斯，她们拒绝嫁给叔父的儿子们，逃到神坛前请求庇护。阿尔戈斯王佩拉斯戈斯顾及城邦安危、不愿与强大的埃及为敌，但若赶走乞援者又犯下不敬神的罪。最终公民大会决定接纳她们，战争随之而来。</p>
+        <div class="callout">「（苏格拉底在神坛前踱步）朋友，你把收留她们称作敬神的义举，可我得问：一位国王面对满城公民的安危，是否只要听见神坛前的哭求，就该把他们拖入与埃及的战争？若为庇护五十个逃婚女子而流血的是阿尔戈斯的普通人，他们的子女又该向谁诉冤？庇护的礼法，究竟该排在城邦存亡之前还是之后？」<br>—— 苏格拉底的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-aischylos.webp" alt="埃斯库罗斯" loading="lazy"><span class="who"><b>埃斯库罗斯</b>悲剧之父</span>
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy" style="margin-left:14px"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+        </div>
+      </div>
+    </details>
+    <h4 style="font-size:17px;letter-spacing:.06em;margin:26px 0 12px;color:#f5ecda">荷马 Homeros · 2 道</h4>
+    <details class="acc">
+      <summary>《伊利亚特》· 阿喀琉斯的愤怒 —— 阿喀琉斯的愤怒：荣誉能否高于生命与同伴？ <span class="tag">荷马 VS 苏格拉底</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：阿喀琉斯因被夺走荣誉而拒绝出战、眼看着同伴伤亡，是大英雄对荣誉的捍卫，还是让个人愤怒凌驾于共同体与生命之上的傲慢？</span>
+        <p>希腊联军围攻特洛伊第十年，统帅阿伽门农强夺了阿喀琉斯的女俘布里塞伊斯。阿喀琉斯愤而退出战斗，请求母亲忒提斯向宙斯求情让希腊人受挫。此后希腊联军节节败退，他的好友帕特洛克罗斯披上他的盔甲出战，却被赫克托耳所杀。愤怒的阿喀琉斯重返战场，杀死赫克托耳并拖曳其尸。</p>
+        <div class="callout">「（苏格拉底坐在营帐前，语气平和却锋利）荷马啊，你让阿喀琉斯因为一个女俘被夺就袖手旁观，任凭同胞在船边成批倒下；你称这是“愤怒”，我倒要问：荣誉若要用同伴的尸骨作代价，它究竟神圣在何处？若一个人把个人体面看得比性命与城邦更重，我们该称他英雄，还是称他孩子气地报复？」<br>—— 苏格拉底的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-homeros.webp" alt="荷马" loading="lazy"><span class="who"><b>荷马</b>史诗诗人</span>
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy" style="margin-left:14px"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《奥德赛》· 归乡与复仇 —— 奥德修斯归乡：智谋与残忍的界限在哪里？ <span class="tag">荷马 VS 苏格拉底</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：奥德修斯用计屠杀求婚者、处死不忠的女仆，是维护家庭与正义的必然之举，还是智谋滑向残忍与暴力的表现？</span>
+        <p>奥德修斯漂泊十年后回到伊萨卡，乔装成乞丐试探家人。佩涅洛佩设下只有奥德修斯的弓能射开的比试，他借机开弓射杀占据家园、觊觎王位的求婚者们，随后又将与求婚者通奸的女仆吊死。</p>
+        <div class="callout">「（苏格拉底眉头微皱）朋友，你说他惩罚求婚者是正义，可我们先把数目算清：求婚者一百多人，或许罪有应得；那些被吊死的女仆，他又拿什么审判过她们的过错？更不必说他在洞穴刺瞎波吕斐摩斯、在归途中屡次靠欺诈脱身。智谋若不问对象的罪与罚是否相称，它和匹夫之勇的暴力有何区别？」<br>—— 苏格拉底的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-homeros.webp" alt="荷马" loading="lazy"><span class="who"><b>荷马</b>史诗诗人</span>
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy" style="margin-left:14px"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+        </div>
+      </div>
+    </details>
+    <h4 style="font-size:17px;letter-spacing:.06em;margin:26px 0 12px;color:#f5ecda">德谟克利特 Demokritos · 2 道</h4>
+    <details class="acc">
+      <summary>《伦理箴言集》· 笑的哲学 —— 灵魂的宁静就是幸福吗？ <span class="tag">德谟克利特 VS 苏格拉底</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：幸福不在于财富、荣誉与感官享乐，而在于灵魂的宁静与不被恐惧、欲望扰动的状态。</span>
+        <p>德谟克利特留下许多伦理箴言：灵魂的宁静是幸福，过度欲望带来痛苦；人不应因害怕死亡而忧愁，也不应把幸福押在偶然的外物上。苏格拉底则追问德性、善与节制，认为人的生活离不开对正义与美德的省察。</p>
+        <div class="callout">「（苏格拉底温和地追问）亲爱的朋友，你把幸福说得如此朴素，仿佛只要心里没有波澜便是善。可我要问：一个把奴役、不义与不公都看淡、只顾自己宁静的人，他的宁静是德性，还是冷漠？若灵魂的宁静不包含对正义的关切，我们为何要称它幸福？」<br>—— 苏格拉底的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-demokritos.webp" alt="德谟克利特" loading="lazy"><span class="who"><b>德谟克利特</b>原子论者</span>
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy" style="margin-left:14px"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+        </div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>《论自然》· 原子论 —— 原子与虚空：世界还需要目的与意义吗？ <span class="tag">德谟克利特 VS 柏拉图</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：万物只是原子与虚空，并且灵魂也由原子构成：这一学说是否足以解释世界，还是把秩序、目的与意义一并取消了？</span>
+        <p>德谟克利特提出，宇宙只有两种本原——不可分的原子与虚空；原子在虚空中运动、聚散，形成火、水、土、气与一切生灵。颜色、冷热、甜苦都是约定，唯有原子与虚空真实。柏拉图则主张万物分有永恒的理念，宇宙由理智与善的目的安排。</p>
+        <div class="callout">「（柏拉图立于学园的橄榄树下，语气沉静）德谟克利特啊，你的原子与虚空听起来精巧，可我要问：如果世界只是微粒撞来撞去，那么“美”“正义”“灵魂”也只是约定吗？倘若没有理念与目的，我们凭什么说一种城邦秩序比另一种更好？一粒尘埃的运动不需要善，可人的灵魂难道也能仅靠虚空中的原子来解释？」<br>—— 柏拉图的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-demokritos.webp" alt="德谟克利特" loading="lazy"><span class="who"><b>德谟克利特</b>原子论者</span>
+          <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy" style="margin-left:14px"><span class="who"><b>柏拉图</b>学园创始人</span>
+        </div>
+      </div>
+    </details>
+    <h4 style="font-size:17px;letter-spacing:.06em;margin:26px 0 12px;color:#f5ecda">希罗多德 Herodotos · 1 道</h4>
+    <details class="acc">
+      <summary>《历史》· 探究与记载 —— 史家之责：如实记下所闻，还是筛择以求真？ <span class="tag">希罗多德 VS 苏格拉底</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：史家应当把所闻之事如实记录下来，让读者自行判断，而不必只保留自己确信为真的内容。</span>
+        <p>希罗多德在《历史》开篇说，他的探究是为了保存人类的功业，并“记下所闻，但不必尽信”。他在叙述波斯与希腊战争时，插入许多民族风习、异闻与不同说法，也常并列彼此矛盾的传闻。苏格拉底则强调不加省察的生活不值得过，追问知识、意见与真实的界限。</p>
+        <div class="callout">「（苏格拉底听完他的序言，缓缓发问）希罗多德啊，你说“记下所闻，但不必尽信”，这话听来谦逊；可我要问你，若把明显荒诞的传闻也写进史书，后人翻读时又拿什么分辨哪些当信、哪些当弃？一个探究者若不替读者筛去虚假，把判断的重担全推给他们，这算是负责，还是逃避了求真的责任？」<br>—— 苏格拉底的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-herodotos.webp" alt="希罗多德" loading="lazy"><span class="who"><b>希罗多德</b>历史之父</span>
+          <img src="../Assets/images/portrait-socrates.webp" alt="苏格拉底" loading="lazy" style="margin-left:14px"><span class="who"><b>苏格拉底</b>雅典的牛虻</span>
+        </div>
+      </div>
+    </details>
+    <h4 style="font-size:17px;letter-spacing:.06em;margin:26px 0 12px;color:#f5ecda">泰勒斯 Thales · 1 道</h4>
+    <details class="acc">
+      <summary>《残篇》· 米利都的伊始 —— 万物源于水：单一本原能解释世界吗？ <span class="tag">泰勒斯 VS 亚里士多德</span></summary>
+      <div class="acc-body">
+        <span class="motion">立论：万物由水生成，又复归于水；用单一本原解释一切自然现象，是哲学的真正开端，还是一种过度简化的自然理论？</span>
+        <p>泰勒斯是米利都的哲人，被尊为希腊第一位哲学家。据后世记载，他认为水是万物的本原，大地浮在水上，万物都充满神灵；他也以观察天象、预测日食和解释尼罗河泛滥闻名。亚里士多德在《形而上学》中回顾这段思想时，批评早期自然哲学家虽找到了物质性本原，却未能充分说明运动与变化的真正原因。</p>
+        <div class="callout">「（亚里士多德冷静地开口）朋友，我尊重泰勒斯是第一个追问本原的人，可我得问：万物若都只是水，为何火能烧干水、石头能坚硬如铁、种子能长成麦穗？你用一个“水”字抹平了万千差异，却没有说明水如何变成这些形态，推动它变化的又是什么。这样的本原，真的够解释世界吗？」<br>—— 亚里士多德的开场诘问</div>
+        <div class="meta-row">
+          <img src="../Assets/images/portrait-thales.webp" alt="泰勒斯" loading="lazy"><span class="who"><b>泰勒斯</b>第一位哲学家</span>
+          <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy" style="margin-left:14px"><span class="who"><b>亚里士多德</b>吕克昂的漫步者</span>
+        </div>
+      </div>
+    </details>
+
   </div>
 </section>
 
@@ -389,8 +1154,8 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">PERSONAE · 辩坛人物</div>
-      <h2>七位对话录人物</h2>
-      <p>辩坛中的每位对手都有独立的身份、立场与人格设定，由 AI 智能体在辩论中扮演。</p>
+      <h2>十四位辩坛人物</h2>
+      <p>辩坛中的每位对手都有独立的身份、立场与人格设定，由 AI 智能体在辩论中扮演：7 位对话录人物，加上新加入的 7 位作者先哲——柏拉图、亚里士多德、埃斯库罗斯、荷马、德谟克利特、希罗多德与泰勒斯。</p>
     </div>
     <div class="people">
       <div class="person">
@@ -447,6 +1212,62 @@
           <h4>斐德若</h4>
           <div class="role">雅典青年，爱慕言辞者</div>
           <p>爱若斯（Eros）是最古老、最伟大的神，能激发人的羞耻心与荣誉感，使人在所爱者面前变得勇敢而高贵。</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="../Assets/images/portrait-platonas.webp" alt="柏拉图" loading="lazy">
+        <div>
+          <h4>柏拉图</h4>
+          <div class="role">学园创始人</div>
+          <p>理念是万物的原型；正义、美与善本身先于并高于可感事物，城邦与灵魂都应按理念的秩序来塑造。善是最高原理，教育是灵魂的转向。</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="../Assets/images/portrait-aristoteles.webp" alt="亚里士多德" loading="lazy">
+        <div>
+          <h4>亚里士多德</h4>
+          <div class="role">吕克昂的漫步者</div>
+          <p>具体个体才是第一实体；形式内在于事物之中，知识从经验、分类与因果解释中生长。德性在于中道与习惯，城邦的善在于法治与优良政制。</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="../Assets/images/portrait-aischylos.webp" alt="埃斯库罗斯" loading="lazy">
+        <div>
+          <h4>埃斯库罗斯</h4>
+          <div class="role">悲剧之父</div>
+          <p>人的苦难源于骄横与血债，但城邦的正义终须经由法庭与和解建立；剧场的恐惧与怜悯使人正视命运，神意与人的责任在悲剧中交织。</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="../Assets/images/portrait-homeros.webp" alt="荷马" loading="lazy">
+        <div>
+          <h4>荷马</h4>
+          <div class="role">史诗诗人</div>
+          <p>英雄的荣誉与神明的意志塑造人的命运；愤怒、荣耀与归乡的故事映照人性的高贵与残酷。诗人以言辞为英雄留存不朽的声名。</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="../Assets/images/portrait-demokritos.webp" alt="德谟克利特" loading="lazy">
+        <div>
+          <h4>德谟克利特</h4>
+          <div class="role">原子论者</div>
+          <p>万物由不可分的原子与虚空构成，感知与颜色只是约定；灵魂也由精细原子组成。人应从对死亡的恐惧与欲望的纷扰中解脱，在适度与宁静中获得幸福。</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="../Assets/images/portrait-herodotos.webp" alt="希罗多德" loading="lazy">
+        <div>
+          <h4>希罗多德</h4>
+          <div class="role">历史之父</div>
+          <p>探究应当记录并保存人类的功业，尤其要说明希腊人与异邦人为何交战；记下所闻，但不尽信所闻，以证据、习俗与因果解释事情。</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="../Assets/images/portrait-thales.webp" alt="泰勒斯" loading="lazy">
+        <div>
+          <h4>泰勒斯</h4>
+          <div class="role">第一位哲学家</div>
+          <p>万物源于水，大地浮于水上，一切充满神灵；自然现象可以用自然的原理而非神祇的任性来解释。认识世界从追问唯一本原开始。</p>
         </div>
       </div>
     </div>
@@ -543,10 +1364,10 @@
           <tr><td>加载页面</td><td>自动</td><td>进入 / 离开三维学园时的全屏过渡：夜色神庙背景、进度条、阶段文案与格言；加载失败时可重新尝试或返回主控台。</td></tr>
           <tr><td>图书馆 / 阅读器</td><td>E</td><td>靠近书籍按 E 取书阅读；左侧返回 / 目录 / 上一章 / 下一章 / 书签，右侧正文，进度自动保存。</td></tr>
           <tr><td>辩论界面</td><td>E / K</td><td>三维辩论触发区或自由辩坛进入；对手头像、对话记录、输入框、回合数、评判按钮与结果页。</td></tr>
-          <tr><td>自由辩坛</td><td>K</td><td>先从辩题选择页自由选择全部 7 道辩题、难度、玩家身份与 AI 对手，再进入复用辩论厅；可叠加打开 AI 设置。</td></tr>
+          <tr><td>自由辩坛</td><td>K</td><td>先从辩题选择页自由选择全部 65 道辩题、难度、玩家身份与 AI 对手，再进入复用辩论厅；可叠加打开 AI 设置。</td></tr>
           <tr><td>旅行者手记</td><td>J</td><td>夜色学园重制版：左侧章节侧栏（古物 / 铭文 / 旅程 / 成就 / 进度），右侧内容页；古物四列卡片可全屏三维端详，成就按分类双栏展示，进度页含完成度进度条。从主控台返回后鼠标保持可见。</td></tr>
           <tr><td>任务面板</td><td>L</td><td>按进行中 / 已完成筛选任务，查看描述、目标与前置 / 互斥关系。</td></tr>
-          <tr><td>设置面板</td><td>T</td><td>个人空间、游戏配置（LLM 服务商 / 模型 / 密钥 / 强制离线）、游戏资源重置（重载后回到学园主控台）、音量与全屏偏好。</td></tr>
+          <tr><td>设置面板</td><td>T</td><td>个人空间、游戏配置（LLM 服务商 / 模型 / 密钥 / 强制离线）、游戏资源重置（一键重置所有记录含书本解锁、强制解锁所有书本，重载后回到学园主控台）、音量与全屏偏好。</td></tr>
           <tr><td>全屏地图</td><td>M</td><td>可拖动的学园全图：玩家朝向、区域标记、锚点详情与传送。</td></tr>
           <tr><td>小地图</td><td>—</td><td>右下角圆形小地图，显示玩家朝向与周边标记，可展开为全屏地图。</td></tr>
           <tr><td>游戏咨询</td><td>G</td><td>说明书模式浏览玩法与项目说明；AI 咨询模式由 ConsultAgent 直接回答游戏问题。</td></tr>
@@ -622,7 +1443,7 @@
       <div>
         <div class="eyebrow">SEE THE ACADEMY</div>
         <h2>从古物、舆图到人物，看看学园的样子</h2>
-        <p>画面展示页收录了学园舆图、14 件古物图鉴、7 位辩手肖像与馆藏封面。</p>
+        <p>画面展示页收录了学园舆图、14 件古物图鉴、14 位辩手肖像、馆藏封面与新增典籍封面选览。</p>
       </div>
       <div class="cta-actions">
         <a class="btn" href="gallery.html">前往画面展示 <svg class="i"><use href="#i-arrow"></use></svg></a>

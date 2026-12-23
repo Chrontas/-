@@ -893,20 +893,6 @@
                   "summary": "已发现书籍相关的运行期记录。",
                   "children": [
                     {
-                      "title": "bookmarks.cfg",
-                      "path": "res://Global/Information/Books/bookmarks.cfg",
-                      "description": "这是一个 Godot ConfigFile 文本格式文件，保存 3D 世界阅读的进度书签。文件只有一个段名 [bookmarks]，以书名为键（如 Politeia），值为含 chapter（章节序号）与 scroll（滚动偏移）的字典，当前记录了《理想国》第 3 章的阅读位置。",
-                      "effect": "让玩家下次打开同一本书时回到上次的章节与滚动位置，跨局延续 3D 世界的阅读体验。",
-                      "extra": "由运行时 ReadingProgressRecord 自动写入，兼容旧格式（键直接存整数章节号）；清空需通过记录重置功能或删除文件。属于局内动态数据，导出为只读包后无法回写。"
-                    },
-                    {
-                      "title": "library_bookmarks.cfg",
-                      "path": "res://Global/Information/Books/library_bookmarks.cfg",
-                      "description": "这是一个 Godot ConfigFile 文本格式文件，保存图书馆阅读器的记忆书签。[meta] 段的 next_seq 为自增序号（当前为 3），[bookmarks] 段以 author/title 格式的书目 id 为键，值为书签对象数组，每项含 name（如「书签 1 · 第1章」）、chapter（章节）、char_index（字符位置）、preview（原文预览片段）与 created_at（创建时间戳），当前记录了《理想国》的两条书签。",
-                      "effect": "支撑图书馆阅读器的多书签功能：记录每个书签的章节、字符偏移与预览文本，玩家可随时跳回、重命名或删除，并跨局保留。",
-                      "extra": "由 LibraryBookmarkRecord 自动读写；书签名由 next_seq 生成，删除书签不会重置序号。属于局内动态数据，手工修改可能在下次保存时被覆盖。"
-                    },
-                    {
                       "title": "library_progress.cfg",
                       "path": "res://Global/Information/Books/library_progress.cfg",
                       "description": "这是一个 Godot ConfigFile 文本格式文件，保存图书馆阅读进度。只有一个段名 [progress]，以 author/title 格式的书目 id 为键，值为含 chapter（章节）、scroll（滚动像素）与 ratio（滚动比例）的字典，当前记录了《理想国》第 1 章的进度。",
@@ -941,32 +927,11 @@
                       "extra": "本文件由运行时自动写入，属于局内动态数据，不应手工编辑。成就 id 必须与成就数据文件中定义的 id 完全一致，改动静态定义会造成记录与定义脱节。记录层会过滤掉静态数据中已不存在的 id，删除成就条目不会残留幽灵计数。若需清空进度应通过设置面板的重置记录功能而非删文件。导出为只读包后无法回写。"
                     },
                     {
-                      "title": "collectibles.cfg",
-                      "path": "res://Global/Information/Progress/collectibles.cfg",
-                      "description": "这是一个 Godot 的 ConfigFile 文本格式文件，保存古物收集的跨局永久台账。文件中只有一个段名 [relics]，其下有三类数据。known 是字符串数组，列出十四件曾被加载注册过的古物名称，涵盖阿波罗的银弓、赫尔墨斯的带翼凉鞋、宙斯的雷霆、雅典娜猫头鹰银币、麦穗银币等。collected 同为字符串数组，当前仅有雅典娜猫头鹰银币，表示已真正收集到手。model_paths 是字典，把古物名称映射到模型资源的 uid 标识，共十四条。这部分记录让日志面板在子场景未加载的情况下也能独立取出模型并展示。",
-                      "effect": "为古物收集系统提供跨局持久的“已知、已收、模型对应关系”三重台账，保证玩家曾经见过的古物不会因重启或场景卸载而从日志中消失，日志查阅也能脱离世界节点独立加载模型并直接阅览模型本体。",
-                      "extra": "本文件由运行时自动维护，只增不减；唯一能清空的方式是使用设置面板中的重置记录功能。古物名称中含特殊字符时以普通字符串形式保存，无需额外转义。model_paths 使用 uid 而非路径，资源被重命名或 uid 变化后需要重新采集才会更新映射。文件位于局内动态数据目录，导出为只读包后无法写回。"
-                    },
-                    {
-                      "title": "inscriptions.cfg",
-                      "path": "res://Global/Information/Progress/inscriptions.cfg",
-                      "description": "这是一个 Godot 的 ConfigFile 文本格式文件，保存铭文发现的跨局永久台账。文件中只有一个段名 [inscriptions]，其下有两个键。known 是字符串数组，列出十六段曾被加载注册过的铭文文本，内容为古希腊语原文加中文释义与出处地名的组合，例如 Γνῶθι σεαυτόν（认识你自己）—德尔斐、Μηδὲν ἄγαν（凡事勿过度）—德尔斐 等。discovered 同样是字符串数组，当前只记录了已发现的一段：Ἑλλὰς ἅπασ' ἐν ῥοπῇ βέβηκεν（全希腊立于刀锋之上）—地峡。两个数组分别对应“曾出现过”与“已真正发现”两种口径，后者用于驱动发现类成就与提示。",
-                      "effect": "持久化铭文的已知与已发现状态，使玩家曾经遇见的希腊铭文在重启后仍保留在日志中，发现进度不会回退，从而支撑铭文收集类玩法与相关成就的长期追踪，并让日志面板始终能列出全部铭文。",
-                      "extra": "本文件由运行时自动写入，只增不减，清空需通过设置面板的重置记录功能。数组元素包含希腊语、变音符号与零宽字符，编辑时务必保持字符完全一致，否则会被视为新的铭文条目。文本中的换行与转义字符由 ConfigFile 的字符串序列化规则处理，手工编辑时不要随意添加引号。导出为只读包后无法写回持久化。"
-                    },
-                    {
                       "title": "journal_progress.cfg",
                       "path": "res://Global/Information/Progress/journal_progress.cfg",
                       "description": "这是一个 Godot 的 ConfigFile 文本格式文件，保存手记（旅行日志）相关的跨局进度。文件包含两个段落。[travelogue] 段下的 regions 是字符串数组，记录玩家已走过的区域，目前仅有特殊值 __start 表示初始起点，用于判定玩家的旅程起点是否已经触发。[counters] 段下有两个整型键：journal_opened 表示手记被翻开的累计次数，当前为 1；meditations 表示冥想完成的累计次数，当前为 0。这两个计数是成就与任务条件中 counter 类型条件所依赖的计数来源，例如用于判定是否完成过冥想、是否多次翻开手记。",
                       "effect": "把玩家的行程足迹与手记、冥想等行为次数持久化，使跨局之后仍能判断“是否曾翻过手记”“冥想完成了几次”这类需要计数的条件，进而驱动相关成就与任务的达成判定，并保留旅程起点标记以便续接进度。",
                       "extra": "文件由运行时自动写入，属于局内动态数据，不建议手工编辑。__start 是保留的起始区域标记，不应在数组中被移除，否则起点相关逻辑会失效。counters 下的键名与成就、任务条件中引用的名称必须一致，改名会导致条件永远无法达成。清空进度需通过设置面板的重置记录功能。导出为只读包后无法写回。"
-                    },
-                    {
-                      "title": "regions.cfg",
-                      "path": "res://Global/Information/Progress/regions.cfg",
-                      "description": "这是一个 Godot 的 ConfigFile 文本格式文件，保存区域解锁状态的跨局永久台账。文件中只有一个段名 [regions]，其下有两个字符串数组。known 列出曾被加载注册过的区域名称，当前有两条：Platonas academy 与 College library，表示这两个区域节点曾经出现在场景中并完成了登记。unlocked 列出玩家真正解锁过的区域名称，当前为空数组，说明本次进度中尚未完成任何区域的锚点解锁。两个数组分别对应“只增不减的已知台账”与“已解锁台账”，后者是成就系统构造区域集合与判断“是否解锁全部区域”的直接依据。",
-                      "effect": "记录区域节点的出现与解锁状态，使区域探索进度在重启后依然保留，既驱动探索类成就与任务条件，也避免玩家反复走同样的解锁流程，同时为日志面板提供完整的区域名录与逐条的解锁标记状态。",
-                      "extra": "本文件由运行时自动写入，只增不减，仅能通过设置面板的重置记录功能清空。区域名称必须与场景中区域节点所使用的名称完全一致，否则会形成重复条目，使总数统计与全部解锁判定出现偏差。known 与 unlocked 的差异本身是有意义的，不能只维护其中一个。导出为只读包后无法写回。"
                     }
                   ]
                 },
@@ -1482,6 +1447,13 @@
                       "path": "res://Global/Setting/Record/Read",
                       "summary": "阅读类动态数据的存取代码目录：3D 阅读进度、图书馆阅读进度、记忆书签与书目解锁状态的读写实现。",
                       "children": [
+                        {
+                          "title": "library_assessment_record.gd",
+                          "path": "res://Global/Setting/Record/Read/library_assessment_record.gd",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
                         {
                           "title": "library_bookmark_record.gd",
                           "path": "res://Global/Setting/Record/Read/library_bookmark_record.gd",
@@ -2762,11 +2734,431 @@
                       "summary": "书籍封面背景图资源，用于书库界面中各卷封面展示。",
                       "children": [
                         {
+                          "title": "Aischylos_Agamemnon.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aischylos_Agamemnon.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aischylos_Eumenides.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aischylos_Eumenides.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aischylos_LibationBearers.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aischylos_LibationBearers.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aischylos_Persians.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aischylos_Persians.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aischylos_PrometheusBound.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aischylos_PrometheusBound.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aischylos_SevenAgainstThebes.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aischylos_SevenAgainstThebes.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aischylos_Suppliants.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aischylos_Suppliants.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aristoteles_AthenaionPoliteia.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_AthenaionPoliteia.jpg",
+                          "description": "《雅典政制》图书馆封面图（600×900 JPG），与 library_display.json 中的封面路径对应。",
+                          "effect": "在图书馆书架、详情页与首页默认展示位显示。",
+                          "extra": "由独立构图绘制，下部压暗以便叠加书名与作者；无内置文字与边框。"
+                        },
+                        {
+                          "title": "Aristoteles_Categories.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_Categories.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aristoteles_DeAnima.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_DeAnima.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aristoteles_DeCaelo.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_DeCaelo.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aristoteles_DeInterpretatione.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_DeInterpretatione.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aristoteles_DeMundo.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_DeMundo.jpg",
+                          "description": "《论宇宙》图书馆封面图（600×900 JPG），与 library_display.json 中的封面路径对应。",
+                          "effect": "在图书馆书架、详情页与首页默认展示位显示。",
+                          "extra": "由独立构图绘制，下部压暗以便叠加书名与作者；无内置文字与边框。"
+                        },
+                        {
+                          "title": "Aristoteles_GenerationAndCorruption.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_GenerationAndCorruption.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aristoteles_HistoryOfAnimals.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_HistoryOfAnimals.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aristoteles_Metaphysics.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_Metaphysics.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aristoteles_Meteorology.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_Meteorology.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aristoteles_NicomacheanEthics.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_NicomacheanEthics.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aristoteles_OnAnimals.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_OnAnimals.jpg",
+                          "description": "《动物诸论》图书馆封面图（600×900 JPG），与 library_display.json 中的封面路径对应。",
+                          "effect": "在图书馆书架、详情页与首页默认展示位显示。",
+                          "extra": "由独立构图绘制，下部压暗以便叠加书名与作者；无内置文字与边框。"
+                        },
+                        {
+                          "title": "Aristoteles_ParvaNaturalia.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_ParvaNaturalia.jpg",
+                          "description": "《自然诸短篇》图书馆封面图（600×900 JPG），与 library_display.json 中的封面路径对应。",
+                          "effect": "在图书馆书架、详情页与首页默认展示位显示。",
+                          "extra": "由独立构图绘制，下部压暗以便叠加书名与作者；无内置文字与边框。"
+                        },
+                        {
+                          "title": "Aristoteles_Physics.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_Physics.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aristoteles_Poetics.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_Poetics.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aristoteles_Politics.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_Politics.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aristoteles_PosteriorAnalytics.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_PosteriorAnalytics.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aristoteles_PriorAnalytics.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_PriorAnalytics.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aristoteles_Rhetoric.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_Rhetoric.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Aristoteles_Topics.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Aristoteles_Topics.jpg",
+                          "description": "《论题篇》图书馆封面图（600×900 JPG），与 library_display.json 中的封面路径对应。",
+                          "effect": "在图书馆书架、详情页与首页默认展示位显示。",
+                          "extra": "由独立构图绘制，下部压暗以便叠加书名与作者；无内置文字与边框。"
+                        },
+                        {
+                          "title": "Demokritos_MoralFragments.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Demokritos_MoralFragments.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Demokritos_OnNature.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Demokritos_OnNature.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Herodotos_Historiae.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Herodotos_Historiae.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Homeros_Iliad.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Homeros_Iliad.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Homeros_Odyssey.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Homeros_Odyssey.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
                           "title": "Platonas Politeia.jpg",
                           "path": "res://Resource/Background/Book/Cover/Platonas Politeia.jpg",
                           "description": "PNG 贴图素材：「Platonas Politeia」，用于表面着色、遮罩或界面装饰。",
                           "effect": "作为材质输入或界面元素，显示对应的纹理细节。",
                           "extra": "若配套同名模型使用，需保证 UV 对齐与色彩空间正确。"
+                        },
+                        {
+                          "title": "Platonas_Apology.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Apology.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_Charmides.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Charmides.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_Cratylus.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Cratylus.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_Critias.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Critias.jpg",
+                          "description": "《克里提亚篇》图书馆封面图（600×900 JPG），与 library_display.json 中的封面路径对应。",
+                          "effect": "在图书馆书架、详情页与首页默认展示位显示。",
+                          "extra": "由独立构图绘制，下部压暗以便叠加书名与作者；无内置文字与边框。"
+                        },
+                        {
+                          "title": "Platonas_Crito.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Crito.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_Euthydemus.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Euthydemus.jpg",
+                          "description": "《欧绪德谟篇》图书馆封面图（600×900 JPG），与 library_display.json 中的封面路径对应。",
+                          "effect": "在图书馆书架、详情页与首页默认展示位显示。",
+                          "extra": "由独立构图绘制，下部压暗以便叠加书名与作者；无内置文字与边框。"
+                        },
+                        {
+                          "title": "Platonas_Euthyphro.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Euthyphro.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_Gorgias.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Gorgias.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_HippiasMajor.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_HippiasMajor.jpg",
+                          "description": "《大希庇亚篇》图书馆封面图（600×900 JPG），与 library_display.json 中的封面路径对应。",
+                          "effect": "在图书馆书架、详情页与首页默认展示位显示。",
+                          "extra": "由独立构图绘制，下部压暗以便叠加书名与作者；无内置文字与边框。"
+                        },
+                        {
+                          "title": "Platonas_HippiasMinor.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_HippiasMinor.jpg",
+                          "description": "《小希庇亚篇》图书馆封面图（600×900 JPG），与 library_display.json 中的封面路径对应。",
+                          "effect": "在图书馆书架、详情页与首页默认展示位显示。",
+                          "extra": "由独立构图绘制，下部压暗以便叠加书名与作者；无内置文字与边框。"
+                        },
+                        {
+                          "title": "Platonas_Ion.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Ion.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_Laches.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Laches.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_Laws.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Laws.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_Letters.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Letters.jpg",
+                          "description": "《书信集》图书馆封面图（600×900 JPG），与 library_display.json 中的封面路径对应。",
+                          "effect": "在图书馆书架、详情页与首页默认展示位显示。",
+                          "extra": "由独立构图绘制，下部压暗以便叠加书名与作者；无内置文字与边框。"
+                        },
+                        {
+                          "title": "Platonas_Lysis.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Lysis.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_Menexenus.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Menexenus.jpg",
+                          "description": "《墨涅克塞努斯篇》图书馆封面图（600×900 JPG），与 library_display.json 中的封面路径对应。",
+                          "effect": "在图书馆书架、详情页与首页默认展示位显示。",
+                          "extra": "由独立构图绘制，下部压暗以便叠加书名与作者；无内置文字与边框。"
+                        },
+                        {
+                          "title": "Platonas_Meno.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Meno.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_Parmenides.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Parmenides.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_Phaedo.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Phaedo.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_Phaedrus.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Phaedrus.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_Philebus.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Philebus.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_Protagoras.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Protagoras.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_Sophistes.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Sophistes.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_Statesman.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Statesman.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_Symposium.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Symposium.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_Theaetetus.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Theaetetus.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Platonas_Timaeus.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Platonas_Timaeus.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "Thales_Fragments.jpg",
+                          "path": "res://Resource/Background/Book/Cover/Thales_Fragments.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
                         }
                       ]
                     },
@@ -3021,6 +3413,20 @@
                       "summary": "亚里士多德（Aristoteles）的作品集，存放该作者各部作品的章节正文文本。",
                       "children": [
                         {
+                          "title": "AthenaionPoliteia",
+                          "path": "res://Resource/Book/Content/Aristoteles/AthenaionPoliteia",
+                          "summary": "",
+                          "children": [
+                            {
+                              "title": "Aristoteles_AthenaionPoliteia_1.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/AthenaionPoliteia/Aristoteles_AthenaionPoliteia_1.txt",
+                              "description": "《雅典政制》（AthenaionPoliteia）第 1 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            }
+                          ]
+                        },
+                        {
                           "title": "Categories",
                           "path": "res://Resource/Book/Content/Aristoteles/Categories",
                           "summary": "亚里士多德《范畴篇》的章节正文目录，含 1 个章节文件，按章号排列供书籍界面逐章加载。",
@@ -3087,6 +3493,13 @@
                               "description": "《论天》（DeCaelo）第 3 章的文本内容。",
                               "effect": "",
                               "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_DeCaelo_4.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/DeCaelo/Aristoteles_DeCaelo_4.txt",
+                              "description": "",
+                              "effect": "",
+                              "extra": ""
                             }
                           ]
                         },
@@ -3099,6 +3512,20 @@
                               "title": "Aristoteles_DeInterpretatione_1.txt",
                               "path": "res://Resource/Book/Content/Aristoteles/DeInterpretatione/Aristoteles_DeInterpretatione_1.txt",
                               "description": "《解释篇》（DeInterpretatione）第 1 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            }
+                          ]
+                        },
+                        {
+                          "title": "DeMundo",
+                          "path": "res://Resource/Book/Content/Aristoteles/DeMundo",
+                          "summary": "",
+                          "children": [
+                            {
+                              "title": "Aristoteles_DeMundo_1.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/DeMundo/Aristoteles_DeMundo_1.txt",
+                              "description": "《论宇宙》（DeMundo）第 1 章的文本内容。",
                               "effect": "",
                               "extra": ""
                             }
@@ -3138,9 +3565,65 @@
                               "extra": ""
                             },
                             {
+                              "title": "Aristoteles_HistoryOfAnimals_10.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/HistoryOfAnimals/Aristoteles_HistoryOfAnimals_10.txt",
+                              "description": "",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
                               "title": "Aristoteles_HistoryOfAnimals_2.txt",
                               "path": "res://Resource/Book/Content/Aristoteles/HistoryOfAnimals/Aristoteles_HistoryOfAnimals_2.txt",
                               "description": "《动物志》（HistoryOfAnimals）第 2 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_HistoryOfAnimals_3.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/HistoryOfAnimals/Aristoteles_HistoryOfAnimals_3.txt",
+                              "description": "",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_HistoryOfAnimals_4.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/HistoryOfAnimals/Aristoteles_HistoryOfAnimals_4.txt",
+                              "description": "",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_HistoryOfAnimals_5.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/HistoryOfAnimals/Aristoteles_HistoryOfAnimals_5.txt",
+                              "description": "",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_HistoryOfAnimals_6.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/HistoryOfAnimals/Aristoteles_HistoryOfAnimals_6.txt",
+                              "description": "",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_HistoryOfAnimals_7.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/HistoryOfAnimals/Aristoteles_HistoryOfAnimals_7.txt",
+                              "description": "",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_HistoryOfAnimals_8.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/HistoryOfAnimals/Aristoteles_HistoryOfAnimals_8.txt",
+                              "description": "",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_HistoryOfAnimals_9.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/HistoryOfAnimals/Aristoteles_HistoryOfAnimals_9.txt",
+                              "description": "",
                               "effect": "",
                               "extra": ""
                             }
@@ -3269,6 +3752,20 @@
                               "description": "《气象学》（Meteorology）第 2 章的文本内容。",
                               "effect": "",
                               "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_Meteorology_3.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/Meteorology/Aristoteles_Meteorology_3.txt",
+                              "description": "",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_Meteorology_4.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/Meteorology/Aristoteles_Meteorology_4.txt",
+                              "description": "",
+                              "effect": "",
+                              "extra": ""
                             }
                           ]
                         },
@@ -3344,6 +3841,153 @@
                               "title": "Aristoteles_NicomacheanEthics_9.txt",
                               "path": "res://Resource/Book/Content/Aristoteles/NicomacheanEthics/Aristoteles_NicomacheanEthics_9.txt",
                               "description": "《尼各马可伦理学》（NicomacheanEthics）第 9 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            }
+                          ]
+                        },
+                        {
+                          "title": "OnAnimals",
+                          "path": "res://Resource/Book/Content/Aristoteles/OnAnimals",
+                          "summary": "",
+                          "children": [
+                            {
+                              "title": "Aristoteles_OnAnimals_1.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/OnAnimals/Aristoteles_OnAnimals_1.txt",
+                              "description": "《动物诸论》（OnAnimals）第 1 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_OnAnimals_10.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/OnAnimals/Aristoteles_OnAnimals_10.txt",
+                              "description": "《动物诸论》（OnAnimals）第 2 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_OnAnimals_11.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/OnAnimals/Aristoteles_OnAnimals_11.txt",
+                              "description": "《动物诸论》（OnAnimals）第 3 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_OnAnimals_2.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/OnAnimals/Aristoteles_OnAnimals_2.txt",
+                              "description": "《动物诸论》（OnAnimals）第 4 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_OnAnimals_3.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/OnAnimals/Aristoteles_OnAnimals_3.txt",
+                              "description": "《动物诸论》（OnAnimals）第 5 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_OnAnimals_4.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/OnAnimals/Aristoteles_OnAnimals_4.txt",
+                              "description": "《动物诸论》（OnAnimals）第 6 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_OnAnimals_5.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/OnAnimals/Aristoteles_OnAnimals_5.txt",
+                              "description": "《动物诸论》（OnAnimals）第 7 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_OnAnimals_6.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/OnAnimals/Aristoteles_OnAnimals_6.txt",
+                              "description": "《动物诸论》（OnAnimals）第 8 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_OnAnimals_7.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/OnAnimals/Aristoteles_OnAnimals_7.txt",
+                              "description": "《动物诸论》（OnAnimals）第 9 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_OnAnimals_8.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/OnAnimals/Aristoteles_OnAnimals_8.txt",
+                              "description": "《动物诸论》（OnAnimals）第 10 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_OnAnimals_9.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/OnAnimals/Aristoteles_OnAnimals_9.txt",
+                              "description": "《动物诸论》（OnAnimals）第 11 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            }
+                          ]
+                        },
+                        {
+                          "title": "ParvaNaturalia",
+                          "path": "res://Resource/Book/Content/Aristoteles/ParvaNaturalia",
+                          "summary": "",
+                          "children": [
+                            {
+                              "title": "Aristoteles_ParvaNaturalia_1.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/ParvaNaturalia/Aristoteles_ParvaNaturalia_1.txt",
+                              "description": "《自然诸短篇》（ParvaNaturalia）第 1 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_ParvaNaturalia_2.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/ParvaNaturalia/Aristoteles_ParvaNaturalia_2.txt",
+                              "description": "《自然诸短篇》（ParvaNaturalia）第 2 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_ParvaNaturalia_3.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/ParvaNaturalia/Aristoteles_ParvaNaturalia_3.txt",
+                              "description": "《自然诸短篇》（ParvaNaturalia）第 3 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_ParvaNaturalia_4.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/ParvaNaturalia/Aristoteles_ParvaNaturalia_4.txt",
+                              "description": "《自然诸短篇》（ParvaNaturalia）第 4 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_ParvaNaturalia_5.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/ParvaNaturalia/Aristoteles_ParvaNaturalia_5.txt",
+                              "description": "《自然诸短篇》（ParvaNaturalia）第 5 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_ParvaNaturalia_6.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/ParvaNaturalia/Aristoteles_ParvaNaturalia_6.txt",
+                              "description": "《自然诸短篇》（ParvaNaturalia）第 6 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_ParvaNaturalia_7.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/ParvaNaturalia/Aristoteles_ParvaNaturalia_7.txt",
+                              "description": "《自然诸短篇》（ParvaNaturalia）第 7 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_ParvaNaturalia_8.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/ParvaNaturalia/Aristoteles_ParvaNaturalia_8.txt",
+                              "description": "《自然诸短篇》（ParvaNaturalia）第 8 章的文本内容。",
                               "effect": "",
                               "extra": ""
                             }
@@ -3582,6 +4226,76 @@
                               "title": "Aristoteles_Rhetoric_3.txt",
                               "path": "res://Resource/Book/Content/Aristoteles/Rhetoric/Aristoteles_Rhetoric_3.txt",
                               "description": "《修辞学》（Rhetoric）第 3 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Topics",
+                          "path": "res://Resource/Book/Content/Aristoteles/Topics",
+                          "summary": "",
+                          "children": [
+                            {
+                              "title": "Aristoteles_Topics_1.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/Topics/Aristoteles_Topics_1.txt",
+                              "description": "《论题篇》（Topics）第 1 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_Topics_2.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/Topics/Aristoteles_Topics_2.txt",
+                              "description": "《论题篇》（Topics）第 2 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_Topics_3.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/Topics/Aristoteles_Topics_3.txt",
+                              "description": "《论题篇》（Topics）第 3 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_Topics_4.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/Topics/Aristoteles_Topics_4.txt",
+                              "description": "《论题篇》（Topics）第 4 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_Topics_5.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/Topics/Aristoteles_Topics_5.txt",
+                              "description": "《论题篇》（Topics）第 5 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_Topics_6.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/Topics/Aristoteles_Topics_6.txt",
+                              "description": "《论题篇》（Topics）第 6 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_Topics_7.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/Topics/Aristoteles_Topics_7.txt",
+                              "description": "《论题篇》（Topics）第 7 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_Topics_8.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/Topics/Aristoteles_Topics_8.txt",
+                              "description": "《论题篇》（Topics）第 8 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            },
+                            {
+                              "title": "Aristoteles_Topics_9.txt",
+                              "path": "res://Resource/Book/Content/Aristoteles/Topics/Aristoteles_Topics_9.txt",
+                              "description": "《论题篇》（Topics）第 9 章的文本内容。",
                               "effect": "",
                               "extra": ""
                             }
@@ -4162,6 +4876,20 @@
                           ]
                         },
                         {
+                          "title": "Critias",
+                          "path": "res://Resource/Book/Content/Platonas/Critias",
+                          "summary": "",
+                          "children": [
+                            {
+                              "title": "Platonas_Critias_1.txt",
+                              "path": "res://Resource/Book/Content/Platonas/Critias/Platonas_Critias_1.txt",
+                              "description": "《克里提亚篇》（Critias）第 1 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            }
+                          ]
+                        },
+                        {
                           "title": "Crito",
                           "path": "res://Resource/Book/Content/Platonas/Crito",
                           "summary": "柏拉图《克里同》的章节正文目录，含 3 个章节文件，按章号排列供书籍界面逐章加载。",
@@ -4184,6 +4912,20 @@
                               "title": "Platonas_Crito_3.txt",
                               "path": "res://Resource/Book/Content/Platonas/Crito/Platonas_Crito_3.txt",
                               "description": "《克里同》（Crito）第 3 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Euthydemus",
+                          "path": "res://Resource/Book/Content/Platonas/Euthydemus",
+                          "summary": "",
+                          "children": [
+                            {
+                              "title": "Platonas_Euthydemus_1.txt",
+                              "path": "res://Resource/Book/Content/Platonas/Euthydemus/Platonas_Euthydemus_1.txt",
+                              "description": "《欧绪德谟篇》（Euthydemus）第 1 章的文本内容。",
                               "effect": "",
                               "extra": ""
                             }
@@ -4254,6 +4996,34 @@
                               "title": "Platonas_Gorgias_5.txt",
                               "path": "res://Resource/Book/Content/Platonas/Gorgias/Platonas_Gorgias_5.txt",
                               "description": "《高尔吉亚》（Gorgias）第 5 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            }
+                          ]
+                        },
+                        {
+                          "title": "HippiasMajor",
+                          "path": "res://Resource/Book/Content/Platonas/HippiasMajor",
+                          "summary": "",
+                          "children": [
+                            {
+                              "title": "Platonas_HippiasMajor_1.txt",
+                              "path": "res://Resource/Book/Content/Platonas/HippiasMajor/Platonas_HippiasMajor_1.txt",
+                              "description": "《大希庇亚篇》（HippiasMajor）第 1 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            }
+                          ]
+                        },
+                        {
+                          "title": "HippiasMinor",
+                          "path": "res://Resource/Book/Content/Platonas/HippiasMinor",
+                          "summary": "",
+                          "children": [
+                            {
+                              "title": "Platonas_HippiasMinor_1.txt",
+                              "path": "res://Resource/Book/Content/Platonas/HippiasMinor/Platonas_HippiasMinor_1.txt",
+                              "description": "《小希庇亚篇》（HippiasMinor）第 1 章的文本内容。",
                               "effect": "",
                               "extra": ""
                             }
@@ -4379,6 +5149,20 @@
                           ]
                         },
                         {
+                          "title": "Letters",
+                          "path": "res://Resource/Book/Content/Platonas/Letters",
+                          "summary": "",
+                          "children": [
+                            {
+                              "title": "Platonas_Letters_1.txt",
+                              "path": "res://Resource/Book/Content/Platonas/Letters/Platonas_Letters_1.txt",
+                              "description": "《书信集》（Letters）第 1 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            }
+                          ]
+                        },
+                        {
                           "title": "Lysis",
                           "path": "res://Resource/Book/Content/Platonas/Lysis",
                           "summary": "柏拉图《吕西斯》的章节正文目录，含 1 个章节文件，按章号排列供书籍界面逐章加载。",
@@ -4387,6 +5171,20 @@
                               "title": "Platonas_Lysis_1.txt",
                               "path": "res://Resource/Book/Content/Platonas/Lysis/Platonas_Lysis_1.txt",
                               "description": "《吕西斯》（Lysis）第 1 章的文本内容。",
+                              "effect": "",
+                              "extra": ""
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Menexenus",
+                          "path": "res://Resource/Book/Content/Platonas/Menexenus",
+                          "summary": "",
+                          "children": [
+                            {
+                              "title": "Platonas_Menexenus_1.txt",
+                              "path": "res://Resource/Book/Content/Platonas/Menexenus/Platonas_Menexenus_1.txt",
+                              "description": "《墨涅克塞努斯篇》（Menexenus）第 1 章的文本内容。",
                               "effect": "",
                               "extra": ""
                             }
@@ -4932,6 +5730,13 @@
                       "summary": "亚里士多德（Aristoteles）的作品集，存放该作者各部作品的书目数据文件。",
                       "children": [
                         {
+                          "title": "aristoteles_athenaionpoliteia.tres",
+                          "path": "res://Resource/Book/Invocation/Aristoteles/aristoteles_athenaionpoliteia.tres",
+                          "description": "《雅典政制》（AthenaionPoliteia）一书对应的 BookData 数据文件，收录 1 章原文路径与章节标题。",
+                          "effect": "供图书馆阅读器与辩论原文检索加载该文献。",
+                          "extra": "希腊文名：Ἀθηναίων Πολιτεία。"
+                        },
+                        {
                           "title": "aristoteles_categories.tres",
                           "path": "res://Resource/Book/Invocation/Aristoteles/aristoteles_categories.tres",
                           "description": "《范畴篇》（Categories）一书对应的 BookData 数据文件。",
@@ -4958,6 +5763,13 @@
                           "description": "《解释篇》（DeInterpretatione）一书对应的 BookData 数据文件。",
                           "effect": "",
                           "extra": ""
+                        },
+                        {
+                          "title": "aristoteles_demundo.tres",
+                          "path": "res://Resource/Book/Invocation/Aristoteles/aristoteles_demundo.tres",
+                          "description": "《论宇宙》（DeMundo）一书对应的 BookData 数据文件，收录 1 章原文路径与章节标题。",
+                          "effect": "供图书馆阅读器与辩论原文检索加载该文献。",
+                          "extra": "希腊文名：Περὶ κόσμου。"
                         },
                         {
                           "title": "aristoteles_generationandcorruption.tres",
@@ -4993,6 +5805,20 @@
                           "description": "《尼各马可伦理学》（NicomacheanEthics）一书对应的 BookData 数据文件。",
                           "effect": "",
                           "extra": ""
+                        },
+                        {
+                          "title": "aristoteles_onanimals.tres",
+                          "path": "res://Resource/Book/Invocation/Aristoteles/aristoteles_onanimals.tres",
+                          "description": "《动物诸论》（OnAnimals）一书对应的 BookData 数据文件，收录 11 章原文路径与章节标题。",
+                          "effect": "供图书馆阅读器与辩论原文检索加载该文献。",
+                          "extra": "希腊文名：Περὶ τὰ ζῷα。"
+                        },
+                        {
+                          "title": "aristoteles_parvanaturalia.tres",
+                          "path": "res://Resource/Book/Invocation/Aristoteles/aristoteles_parvanaturalia.tres",
+                          "description": "《自然诸短篇》（ParvaNaturalia）一书对应的 BookData 数据文件，收录 8 章原文路径与章节标题。",
+                          "effect": "供图书馆阅读器与辩论原文检索加载该文献。",
+                          "extra": "希腊文名：Μικρὰ φυσικά。"
                         },
                         {
                           "title": "aristoteles_physics.tres",
@@ -5035,6 +5861,13 @@
                           "description": "《修辞学》（Rhetoric）一书对应的 BookData 数据文件。",
                           "effect": "",
                           "extra": ""
+                        },
+                        {
+                          "title": "aristoteles_topics.tres",
+                          "path": "res://Resource/Book/Invocation/Aristoteles/aristoteles_topics.tres",
+                          "description": "《论题篇》（Topics）一书对应的 BookData 数据文件，收录 9 章原文路径与章节标题。",
+                          "effect": "供图书馆阅读器与辩论原文检索加载该文献。",
+                          "extra": "希腊文名：Τοπικά。"
                         }
                       ]
                     },
@@ -5121,11 +5954,25 @@
                           "extra": ""
                         },
                         {
+                          "title": "platonas_critias.tres",
+                          "path": "res://Resource/Book/Invocation/Platonas/platonas_critias.tres",
+                          "description": "《克里提亚篇》（Critias）一书对应的 BookData 数据文件，收录 1 章原文路径与章节标题。",
+                          "effect": "供图书馆阅读器与辩论原文检索加载该文献。",
+                          "extra": "希腊文名：Κριτίας。"
+                        },
+                        {
                           "title": "platonas_crito.tres",
                           "path": "res://Resource/Book/Invocation/Platonas/platonas_crito.tres",
                           "description": "《克里同》（Crito）一书对应的 BookData 数据文件。",
                           "effect": "",
                           "extra": ""
+                        },
+                        {
+                          "title": "platonas_euthydemus.tres",
+                          "path": "res://Resource/Book/Invocation/Platonas/platonas_euthydemus.tres",
+                          "description": "《欧绪德谟篇》（Euthydemus）一书对应的 BookData 数据文件，收录 1 章原文路径与章节标题。",
+                          "effect": "供图书馆阅读器与辩论原文检索加载该文献。",
+                          "extra": "希腊文名：Εὐθύδημος。"
                         },
                         {
                           "title": "platonas_euthyphro.tres",
@@ -5140,6 +5987,20 @@
                           "description": "《高尔吉亚》（Gorgias）一书对应的 BookData 数据文件。",
                           "effect": "",
                           "extra": ""
+                        },
+                        {
+                          "title": "platonas_hippiasmajor.tres",
+                          "path": "res://Resource/Book/Invocation/Platonas/platonas_hippiasmajor.tres",
+                          "description": "《大希庇亚篇》（HippiasMajor）一书对应的 BookData 数据文件，收录 1 章原文路径与章节标题。",
+                          "effect": "供图书馆阅读器与辩论原文检索加载该文献。",
+                          "extra": "希腊文名：Ἱππίας μείζων。"
+                        },
+                        {
+                          "title": "platonas_hippiasminor.tres",
+                          "path": "res://Resource/Book/Invocation/Platonas/platonas_hippiasminor.tres",
+                          "description": "《小希庇亚篇》（HippiasMinor）一书对应的 BookData 数据文件，收录 1 章原文路径与章节标题。",
+                          "effect": "供图书馆阅读器与辩论原文检索加载该文献。",
+                          "extra": "希腊文名：Ἱππίας ἐλάττων。"
                         },
                         {
                           "title": "platonas_ion.tres",
@@ -5163,11 +6024,25 @@
                           "extra": ""
                         },
                         {
+                          "title": "platonas_letters.tres",
+                          "path": "res://Resource/Book/Invocation/Platonas/platonas_letters.tres",
+                          "description": "《书信集》（Letters）一书对应的 BookData 数据文件，收录 1 章原文路径与章节标题。",
+                          "effect": "供图书馆阅读器与辩论原文检索加载该文献。",
+                          "extra": "希腊文名：Ἐπιστολαί。"
+                        },
+                        {
                           "title": "platonas_lysis.tres",
                           "path": "res://Resource/Book/Invocation/Platonas/platonas_lysis.tres",
                           "description": "《吕西斯》（Lysis）一书对应的 BookData 数据文件。",
                           "effect": "",
                           "extra": ""
+                        },
+                        {
+                          "title": "platonas_menexenus.tres",
+                          "path": "res://Resource/Book/Invocation/Platonas/platonas_menexenus.tres",
+                          "description": "《墨涅克塞努斯篇》（Menexenus）一书对应的 BookData 数据文件，收录 1 章原文路径与章节标题。",
+                          "effect": "供图书馆阅读器与辩论原文检索加载该文献。",
+                          "extra": "希腊文名：Μενέξενος。"
                         },
                         {
                           "title": "platonas_meno.tres",
@@ -5314,9 +6189,9 @@
                     {
                       "title": "library_display.json",
                       "path": "res://Resource/Data/Book/library_display.json",
-                      "description": "",
-                      "effect": "",
-                      "extra": ""
+                      "description": "图书馆展示元数据文件：包含 default_book（默认书籍 Platonas/Politeia）、authors（7 位作者的中文名、拉丁名、希腊文名、称号、生卒年、强调色、徽记母题与格言）与 books（61 部文献的中文名、希腊文名与封面路径）。",
+                      "effect": "为图书馆与主控台提供统一的中文显示名、作者色彩和封面路径；library_display.gd 读取它，缺失时退回索引者拉丁名。",
+                      "extra": "新增文献时在此补充 cn、greek 与 cover 字段，并保持 cover 指向 res://Resource/Background/Book/Cover/ 下的 600×900 JPG。"
                     },
                     {
                       "title": "library_index.json",
@@ -5374,11 +6249,46 @@
                                       "extra": "display_name 与 id 不能为空，否则 is_valid() 返回 false，角色不会出现在可选列表。signature_moves 措辞会直接进入提示词，宜保持简洁以免挤占上下文预算。portrait_texture 留空时界面回退为程序化剪影人物，portrait_speaking_texture 留空则沿用常态图。accent_color 需与背景有足够对比。角色被辩题引用后，改动 id 会使辩题中的默认角色 id 失效。"
                                     },
                                     {
+                                      "title": "aischylos.tres",
+                                      "path": "res://Resource/Data/Bot/Specialty/Categories/Debate/Roles/aischylos.tres",
+                                      "description": "辩论角色资源（DebateRoleSpecialty）：id 为 aischylos，display_name 为“埃斯库罗斯”，author 型辩论角色；含立场 stance、性格 personality、语气 tone、背景 background、惯用手法 signature_moves、强调色 accent_color，以及常态/发言两张立绘贴图引用。",
+                                      "effect": "让作者本人作为可对话的辩论角色出场，为对应文献的辩题提供鲜明立场与论证风格；新增角色仅需新增资源，无需改动辩论界面代码。",
+                                      "extra": "立绘位于 res://UI/Debate/Assets/Portraits/aischylos_neutral.png 与 aischylos_talk.png；portrait_texture 为空时会回退为程序化剪影。修改 id 会使引用它的辩题默认角色失效。"
+                                    },
+                                    {
+                                      "title": "aristoteles.tres",
+                                      "path": "res://Resource/Data/Bot/Specialty/Categories/Debate/Roles/aristoteles.tres",
+                                      "description": "辩论角色资源（DebateRoleSpecialty）：id 为 aristoteles，display_name 为“亚里士多德”，author 型辩论角色；含立场 stance、性格 personality、语气 tone、背景 background、惯用手法 signature_moves、强调色 accent_color，以及常态/发言两张立绘贴图引用。",
+                                      "effect": "让作者本人作为可对话的辩论角色出场，为对应文献的辩题提供鲜明立场与论证风格；新增角色仅需新增资源，无需改动辩论界面代码。",
+                                      "extra": "立绘位于 res://UI/Debate/Assets/Portraits/aristoteles_neutral.png 与 aristoteles_talk.png；portrait_texture 为空时会回退为程序化剪影。修改 id 会使引用它的辩题默认角色失效。"
+                                    },
+                                    {
+                                      "title": "demokritos.tres",
+                                      "path": "res://Resource/Data/Bot/Specialty/Categories/Debate/Roles/demokritos.tres",
+                                      "description": "辩论角色资源（DebateRoleSpecialty）：id 为 demokritos，display_name 为“德谟克利特”，author 型辩论角色；含立场 stance、性格 personality、语气 tone、背景 background、惯用手法 signature_moves、强调色 accent_color，以及常态/发言两张立绘贴图引用。",
+                                      "effect": "让作者本人作为可对话的辩论角色出场，为对应文献的辩题提供鲜明立场与论证风格；新增角色仅需新增资源，无需改动辩论界面代码。",
+                                      "extra": "立绘位于 res://UI/Debate/Assets/Portraits/demokritos_neutral.png 与 demokritos_talk.png；portrait_texture 为空时会回退为程序化剪影。修改 id 会使引用它的辩题默认角色失效。"
+                                    },
+                                    {
                                       "title": "glaucon.tres",
                                       "path": "res://Resource/Data/Bot/Specialty/Categories/Debate/Roles/glaucon.tres",
                                       "description": "辩论角色资源实例，脚本类型为 DebateRoleSpecialty。id 为“glaucon”，display_name 为“格劳孔”，specialty_id 为“debate_glaucon”；title 是身份称谓，stance 是一句话立场，personality 描述性格，tone 规定语气，background 交代背景，signature_moves 列出惯用论证手法，其中思想实验条目是发言风格依据。accent_color 指定界面强调色，portrait_texture 与 portrait_speaking_texture 分别是常态立绘与发言差分贴图。",
                                       "effect": "为每位辩论对手提供可复用的角色设定：同一套结构既承载给模型看的性格与论证习惯，也承载给玩家看的立绘与配色，使新增角色只需新增一份资源而不必改动辩论界面代码。立绘差分与强调色让辩论舞台具备基本的视觉区分度。",
                                       "extra": "display_name 与 id 不能为空，否则 is_valid() 返回 false，角色不会出现在可选列表。signature_moves 措辞会直接进入提示词，宜保持简洁以免挤占上下文预算。portrait_texture 留空时界面回退为程序化剪影人物，portrait_speaking_texture 留空则沿用常态图。accent_color 需与背景有足够对比。角色被辩题引用后，改动 id 会使辩题中的默认角色 id 失效。"
+                                    },
+                                    {
+                                      "title": "herodotos.tres",
+                                      "path": "res://Resource/Data/Bot/Specialty/Categories/Debate/Roles/herodotos.tres",
+                                      "description": "辩论角色资源（DebateRoleSpecialty）：id 为 herodotos，display_name 为“希罗多德”，author 型辩论角色；含立场 stance、性格 personality、语气 tone、背景 background、惯用手法 signature_moves、强调色 accent_color，以及常态/发言两张立绘贴图引用。",
+                                      "effect": "让作者本人作为可对话的辩论角色出场，为对应文献的辩题提供鲜明立场与论证风格；新增角色仅需新增资源，无需改动辩论界面代码。",
+                                      "extra": "立绘位于 res://UI/Debate/Assets/Portraits/herodotos_neutral.png 与 herodotos_talk.png；portrait_texture 为空时会回退为程序化剪影。修改 id 会使引用它的辩题默认角色失效。"
+                                    },
+                                    {
+                                      "title": "homeros.tres",
+                                      "path": "res://Resource/Data/Bot/Specialty/Categories/Debate/Roles/homeros.tres",
+                                      "description": "辩论角色资源（DebateRoleSpecialty）：id 为 homeros，display_name 为“荷马”，author 型辩论角色；含立场 stance、性格 personality、语气 tone、背景 background、惯用手法 signature_moves、强调色 accent_color，以及常态/发言两张立绘贴图引用。",
+                                      "effect": "让作者本人作为可对话的辩论角色出场，为对应文献的辩题提供鲜明立场与论证风格；新增角色仅需新增资源，无需改动辩论界面代码。",
+                                      "extra": "立绘位于 res://UI/Debate/Assets/Portraits/homeros_neutral.png 与 homeros_talk.png；portrait_texture 为空时会回退为程序化剪影。修改 id 会使引用它的辩题默认角色失效。"
                                     },
                                     {
                                       "title": "meletus.tres",
@@ -5402,11 +6312,25 @@
                                       "extra": "display_name 与 id 不能为空，否则 is_valid() 返回 false，角色不会出现在可选列表。signature_moves 措辞会直接进入提示词，宜保持简洁以免挤占上下文预算。portrait_texture 留空时界面回退为程序化剪影人物，portrait_speaking_texture 留空则沿用常态图。accent_color 需与背景有足够对比。角色被辩题引用后，改动 id 会使辩题中的默认角色 id 失效。"
                                     },
                                     {
+                                      "title": "platonas.tres",
+                                      "path": "res://Resource/Data/Bot/Specialty/Categories/Debate/Roles/platonas.tres",
+                                      "description": "辩论角色资源（DebateRoleSpecialty）：id 为 platonas，display_name 为“柏拉图”，author 型辩论角色；含立场 stance、性格 personality、语气 tone、背景 background、惯用手法 signature_moves、强调色 accent_color，以及常态/发言两张立绘贴图引用。",
+                                      "effect": "让作者本人作为可对话的辩论角色出场，为对应文献的辩题提供鲜明立场与论证风格；新增角色仅需新增资源，无需改动辩论界面代码。",
+                                      "extra": "立绘位于 res://UI/Debate/Assets/Portraits/platonas_neutral.png 与 platonas_talk.png；portrait_texture 为空时会回退为程序化剪影。修改 id 会使引用它的辩题默认角色失效。"
+                                    },
+                                    {
                                       "title": "socrates.tres",
                                       "path": "res://Resource/Data/Bot/Specialty/Categories/Debate/Roles/socrates.tres",
                                       "description": "辩论角色资源实例，脚本类型为 DebateRoleSpecialty。id 为“socrates”，display_name 为“苏格拉底”，specialty_id 为“debate_socrates”；title 是身份称谓，stance 是一句话立场，personality 描述性格，tone 规定语气，background 交代背景，signature_moves 列出反诘法与技艺类比等惯用手法。该文件未写入 uid，属较早创建的实例。accent_color 指定界面强调色，portrait_texture 与 portrait_speaking_texture 是两张立绘贴图。",
                                       "effect": "为每位辩论对手提供可复用的角色设定：同一套结构既承载给模型看的性格与论证习惯，也承载给玩家看的立绘与配色，使新增角色只需新增一份资源而不必改动辩论界面代码。立绘差分与强调色让辩论舞台具备基本的视觉区分度。",
                                       "extra": "display_name 与 id 不能为空，否则 is_valid() 返回 false，角色不会出现在可选列表。signature_moves 措辞会直接进入提示词，宜保持简洁以免挤占上下文预算。portrait_texture 留空时界面回退为程序化剪影人物，portrait_speaking_texture 留空则沿用常态图。accent_color 需与背景有足够对比。角色被辩题引用后，改动 id 会使辩题中的默认角色 id 失效。"
+                                    },
+                                    {
+                                      "title": "thales.tres",
+                                      "path": "res://Resource/Data/Bot/Specialty/Categories/Debate/Roles/thales.tres",
+                                      "description": "辩论角色资源（DebateRoleSpecialty）：id 为 thales，display_name 为“泰勒斯”，author 型辩论角色；含立场 stance、性格 personality、语气 tone、背景 background、惯用手法 signature_moves、强调色 accent_color，以及常态/发言两张立绘贴图引用。",
+                                      "effect": "让作者本人作为可对话的辩论角色出场，为对应文献的辩题提供鲜明立场与论证风格；新增角色仅需新增资源，无需改动辩论界面代码。",
+                                      "extra": "立绘位于 res://UI/Debate/Assets/Portraits/thales_neutral.png 与 thales_talk.png；portrait_texture 为空时会回退为程序化剪影。修改 id 会使引用它的辩题默认角色失效。"
                                     },
                                     {
                                       "title": "thrasymachus.tres",
@@ -5430,7 +6354,43 @@
                               "title": "Library",
                               "path": "res://Resource/Data/Bot/Specialty/Categories/Library",
                               "summary": "图书馆助理的实例目录，用于存放将来接入藏书检索后的助理资源。",
-                              "children": []
+                              "children": [
+                                {
+                                  "title": "library_definition.tres",
+                                  "path": "res://Resource/Data/Bot/Specialty/Categories/Library/library_definition.tres",
+                                  "description": "",
+                                  "effect": "",
+                                  "extra": ""
+                                },
+                                {
+                                  "title": "library_knowledge.json",
+                                  "path": "res://Resource/Data/Bot/Specialty/Categories/Library/library_knowledge.json",
+                                  "description": "",
+                                  "effect": "",
+                                  "extra": ""
+                                },
+                                {
+                                  "title": "library_persona.tres",
+                                  "path": "res://Resource/Data/Bot/Specialty/Categories/Library/library_persona.tres",
+                                  "description": "",
+                                  "effect": "",
+                                  "extra": ""
+                                },
+                                {
+                                  "title": "library_retrieval.tres",
+                                  "path": "res://Resource/Data/Bot/Specialty/Categories/Library/library_retrieval.tres",
+                                  "description": "",
+                                  "effect": "",
+                                  "extra": ""
+                                },
+                                {
+                                  "title": "library_specialty.tres",
+                                  "path": "res://Resource/Data/Bot/Specialty/Categories/Library/library_specialty.tres",
+                                  "description": "",
+                                  "effect": "",
+                                  "extra": ""
+                                }
+                              ]
                             }
                           ]
                         },
@@ -5589,53 +6549,459 @@
                       "summary": "辩论主题与题目数据。",
                       "children": [
                         {
+                          "title": "aischylos_agamemnon.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aischylos_agamemnon.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aischylos_agamemnon，标题“阿伽门农之死：血债复仇还有正义吗？”，关联 《阿伽门农》· 阿特柔斯家族的诅咒。辩题 motion 为“克吕泰墨斯特拉杀死阿伽门农为女儿复仇，是正当的报应，还是不可饶恕的弑夫之罪？”。背景概述：阿伽门农为求顺风献祭了女儿伊菲革涅亚，十年后带着胜利与女俘卡珊德拉回到阿尔戈斯。王后克吕泰墨斯特拉在浴池中以布网与利斧杀死丈夫。她宣称这是为女儿讨还血债；歌队却……",
+                          "effect": "把《阿伽门农》· 阿特柔斯家族的诅咒中的核心争论转化为可参与的自由辩题，玩家与 socrates 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aischylos/aischylos_agamemnon.tres，source_chapters = [0, 1]；角色 aischylos/socrates，默认玩家 aischylos、默认 AI socrates；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aischylos_eumenides.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aischylos_eumenides.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aischylos_eumenides，标题“慈惠女神的审判：城邦法庭能终结复仇吗？”，关联 《慈惠女神》· 从血仇到法庭。辩题 motion 为“雅典娜设立法庭审判俄瑞斯忒斯，是以城邦法治取代血亲复仇的进步，还是以多数票轻轻掩埋了古老神圣的血债？”。背景概述：俄瑞斯忒斯逃到雅典，在卫城向雅典娜求庇护。复仇女神指控他弑母，阿波罗为他辩护。雅典娜挑选公民组成陪审团，亲自投票，最终判俄瑞斯忒斯无罪，又劝慰复仇女神留在雅典，……",
+                          "effect": "把《慈惠女神》· 从血仇到法庭中的核心争论转化为可参与的自由辩题，玩家与 socrates 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aischylos/aischylos_eumenides.tres，source_chapters = [0]；角色 aischylos/socrates，默认玩家 aischylos、默认 AI socrates；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aischylos_libation_bearers.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aischylos_libation_bearers.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aischylos_libation_bearers，标题“奠酒人的誓言：弑母复仇是正义还是更深的罪？”，关联 《奠酒人》· 俄瑞斯忒斯的复仇。辩题 motion 为“俄瑞斯忒斯遵从阿波罗神谕杀死母亲克吕泰墨斯特拉，是为父复仇的正义之举，还是更深的血亲之罪？”。背景概述：阿伽门农之子俄瑞斯忒斯在流亡中被阿波罗神谕命令回到阿尔戈斯，为父报仇。他在父亲坟前与姐姐厄勒克特拉相认，乔装成带来死讯的旅人进入王宫，亲手杀死母亲与她的情夫埃癸……",
+                          "effect": "把《奠酒人》· 俄瑞斯忒斯的复仇中的核心争论转化为可参与的自由辩题，玩家与 socrates 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aischylos/aischylos_libationbearers.tres，source_chapters = [0]；角色 aischylos/socrates，默认玩家 aischylos、默认 AI socrates；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aischylos_persians.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aischylos_persians.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aischylos_persians，标题“波斯之败：骄横的惩罚还是帝国的必然？”，关联 《波斯人》· 萨拉米斯海战。辩题 motion 为“波斯在萨拉米斯的惨败，主要源于薛西斯的骄横与僭越，而不是帝国扩张与远征本身的必然局限。”。背景概述：波斯王薛西斯率大军渡海远征希腊，却在萨拉米斯海战与普拉提亚陆战中惨败。雅典悲剧诗人埃斯库罗斯在剧中没有庆祝希腊胜利，而是借波斯王太后阿托萨与先王大流士的亡灵，展……",
+                          "effect": "把《波斯人》· 萨拉米斯海战中的核心争论转化为可参与的自由辩题，玩家与 herodotos 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aischylos/aischylos_persians.tres，source_chapters = [0]；角色 aischylos/herodotos，默认玩家 aischylos、默认 AI herodotos；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aischylos_prometheusbound.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aischylos_prometheusbound.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aischylos_prometheusbound，标题“被缚的普罗米修斯：恩人还是僭越者？”，关联 《被缚的普罗米修斯》· 盗火。辩题 motion 为“普罗米修斯盗火给人类、又隐瞒宙斯将被推翻的秘密，他是人类的恩人与反抗暴政者，还是破坏神界秩序、给人类带来灾难的僭越者？”。背景概述：普罗米修斯先是从神界窃火给尚无技艺的人类，又因预见宙斯将被推翻而拒绝吐露秘密，被宙斯用铁链锁在高加索悬崖，日日遭巨鹰啄食肝脏。他宣称自己早已预见今日苦难，却绝不……",
+                          "effect": "把《被缚的普罗米修斯》· 盗火中的核心争论转化为可参与的自由辩题，玩家与 socrates 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aischylos/aischylos_prometheusbound.tres，source_chapters = [0, 1, 2]；角色 aischylos/socrates，默认玩家 aischylos、默认 AI socrates；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aischylos_sevenagainstthebes.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aischylos_sevenagainstthebes.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aischylos_sevenagainstthebes，标题“七将攻忒拜：城邦忠诚能否压过兄弟私仇？”，关联 《七将攻忒拜》· 城邦与家族。辩题 motion 为“厄忒俄克勒斯在城头迎战亲兄弟波吕涅刻斯，是忠于城邦、保卫家园的正当选择，还是被家族诅咒与私怨吞没的执念？”。背景概述：俄狄浦斯之子厄忒俄克勒斯与波吕涅刻斯为争夺忒拜王位反目。波吕涅刻斯带着七位英雄与阿尔戈斯大军围攻七门，厄忒俄克勒斯安排守将后，决定亲自镇守由波吕涅刻斯攻打的城门……",
+                          "effect": "把《七将攻忒拜》· 城邦与家族中的核心争论转化为可参与的自由辩题，玩家与 socrates 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aischylos/aischylos_sevenagainstthebes.tres，source_chapters = [0]；角色 aischylos/socrates，默认玩家 aischylos、默认 AI socrates；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aischylos_suppliants.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aischylos_suppliants.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aischylos_suppliants，标题“乞援人的庇护：礼法是否高于城邦安全？”，关联 《乞援人》· 逃婚的达那伊得斯。辩题 motion 为“阿尔戈斯王佩拉斯戈斯收留逃婚的达那伊得斯姐妹们，即便可能引来埃及人的战争，这一选择是敬神守礼的正当之举，还是拿城邦安全冒险的鲁莽决定？”。背景概述：达那俄斯带着五十个女儿从埃及逃到阿尔戈斯，她们拒绝嫁给叔父的儿子们，逃到神坛前请求庇护。阿尔戈斯王佩拉斯戈斯顾及城邦安危、不愿与强大的埃及为敌，但若赶走乞援者又……",
+                          "effect": "把《乞援人》· 逃婚的达那伊得斯中的核心争论转化为可参与的自由辩题，玩家与 socrates 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aischylos/aischylos_suppliants.tres，source_chapters = [0]；角色 aischylos/socrates，默认玩家 aischylos、默认 AI socrates；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
                           "title": "apology_socrates.tres",
                           "path": "res://Resource/Data/Debate/Topics/apology_socrates.tres",
-                          "description": "《申辩篇》辩题资源，脚本类型为 DebateTopicData。id 为 apology_socrates，title 为“苏格拉底的申辩：哲人是否该向城邦妥协？”，work_title 为“《申辩篇》· 雅典陪审法庭”。motion 设为面对指控时应辩护求生，还是坚持哲学的生活方式宁死不屈。background 交代公元前 399 年苏格拉底被控不敬城邦所奉之神、引入新神灵并败坏青年，须在陪审法庭自辩。文献引用 platonas_apology.tres，source_chapters 取第 0、1、2 章。角色为 socrates 与 meletus，默认 AI 为 meletus。",
-                          "effect": "提供《申辩篇》这一正面对抗型辩题的完整配置，让玩家在体验苏格拉底时能面对真正敌意的控告方，而非温和提问者。它把辩题背景、缺失原文的免责说明、角色搭配与开场白一次配齐，既保证剧情张力，也保证原文缺失时 AI 不会伪造引文。",
-                          "extra": "source_missing_note 表明本地《申辩篇》文本为空，AI 发言只能依赖自身知识，质量取决于模型对原著的熟悉程度；若补齐本地原文，应同步更新该说明与 source_chapters。offline_rebuttals 是墨勒托斯视角的固定台词，接入真实模型后不会使用。角色互换时使用 alternate_ai_opening。修改角色资源的 id 会使默认角色 id 失效。"
+                          "description": "辩题资源（DebateTopicData）：id 为 apology_socrates，标题“苏格拉底的申辩：哲人是否该向城邦妥协？”，关联 《申辩篇》· 雅典陪审法庭。辩题 motion 为“面对城邦的指控，苏格拉底应当为自己辩护求生，还是坚持哲学的生活方式、宁死不屈？”。背景概述：公元前 399 年，七十岁的苏格拉底被指控“不敬城邦所奉之神，引入新神灵，并败坏青年”。在由数百名雅典公民组成的陪审法庭上，他必须为自己辩护。指控者墨勒托斯要求……",
+                          "effect": "把《申辩篇》· 雅典陪审法庭中的核心争论转化为可参与的自由辩题，玩家与 meletus 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_apology.tres，source_chapters = [0, 1, 2]；角色 socrates/meletus，默认玩家 socrates、默认 AI meletus；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_athenaionpoliteia.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_athenaionpoliteia.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_athenaionpoliteia，标题“雅典政制：多数人的统治还是法治的典范？”，关联 《雅典政制》· 政制沿革与公民大会。辩题 motion 为“雅典的民主政制虽然经历僭主与寡头的反复，却仍是以法治与公民参与为特征的优良政制，而不是多数人凭一时意见统治的暴民政制。”。背景概述：《雅典政制》叙述雅典从王政、贵族政制到梭伦、克利斯提尼、伯里克利改革的政治沿革，并详述公民大会、五百人议事会、陪审法庭与官员抽签等制度。柏拉图则在《理想国》中批……",
+                          "effect": "把《雅典政制》· 政制沿革与公民大会中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_athenaionpoliteia.tres，source_chapters = [0]；角色 aristoteles/platonas，默认玩家 aristoteles、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_categories.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_categories.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_categories，标题“第一实体：个别事物还是普遍形式？”，关联 《范畴篇》· 实体与属性。辩题 motion 为“第一实体是个别具体事物（如这一个人、这一匹马），而普遍的形式或种属只是第二实体。”。背景概述：亚里士多德在《范畴篇》中提出，实体是存在的中心，第一实体是个别事物，它们既不述说别的载体，也不存在于别的载体中；普遍概念如“人”“动物”只能述说个别事物，是第二……",
+                          "effect": "把《范畴篇》· 实体与属性中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_categories.tres，source_chapters = [0]；角色 aristoteles/platonas，默认玩家 aristoteles、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_deanima.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_deanima.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_deanima，标题“灵魂是身体的形式，还是独立的实体？”，关联 《论灵魂》· 灵魂与生命。辩题 motion 为“灵魂是活的身体的形式（第一现实性），不能独立于身体而存在；它不能与身体分离。”。背景概述：亚里士多德在《论灵魂》中把灵魂定义为“具有器官的自然身体的第一现实性”，如同视力之于眼睛；灵魂使身体成为活的身体，营养、感觉、欲望、运动与理性是其能力。柏拉图则……",
+                          "effect": "把《论灵魂》· 灵魂与生命中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_deanima.tres，source_chapters = [0, 1, 2]；角色 aristoteles/platonas，默认玩家 aristoteles、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_decaelo.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_decaelo.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_decaelo，标题“宇宙有限还是无限？”，关联 《论天》· 宇宙的界限与秩序。辩题 motion 为“宇宙是有限而有序、以地球为中心的整体，而不是无限、偶然的原子虚空。”。背景概述：亚里士多德在《论天》中主张宇宙是有边界的球体，天球层层环绕，重物趋向中心、轻物趋向外缘；无限的宇宙不可完成、不可解释运动。德谟克利特则认为原子与虚空都是无限的，……",
+                          "effect": "把《论天》· 宇宙的界限与秩序中的核心争论转化为可参与的自由辩题，玩家与 demokritos 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_decaelo.tres，source_chapters = [0, 1, 2, 3]；角色 aristoteles/demokritos，默认玩家 aristoteles、默认 AI demokritos；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_deinterpretatione.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_deinterpretatione.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_deinterpretatione，标题“明日海战：未来偶然事件已有真假吗？”，关联 《解释篇》· 命题与未来偶然。辩题 motion 为“关于未来偶然事件的命题目前既非真也非假，直到事件发生后才获得确定的真假。”。背景概述：亚里士多德在《解释篇》第九章讨论“明天将有一场海战”。若今天说“明天有海战”已经是真或假，那么明天的一切似乎早已被确定，人的筹划与努力便失去意义。亚里士多德试图……",
+                          "effect": "把《解释篇》· 命题与未来偶然中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_deinterpretatione.tres，source_chapters = [0]；角色 aristoteles/platonas，默认玩家 aristoteles、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_demundo.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_demundo.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_demundo，标题“宇宙的和谐：神意还是自然本身？”，关联 《论宇宙》· 秩序与天意。辩题 motion 为“宇宙的秩序与和谐源于神意的安排，而不是仅靠自然本身的力量自发形成。”。背景概述：《论宇宙》托名亚里士多德，系统描述天地结构、元素、海洋与气象，并主张宇宙由神意维系与安排，整体如一座和谐的城邦。柏拉图的《蒂迈欧》也塑造了宇宙由造物主按理念赋予……",
+                          "effect": "把《论宇宙》· 秩序与天意中的核心争论转化为可参与的自由辩题，玩家与 aristoteles 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_demundo.tres，source_chapters = [0]；角色 platonas/aristoteles，默认玩家 platonas、默认 AI aristoteles；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_generationandcorruption.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_generationandcorruption.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_generationandcorruption，标题“生成与毁灭：元素的聚散还是形式的更替？”，关联 《论生成与毁灭》· 元素与变化。辩题 motion 为“生成与毁灭是元素在形式间的转化，而非仅仅原子在虚空中的聚散。”。背景概述：亚里士多德在《论生成与毁灭》中讨论火、气、水、土四种元素的相互转化：元素有冷热干湿的性质，冷热干湿的组合变化导致元素生成与毁灭，事物则在形式与质料中获得或丧失。……",
+                          "effect": "把《论生成与毁灭》· 元素与变化中的核心争论转化为可参与的自由辩题，玩家与 demokritos 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_generationandcorruption.tres，source_chapters = [0, 1]；角色 aristoteles/demokritos，默认玩家 aristoteles、默认 AI demokritos；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_historyofanimals.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_historyofanimals.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_historyofanimals，标题“动物的构造处处有目的吗？”，关联 《动物志》· 观察与分类。辩题 motion 为“动物的器官与习性虽然在许多方面适合其生活，但并非处处都可用目的因解释；必须同时承认质料与必然性造成的特征。”。背景概述：《动物志》是亚里士多德对动物分类、器官、繁殖、习性、智慧与寿命的系统观察。他指出雌雄、有血与无血、胎生与卵生等类型，也记录某些构造的用途；但面对某些无明确用途的……",
+                          "effect": "把《动物志》· 观察与分类中的核心争论转化为可参与的自由辩题，玩家与 demokritos 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_historyofanimals.tres，source_chapters = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]；角色 aristoteles/demokritos，默认玩家 aristoteles、默认 AI demokritos；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_metaphysics.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_metaphysics.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_metaphysics，标题“第一推动者与四因：世界为何需要一个不动的根源？”，关联 《形而上学》· 存在与原因。辩题 motion 为“世界必须有一个不动的第一推动者作为一切运动的最终根源，而存在与实体必须通过四因、尤其是形式与目的来理解。”。背景概述：亚里士多德在《形而上学》中讨论“作为存在的存在”，提出质料因、形式因、动力因、目的因，并以“不动的推动者”作为永恒运动的终极原因：它自身不被推动，却以目的因的方……",
+                          "effect": "把《形而上学》· 存在与原因中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_metaphysics.tres，source_chapters = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]；角色 aristoteles/platonas，默认玩家 aristoteles、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_meteorology.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_meteorology.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_meteorology，标题“天象与地质：冷热干湿足以解释吗？”，关联 《气象学》· 蒸腾、虹霓与地震。辩题 motion 为“彗星、虹、雨雪、地震等自然现象都可以用干湿冷热的蒸腾与运动来解释，而不必诉诸神意或原子论。”。背景概述：亚里士多德在《气象学》中把天空与地界之间的事物——流星、彗星、银河、雨、雪、虹、风、地震——归入“气象学”，以干湿冷热四种性质、蒸发与运动来解释。德谟克利特则把……",
+                          "effect": "把《气象学》· 蒸腾、虹霓与地震中的核心争论转化为可参与的自由辩题，玩家与 demokritos 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_meteorology.tres，source_chapters = [0, 1, 2, 3]；角色 aristoteles/demokritos，默认玩家 aristoteles、默认 AI demokritos；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_nicomacheanethics.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_nicomacheanethics.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_nicomacheanethics，标题“幸福是什么：德性的活动还是快乐与满足？”，关联 《尼各马可伦理学》· 幸福与德性。辩题 motion 为“幸福在于合乎德性的灵魂活动，而不在于快乐、荣誉、财富或外在满足。”。背景概述：亚里士多德在《尼各马可伦理学》中认为，幸福是人的最高善，是“合乎德性的灵魂活动”，需要一生去实现；德性是中道，通过习惯养成。苏格拉底则追问德性与善本身，主张无人……",
+                          "effect": "把《尼各马可伦理学》· 幸福与德性中的核心争论转化为可参与的自由辩题，玩家与 socrates 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_nicomacheanethics.tres，source_chapters = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]；角色 aristoteles/socrates，默认玩家 aristoteles、默认 AI socrates；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_onanimals.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_onanimals.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_onanimals，标题“动物的部分：目的因还是必然性？”，关联 《动物诸论》· 论动物的部分与运动。辩题 motion 为“动物各部分的构造与生成必须用目的因来说明，而不能仅用质料与必然性来解释。”。背景概述：《动物诸论》讨论动物部分的区分、器官、运动、行进、生殖与胚胎发育。亚里士多德主张：动物的部分是为了整体生命活动而存在，如手为了抓握、眼为了看；同时动物生来就具有……",
+                          "effect": "把《动物诸论》· 论动物的部分与运动中的核心争论转化为可参与的自由辩题，玩家与 demokritos 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_onanimals.tres，source_chapters = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]；角色 aristoteles/demokritos，默认玩家 aristoteles、默认 AI demokritos；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_parvanaturalia.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_parvanaturalia.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_parvanaturalia，标题“感觉、记忆与梦：灵魂的功能还是身体的功能？”，关联 《自然诸短篇》· 睡眠与梦。辩题 motion 为“感觉、记忆、睡眠与梦都属于灵魂与身体的共同功能，而不能只归于灵魂或只归于身体。”。背景概述：《自然诸短篇》讨论感觉、记忆、睡眠、梦、呼吸、青年与老年等。亚里士多德认为感觉需要感官与对象共同作用，影像留存于身体，梦与睡眠涉及身体状态；但也强调这些活动都属……",
+                          "effect": "把《自然诸短篇》· 睡眠与梦中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_parvanaturalia.tres，source_chapters = [0, 1, 2, 3, 4, 5, 6, 7]；角色 aristoteles/platonas，默认玩家 aristoteles、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_physics.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_physics.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_physics，标题“自然有目的吗？目的论与原子论之争”，关联 《物理学》· 自然与目的。辩题 motion 为“自然的运动与构造应当用目的因来解释，而不能只用质料与必然性解释。”。背景概述：亚里士多德在《物理学》中提出自然事物的四因，尤其强调目的因：种子长成植物、器官形成眼与手，其结构有“为了什么”的目的；自然像技艺一样按某种形式运作。德谟克利特则……",
+                          "effect": "把《物理学》· 自然与目的中的核心争论转化为可参与的自由辩题，玩家与 demokritos 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_physics.tres，source_chapters = [0, 1, 2, 3, 4, 5, 6, 7]；角色 aristoteles/demokritos，默认玩家 aristoteles、默认 AI demokritos；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_poetics.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_poetics.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_poetics，标题“悲剧何以净化：情节优先还是性格决定？”，关联 《诗学》· 悲剧与净化。辩题 motion 为“悲剧的首要要素是情节而非性格，悲剧通过引发怜悯与恐惧实现情感净化，而不是靠性格说教。”。背景概述：亚里士多德在《诗学》中定义悲剧是“对一个严肃、完整、有一定长度的行动的摹仿”，认为情节是悲剧的灵魂与目的，性格次之；悲剧通过引起怜悯与恐惧，使这些情感得到净化。……",
+                          "effect": "把《诗学》· 悲剧与净化中的核心争论转化为可参与的自由辩题，玩家与 aristoteles 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_poetics.tres，source_chapters = [0, 1, 2, 3, 4]；角色 aischylos/aristoteles，默认玩家 aischylos、默认 AI aristoteles；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_politics.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_politics.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_politics，标题“谁应当统治：法治、中产还是哲学王？”，关联 《政治学》· 城邦与政制。辩题 motion 为“在现实城邦中，依靠法治与中产阶级的混合政制比由哲学王亲自统治更可行、也更正义。”。背景概述：亚里士多德在《政治学》中比较各种政制，主张最好的可行城邦是以中产阶级为主的法治政制：法律是不带激情的理性，中产者稳定而不走极端。柏拉图在《理想国》中则主张城邦应……",
+                          "effect": "把《政治学》· 城邦与政制中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_politics.tres，source_chapters = [0, 1, 2, 3, 4, 5, 6, 7]；角色 aristoteles/platonas，默认玩家 aristoteles、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_posterioranalytics.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_posterioranalytics.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_posterioranalytics，标题“科学的第一原理：必须不可证明吗？”，关联 《后分析篇》· 证明与原理。辩题 motion 为“任何严格科学知识都必须从不可再证明的第一原理出发，经由三段论演绎出结论；否则知识会陷入无穷倒退或循环论证。”。背景概述：亚里士多德在《后分析篇》中提出，科学知识是通过证明获得的知识，而证明必须从真实、首要、直接可知的第一原理出发。若一切知识都需证明，就会无限倒退。柏拉图则以辩证法……",
+                          "effect": "把《后分析篇》· 证明与原理中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_posterioranalytics.tres，source_chapters = [0, 1]；角色 aristoteles/platonas，默认玩家 aristoteles、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_prioranalytics.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_prioranalytics.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_prioranalytics，标题“三段论的法庭：思维的法则还是语言的约定？”，关联 《前分析篇》· 三段论。辩题 motion 为“三段论的有效性来自事物的存在结构，而不仅是语言或思维约定的形式规则；因此它既是思维的形式，也真正约束着我们的推理。”。背景概述：亚里士多德在《前分析篇》中系统建立三段论：由两个前提推出必然结论，并研究格与式。例如“所有人都是动物，苏格拉底是人，所以苏格拉底是动物”。苏格拉底以反诘法在对话……",
+                          "effect": "把《前分析篇》· 三段论中的核心争论转化为可参与的自由辩题，玩家与 socrates 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_prioranalytics.tres，source_chapters = [0, 1]；角色 aristoteles/socrates，默认玩家 aristoteles、默认 AI socrates；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_rhetoric.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_rhetoric.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_rhetoric，标题“修辞：说服的技艺还是操纵的工具？”，关联 《修辞学》· 说服的三要素。辩题 motion 为“修辞术是发现每一场合中可说之说服力式样的正当技艺，而非单纯操纵人心的工具。”。背景概述：亚里士多德在《修辞学》中把修辞定义为“在每一事例上发现可行的说服方式的才能”，提出信誉、情感与论证三种说服手段，并分析法庭、议事与典礼三类演说。苏格拉底在《高尔……",
+                          "effect": "把《修辞学》· 说服的三要素中的核心争论转化为可参与的自由辩题，玩家与 socrates 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_rhetoric.tres，source_chapters = [0, 1, 2]；角色 aristoteles/socrates，默认玩家 aristoteles、默认 AI socrates；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "aristoteles_topics.tres",
+                          "path": "res://Resource/Data/Debate/Topics/aristoteles_topics.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 aristoteles_topics，标题“辩证术：胜辩之术还是通向真理之路？”，关联 《论题篇》· 辩证的论证。辩题 motion 为“辩证术（论题术）的目的不只是训练在辩论中取胜，而是通过常见意见与定义检验，通向对原理的探究与真知。”。背景概述：亚里士多德在《论题篇》中把辩证法定义为从多数人或智者所接受的意见出发进行推理的技艺，用来训练、交际与哲学探究，尤其是检验定义。篇末《辩谬篇》又讨论诡辩式反驳。苏……",
+                          "effect": "把《论题篇》· 辩证的论证中的核心争论转化为可参与的自由辩题，玩家与 socrates 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Aristoteles/aristoteles_topics.tres，source_chapters = [0, 1, 2, 3, 4, 5, 6, 7, 8]；角色 aristoteles/socrates，默认玩家 aristoteles、默认 AI socrates；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "demokritos_moralfragments.tres",
+                          "path": "res://Resource/Data/Debate/Topics/demokritos_moralfragments.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 demokritos_moralfragments，标题“灵魂的宁静就是幸福吗？”，关联 《伦理箴言集》· 笑的哲学。辩题 motion 为“幸福不在于财富、荣誉与感官享乐，而在于灵魂的宁静与不被恐惧、欲望扰动的状态。”。背景概述：德谟克利特留下许多伦理箴言：灵魂的宁静是幸福，过度欲望带来痛苦；人不应因害怕死亡而忧愁，也不应把幸福押在偶然的外物上。苏格拉底则追问德性、善与节制，认为人的生活……",
+                          "effect": "把《伦理箴言集》· 笑的哲学中的核心争论转化为可参与的自由辩题，玩家与 socrates 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Demokritos/demokritos_moralfragments.tres，source_chapters = [0, 1, 2]；角色 demokritos/socrates，默认玩家 demokritos、默认 AI socrates；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "demokritos_onnature.tres",
+                          "path": "res://Resource/Data/Debate/Topics/demokritos_onnature.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 demokritos_onnature，标题“原子与虚空：世界还需要目的与意义吗？”，关联 《论自然》· 原子论。辩题 motion 为“万物只是原子与虚空，并且灵魂也由原子构成：这一学说是否足以解释世界，还是把秩序、目的与意义一并取消了？”。背景概述：德谟克利特提出，宇宙只有两种本原——不可分的原子与虚空；原子在虚空中运动、聚散，形成火、水、土、气与一切生灵。颜色、冷热、甜苦都是约定，唯有原子与虚空真实。柏拉……",
+                          "effect": "把《论自然》· 原子论中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Demokritos/demokritos_onnature.tres，source_chapters = [0, 1, 2, 3]；角色 demokritos/platonas，默认玩家 demokritos、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "herodotos_historiae.tres",
+                          "path": "res://Resource/Data/Debate/Topics/herodotos_historiae.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 herodotos_historiae，标题“史家之责：如实记下所闻，还是筛择以求真？”，关联 《历史》· 探究与记载。辩题 motion 为“史家应当把所闻之事如实记录下来，让读者自行判断，而不必只保留自己确信为真的内容。”。背景概述：希罗多德在《历史》开篇说，他的探究是为了保存人类的功业，并“记下所闻，但不必尽信”。他在叙述波斯与希腊战争时，插入许多民族风习、异闻与不同说法，也常并列彼此矛盾……",
+                          "effect": "把《历史》· 探究与记载中的核心争论转化为可参与的自由辩题，玩家与 socrates 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Herodotos/herodotos_historiae.tres，source_chapters = [0, 1, 2, 3, 4, 5, 6, 7, 8]；角色 herodotos/socrates，默认玩家 herodotos、默认 AI socrates；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "homeros_iliad.tres",
+                          "path": "res://Resource/Data/Debate/Topics/homeros_iliad.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 homeros_iliad，标题“阿喀琉斯的愤怒：荣誉能否高于生命与同伴？”，关联 《伊利亚特》· 阿喀琉斯的愤怒。辩题 motion 为“阿喀琉斯因被夺走荣誉而拒绝出战、眼看着同伴伤亡，是大英雄对荣誉的捍卫，还是让个人愤怒凌驾于共同体与生命之上的傲慢？”。背景概述：希腊联军围攻特洛伊第十年，统帅阿伽门农强夺了阿喀琉斯的女俘布里塞伊斯。阿喀琉斯愤而退出战斗，请求母亲忒提斯向宙斯求情让希腊人受挫。此后希腊联军节节败退，他的好友……",
+                          "effect": "把《伊利亚特》· 阿喀琉斯的愤怒中的核心争论转化为可参与的自由辩题，玩家与 socrates 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Homeros/homeros_iliad.tres，source_chapters = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]；角色 homeros/socrates，默认玩家 homeros、默认 AI socrates；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "homeros_odyssey.tres",
+                          "path": "res://Resource/Data/Debate/Topics/homeros_odyssey.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 homeros_odyssey，标题“奥德修斯归乡：智谋与残忍的界限在哪里？”，关联 《奥德赛》· 归乡与复仇。辩题 motion 为“奥德修斯用计屠杀求婚者、处死不忠的女仆，是维护家庭与正义的必然之举，还是智谋滑向残忍与暴力的表现？”。背景概述：奥德修斯漂泊十年后回到伊萨卡，乔装成乞丐试探家人。佩涅洛佩设下只有奥德修斯的弓能射开的比试，他借机开弓射杀占据家园、觊觎王位的求婚者们，随后又将与求婚者通奸的女……",
+                          "effect": "把《奥德赛》· 归乡与复仇中的核心争论转化为可参与的自由辩题，玩家与 socrates 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Homeros/homeros_odyssey.tres，source_chapters = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]；角色 homeros/socrates，默认玩家 homeros、默认 AI socrates；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_charmides.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_charmides.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_charmides，标题“节制是什么：自知其无知，还是各做各的事？”，关联 《卡尔米德篇》· 节制与自知。辩题 motion 为“节制不是“各做各的事”或羞怯安静，而是某种关于善与恶的知识，最终指向自知其无知。”。背景概述：苏格拉底回到雅典，与青年卡尔米德讨论“节制”（sophrosyne）。卡尔米德先说是安静、羞怯，又说节制是“做自己的事”；克里提亚斯则提出节制是“认识自己”，最……",
+                          "effect": "把《卡尔米德篇》· 节制与自知中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_charmides.tres，source_chapters = [0]；角色 socrates/platonas，默认玩家 socrates、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_cratylus.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_cratylus.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_cratylus，标题“名称是自然生成的，还是人为约定的？”，关联 《克拉底鲁篇》· 名称与自然。辩题 motion 为“名称的正确性既非纯出自然本性，也非纯出任意约定；它依靠约定而传递，又应以事物的本性与真理为标准。”。背景概述：赫拉克利特派哲人克拉底鲁主张每个名称都按自然本性正确地属于其对象，甚至认为连名称也不能说错；赫尔墨革涅斯则主张名称由人为约定。苏格拉底在对话中考察名称的 ety……",
+                          "effect": "把《克拉底鲁篇》· 名称与自然中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_cratylus.tres，source_chapters = [0, 1]；角色 socrates/platonas，默认玩家 socrates、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_critias.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_critias.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_critias，标题“亚特兰蒂斯的覆灭：傲慢还是天灾？”，关联 《克里提亚篇》· 亚特兰蒂斯。辩题 motion 为“亚特兰蒂斯的覆灭主要源于其统治者的贪欲与傲慢，神明降下的海水与地震只是对僭越秩序的惩罚。”。背景概述：《克里提亚篇》续接《蒂迈欧》，克里提亚讲述雅典先祖如何抵抗来自大西洋的亚特兰蒂斯帝国。亚特兰蒂斯原本富庶、制度优良，后来岛民逐渐沉溺于财富与权势，宙斯与众神决定……",
+                          "effect": "把《克里提亚篇》· 亚特兰蒂斯中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_critias.tres，source_chapters = [0]；角色 socrates/platonas，默认玩家 socrates、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_crito.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_crito.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_crito，标题“苏格拉底该不该越狱：服从不义判决是否正当？”，关联 《克力同篇》· 法律与公民义务。辩题 motion 为“即使城邦对苏格拉底的判决不义，他也应当服从法律、拒绝越狱，因为破坏法律比承受不义更伤害城邦与灵魂。”。背景概述：苏格拉底被判死刑后，朋友克力同安排他越狱逃往他乡。苏格拉底在狱中与克力同讨论：是否应当服从不义的判决？他主张，公民若享受城邦法律的养育与保护，就该守约服从；若法……",
+                          "effect": "把《克力同篇》· 法律与公民义务中的核心争论转化为可参与的自由辩题，玩家与 thrasymachus 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_crito.tres，source_chapters = [0, 1, 2]；角色 socrates/thrasymachus，默认玩家 socrates、默认 AI thrasymachus；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_euthydemus.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_euthydemus.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_euthydemus，标题“诡辩与助产术：谁在败坏青年？”，关联 《欧绪德谟篇》· 智术与反诘。辩题 motion 为“智术兄弟以语言游戏驳倒一切、教人“只要会说话便能在辩论中取胜”，这比苏格拉底的追问更败坏青年，也更远离德性。”。背景概述：欧绪德谟与狄奥尼索多洛两兄弟以层出不穷的诡辩闻名，他们用“你认识狗吗？你认识你的父亲吗？”一类悖论逼得对方张口结舌。他们声称能教人德性，却只训练人如何用言辞取胜……",
+                          "effect": "把《欧绪德谟篇》· 智术与反诘中的核心争论转化为可参与的自由辩题，玩家与 thrasymachus 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_euthydemus.tres，source_chapters = [0]；角色 socrates/thrasymachus，默认玩家 socrates、默认 AI thrasymachus；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_euthyphro.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_euthyphro.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_euthyphro，标题“虔诚是因为神爱，还是因其本身可敬？”，关联 《欧绪弗洛篇》· 虔诚的本质。辩题 motion 为“虔诚不是“神所喜爱的东西”，而是因其本身在正义与善之中而值得神与人之爱；神爱它，正因为它本身虔诚。”。背景概述：苏格拉底在迈向法庭前遇见欧绪弗洛，后者要告发自己的父亲因疏忽致一名雇工死亡，并自认这是虔诚之举。苏格拉底请欧绪弗洛定义“虔诚”。欧绪弗洛先说虔诚是神所喜爱之事，……",
+                          "effect": "把《欧绪弗洛篇》· 虔诚的本质中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_euthyphro.tres，source_chapters = [0, 1, 2]；角色 socrates/platonas，默认玩家 socrates、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_gorgias.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_gorgias.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_gorgias，标题“行不义与受不义：哪一种更糟？”，关联 《高尔吉亚篇》· 修辞与正义。辩题 motion 为“行不义并逃脱惩罚，比受不义之罚更糟；因为行不义使灵魂败坏，而受不义至多伤害身体。”。背景概述：修辞家高尔吉亚以能说服众人著称。苏格拉底与他讨论修辞术是否为正义的技艺，继而引向“行不义与受不义哪一个更糟”。当被问及若自己行不义而受审、无法自辩时会如何，苏格……",
+                          "effect": "把《高尔吉亚篇》· 修辞与正义中的核心争论转化为可参与的自由辩题，玩家与 thrasymachus 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_gorgias.tres，source_chapters = [0, 1, 2, 3, 4]；角色 socrates/thrasymachus，默认玩家 socrates、默认 AI thrasymachus；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_hippiasmajor.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_hippiasmajor.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_hippiasmajor，标题“美是什么：美的东西与美本身能否同一？”，关联 《大希庇亚篇》· 美的定义。辩题 motion 为““美”不是某些美的事物（少女、黄金、财富、好生活），而是一种使一切美的东西成其为“美”的普遍性质；二者不能混同。”。背景概述：苏格拉底与智者希庇亚斯讨论“美是什么”。希庇亚斯先答“美丽的少女”，又答“黄金能使一切显得美”，再答“生而富有、长寿且受人尊敬的荣耀生活”。苏格拉底一一追问：若……",
+                          "effect": "把《大希庇亚篇》· 美的定义中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_hippiasmajor.tres，source_chapters = [0]；角色 socrates/platonas，默认玩家 socrates、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_hippiasminor.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_hippiasminor.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_hippiasminor，标题“善谎者与善真者：能力与德性能否分开？”，关联 《小希庇亚篇》· 有意说谎与无意说谎。辩题 motion 为“说真话与说假话属于同一种能力（都需懂得所说之事），因此“有意说谎者”在能力上并不逊于说真话者；但能力不等于德性，故意说谎仍是更坏的选择。”。背景概述：苏格拉底与希庇亚斯讨论《伊利亚特》中的阿喀琉斯与《奥德赛》中的奥德修斯：谁更善？希庇亚斯认为阿喀琉斯坦率诚实，奥德修斯狡猾善谎。苏格拉底却推演：善谎者必须知道真……",
+                          "effect": "把《小希庇亚篇》· 有意说谎与无意说谎中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_hippiasminor.tres，source_chapters = [0]；角色 socrates/platonas，默认玩家 socrates、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_ion.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_ion.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_ion，标题“诗人的才华来自技艺还是神启？”，关联 《伊安篇》· 灵感与朗诵。辩题 motion 为“诗人与诵诗人并非凭一门可传授的专门技艺创作，而是受神灵凭附的灵感驱动；他们能打动听众，却未必能说明所唱之事。”。背景概述：苏格拉底与诵诗人伊安讨论其才能来源。伊安能出色地朗诵荷马，却对 Hesiod 等诗人不感兴趣，也无法系统解说荷马；苏格拉底以磁石吸引铁环比喻：神如磁石，诗人是第……",
+                          "effect": "把《伊安篇》· 灵感与朗诵中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_ion.tres，source_chapters = [0]；角色 socrates/platonas，默认玩家 socrates、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_laches.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_laches.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_laches，标题“勇敢是坚守阵地，还是关于恐惧的知识？”，关联 《拉凯斯篇》· 勇敢的定义。辩题 motion 为“勇敢不是“坚守阵地、不逃跑”这类具体行为，而是关于什么值得恐惧、什么值得希望的知识。”。背景概述：两位父亲请拉凯斯与尼基亚斯讨论如何教育儿子成为勇敢的人。拉凯斯先说勇敢是“在战斗中坚守阵地而不逃跑”，苏格拉底追问：骑兵、水手、病人的勇敢呢？尼基亚斯提出勇敢是……",
+                          "effect": "把《拉凯斯篇》· 勇敢的定义中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_laches.tres，source_chapters = [0]；角色 socrates/platonas，默认玩家 socrates、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_laws.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_laws.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_laws，标题“最好的城邦：法律至上还是哲人王？”，关联 《法篇》· 立法与教育。辩题 motion 为“在现实可行的最好城邦中，法律应当高于统治者，即使没有哲人王，依靠良法、混合政制与公民教育也能使城邦走向正义。”。背景概述：《法篇》是柏拉图晚年的巨著。与《理想国》中由哲人王统治不同，这里的城邦以法律为最高权威，立法者要像织工一样把自由、智慧与节制编织在一起，并通过清晨的教育与公民宗……",
+                          "effect": "把《法篇》· 立法与教育中的核心争论转化为可参与的自由辩题，玩家与 socrates 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_laws.tres，source_chapters = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]；角色 platonas/socrates，默认玩家 platonas、默认 AI socrates；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_letters.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_letters.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_letters，标题“哲人书信：哲学能写成文字吗？哲人该介入政治吗？”，关联 《书信集》· 叙拉古的教训。辩题 motion 为“哲学的核心洞见不能靠文字传授，必须经由长期共同生活与灵魂的对话；哲人应谨慎介入政治，在三度叙拉古之行中，柏拉图试图以哲学影响僭主政治。”。背景概述：《书信集》收录十三封信，其中第七封信叙述柏拉图三赴叙拉古、试图通过僭主狄奥尼修斯与狄翁推行立法与哲学教育的经历；他感叹文字若被写成著作，会落入他人手中或流于僵死……",
+                          "effect": "把《书信集》· 叙拉古的教训中的核心争论转化为可参与的自由辩题，玩家与 socrates 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_letters.tres，source_chapters = [0]；角色 platonas/socrates，默认玩家 platonas、默认 AI socrates；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_lysis.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_lysis.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_lysis，标题“友谊源于相似、有用，还是对善的渴望？”，关联 《吕西斯篇》· 友谊的本性。辩题 motion 为“真正的友谊不能只建立在相似、快乐或有用之上，而是因对方本身值得爱，并最终指向对善的渴望。”。背景概述：苏格拉底与青年吕西斯、墨涅克塞努斯讨论“朋友是什么”。有人说说朋友要彼此相似，又有人说相反才相吸；有人说朋友是有用之人，但苏格拉底追问：若我们因有用而爱朋友，那……",
+                          "effect": "把《吕西斯篇》· 友谊的本性中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_lysis.tres，source_chapters = [0]；角色 socrates/platonas，默认玩家 socrates、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_menexenus.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_menexenus.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_menexenus，标题“葬礼演说：颂扬德性还是编造城邦神话？”，关联 《墨涅克塞努斯篇》· 公共悼词。辩题 motion 为“葬礼演说虽以颂扬城邦与阵亡者为目的，却常将历史简化为高贵神话；城邦既需要这种公共记忆来培养公民德性，也应以省察防止它滑向自欺。”。背景概述：苏格拉底向墨涅克塞努斯转述一段阿斯帕西娅风格的葬礼演说：它以雅典为自由与民主的摇篮，串联马拉松、萨拉米斯等战功，赞美阵亡者为城邦牺牲并劝慰其父母。演讲辞华美动人……",
+                          "effect": "把《墨涅克塞努斯篇》· 公共悼词中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_menexenus.tres，source_chapters = [0]；角色 socrates/platonas，默认玩家 socrates、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_meno.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_meno.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_meno，标题“美德可教吗？知识是回忆还是习得？”，关联 《美诺篇》· 德性、回忆与学习。辩题 motion 为“美德不是可传授的知识，而是神赐的真意见；但真正的知识可以通过灵魂对理念的回忆获得，因此学习是回忆而非从无到有的接受。”。背景概述：美诺问苏格拉底：德性可教吗？苏格拉底说还不知道德性是什么，便不能回答；美诺先列出各种德性，后提出“探究悖论”：若不知道要寻找什么，如何寻找？苏格拉底以回忆说回应……",
+                          "effect": "把《美诺篇》· 德性、回忆与学习中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_meno.tres，source_chapters = [0, 1, 2]；角色 socrates/platonas，默认玩家 socrates、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_parmenides.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_parmenides.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_parmenides，标题“理念能否被分有：第三人论证与分有难题”，关联 《巴门尼德篇》· 理念论的检省。辩题 motion 为“理念若存在于可感事物之外，便会产生“分有”无法说明与“第三人”无限倒退的困难；但完全放弃理念，又会使思想与知识失去统一的对象。”。背景概述：《巴门尼德篇》中，年迈的巴门尼德与青年苏格拉底讨论理念。苏格拉底承认美、正义、善有理念，却又对杂物、头发、泥巴是否有理念感到尴尬。巴门尼德追问：可感事物如何“分……",
+                          "effect": "把《巴门尼德篇》· 理念论的检省中的核心争论转化为可参与的自由辩题，玩家与 aristoteles 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_parmenides.tres，source_chapters = [0, 1]；角色 platonas/aristoteles，默认玩家 platonas、默认 AI aristoteles；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_phaedo.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_phaedo.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_phaedo，标题“灵魂不朽：哲学是练习死亡还是逃避生命？”，关联 《斐多篇》· 灵魂与死亡。辩题 motion 为“灵魂是不朽的，死亡是灵魂从身体中的解脱；真正的哲学就是练习死亡，使人在生前就尽量摆脱肉体的干扰、转向真理。”。背景概述：苏格拉底临刑前与朋友讨论灵魂不朽。他以相反相成、回忆说、身体与灵魂的区分等论证说明灵魂不灭，并说哲学家一生都在练习死亡：视觉、听觉与欲望常扰乱真理，灵魂唯有尽量……",
+                          "effect": "把《斐多篇》· 灵魂与死亡中的核心争论转化为可参与的自由辩题，玩家与 thrasymachus 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_phaedo.tres，source_chapters = [0, 1, 2, 3, 4]；角色 socrates/thrasymachus，默认玩家 socrates、默认 AI thrasymachus；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_phaedrus.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_phaedrus.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_phaedrus，标题“迷狂与书写：爱若斯与对话的界限”，关联 《斐德罗篇》· 爱、修辞与书写。辩题 motion 为“爱情的迷狂是神灵赐予的祝福，能令灵魂回忆起美本身；而文字是对话的影像，不能真正传授知识，哲学的活知识只存在于活生生的对话中。”。背景概述：苏格拉底与斐德罗出城散步，先讨论吕西亚斯关于“爱者与非爱者”的演说，随后苏格拉底转向真正的爱若斯：灵魂在美的观照中长出翅膀，爱的迷狂是神灵的恩赐。对话后半讨论修……",
+                          "effect": "把《斐德罗篇》· 爱、修辞与书写中的核心争论转化为可参与的自由辩题，玩家与 phaedrus 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_phaedrus.tres，source_chapters = [0, 1, 2]；角色 socrates/phaedrus，默认玩家 socrates、默认 AI phaedrus；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_philebus.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_philebus.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_philebus，标题“快乐与智慧：哪一种生活更好？”，关联 《斐莱布篇》· 快乐与善。辩题 motion 为“普遍认为智慧的生活高于只求快乐的生活；但最善的生活不是纯粹理性，而是快乐与智慧以正确比例混合的生活。”。背景概述：《斐莱布篇》讨论“善究竟是快乐还是知识”。斐莱布主张快乐是最高的善，苏格拉底则认为若只追求快乐，人与草履虫无异；但纯粹知识的生活也缺少快乐。苏格拉底主张善是“一……",
+                          "effect": "把《斐莱布篇》· 快乐与善中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_philebus.tres，source_chapters = [0, 1]；角色 socrates/platonas，默认玩家 socrates、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_protagoras.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_protagoras.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_protagoras，标题“美德可教吗：人是万物的尺度？”，关联 《普罗泰戈拉篇》· 德性与相对主义。辩题 motion 为“普罗泰戈拉主张“人是万物的尺度”与美德可教；但若一切真理都相对于个人，美德教育便失去公共标准，因此美德并不能以严格知识的方式传授。”。背景概述：苏格拉底与智者普罗泰戈拉讨论“美德是否可教”。普罗泰戈拉声称能教人城邦德性，并以普罗米修斯盗火与分配正义的寓言说明人皆有羞耻与正义；苏格拉底追问：若美德是知识，……",
+                          "effect": "把《普罗泰戈拉篇》· 德性与相对主义中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_protagoras.tres，source_chapters = [0, 1, 2, 3]；角色 socrates/platonas，默认玩家 socrates、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_sophistes.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_sophistes.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_sophistes，标题“智者是伪知的制造者还是真知的贩卖者？”，关联 《智者篇》· 存在与非存在。辩题 motion 为“智者不是掌握真知的教师，而是“伪知的模仿者”：他们以言辞制造看似真实的知识，其技艺与辩证法和哲学截然不同。”。背景概述：《智者篇》中，来自爱利亚的客人应苏格拉底之请定义“智者”。他先以钓者作比，将智者比作猎取富家青年的“灵魂猎手”、贩卖知识的商人、制造伪知识的模仿者；最终把智者规……",
+                          "effect": "把《智者篇》· 存在与非存在中的核心争论转化为可参与的自由辩题，玩家与 socrates 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_sophistes.tres，source_chapters = [0, 1, 2]；角色 platonas/socrates，默认玩家 platonas、默认 AI socrates；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_statesman.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_statesman.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_statesman，标题“政治家：牧者般的智者还是守法者？”，关联 《政治家篇》· 政治技艺与法律。辩题 motion 为“真正的政治家的最高技艺是超越成文法律、依智慧统治的政治知识；但在现实缺乏真正政治家的城邦中，遵守良法是第二好的选择。”。背景概述：《政治家篇》继续由爱利亚来客与苏格拉底讨论“政治家”。对话以牧养兽群作比，又区分纺织与政治；来客指出，真正的政治家掌握政治知识，像纺工一样把城邦中勇敢与节制的品……",
+                          "effect": "把《政治家篇》· 政治技艺与法律中的核心争论转化为可参与的自由辩题，玩家与 socrates 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_statesman.tres，source_chapters = [0, 1, 2]；角色 platonas/socrates，默认玩家 platonas、默认 AI socrates；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_theaetetus.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_theaetetus.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_theaetetus，标题“知识是什么：知觉、真意见还是真意见加说理？”，关联 《泰阿泰德篇》· 知识的定义。辩题 motion 为“知识既不是单纯的知觉，也不是单纯的真意见，更不是简单加上“可说出来”的真意见；知识的本质是哲学探究的难题。”。背景概述：苏格拉底与青年泰阿泰德讨论“知识是什么”。泰阿泰德先答知识是知觉，苏格拉底联系普罗泰戈拉“人是万物的尺度”加以追问；后又改为真意见，苏格拉底以陪审员判断与鸟棚比……",
+                          "effect": "把《泰阿泰德篇》· 知识的定义中的核心争论转化为可参与的自由辩题，玩家与 platonas 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_theaetetus.tres，source_chapters = [0, 1, 2]；角色 socrates/platonas，默认玩家 socrates、默认 AI platonas；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "platonas_timaeus.tres",
+                          "path": "res://Resource/Data/Debate/Topics/platonas_timaeus.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 platonas_timaeus，标题“造物主与必然性：宇宙的生成如何理解？”，关联 《蒂迈欧篇》· 宇宙的生成。辩题 motion 为“宇宙由造物主按永恒理念塑造，是理性与目的的产物；但必然性（受容器与元素的机械运动）作为第二原因与造物主共同作用，并非纯粹偶然。”。背景概述：《蒂迈欧篇》中，蒂迈欧讲述宇宙生成：造物主（Demiurge）是善的，因而希望万物尽可能善，便按永恒理念塑造混沌；他制造世界灵魂与天体，再由次级神造人。宇宙生成……",
+                          "effect": "把《蒂迈欧篇》· 宇宙的生成中的核心争论转化为可参与的自由辩题，玩家与 socrates 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_timaeus.tres，source_chapters = [0, 1, 2]；角色 platonas/socrates，默认玩家 platonas、默认 AI socrates；含 5 条离线反驳，接入真实模型后不使用。"
                         },
                         {
                           "title": "politeia_cave.tres",
                           "path": "res://Resource/Data/Debate/Topics/politeia_cave.tres",
-                          "description": "洞穴寓言辩题资源，脚本类型为 DebateTopicData。id 为 politeia_cave，title 为“洞穴寓言：教育是‘转向’还是‘灌输’？”，work_title 标注“《理想国》· 第七卷”。motion 设为教育究竟是灌输知识还是引导灵魂转向光明。background 复述囚徒自幼被锁只认洞壁影子的洞穴比喻。文献引用 platonas_politeia.tres，source_chapters 取第 6 章。角色为 socrates 与 glaucon，默认 AI 为 glaucon；ai_opening 是格劳孔追问囚徒并不觉得自己不幸。",
-                          "effect": "把《理想国》中最著名的教育隐喻转化为可参与的辩题，通过让格劳孔承担质疑者角色，构造出苏格拉底给出比喻、对方追问漏洞的典型追问节奏。它使抽象的哲学命题落到玩家可发言的具体冲突上。",
-                          "extra": "本辩题依赖《理想国》第七卷文本，若本地章节内容不全需留意 source_chapters 索引与书籍章节顺序一致。offline_rebuttals 均为格劳孔立场，接入真实模型后不会使用。角色互换时由苏格拉底使用 alternate_ai_opening 开场。修改关联书籍的章节顺序会影响第 6 章的引用。"
+                          "description": "辩题资源（DebateTopicData）：id 为 politeia_cave，标题“洞穴寓言：教育是“转向”还是“灌输”？”，关联 《理想国》· 第七卷。辩题 motion 为“教育究竟是向灵魂中灌输知识，还是引导灵魂整体转向光明？”。背景概述：苏格拉底请格劳孔想象一个地下洞穴：囚徒们自幼被锁住，只能盯着洞壁上的影子，并把这些影子当作全部的真实。若有一人被解开锁链、被拖出洞穴见到太阳，他会经历什么？苏格……",
+                          "effect": "把《理想国》· 第七卷中的核心争论转化为可参与的自由辩题，玩家与 glaucon 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_politeia.tres，source_chapters = [6]；角色 socrates/glaucon，默认玩家 socrates、默认 AI glaucon；含 5 条离线反驳，接入真实模型后不使用。"
                         },
                         {
                           "title": "politeia_gyges.tres",
                           "path": "res://Resource/Data/Debate/Topics/politeia_gyges.tres",
-                          "description": "古各斯之戒辩题资源，脚本类型为 DebateTopicData。id 为 politeia_gyges，title 为“古各斯之戒：人为何行正义？”，work_title 标注“《理想国》· 第二卷”。motion 设为行正义是因为正义本身值得追求，还是仅因害怕惩罚与在乎名声。background 交代格劳孔接过话头，以隐身戒指做最强的不正义论证。文献引用 platonas_politeia.tres，source_chapters 取第 1 章。角色为 socrates 与 glaucon，默认 AI 为 glaucon。",
-                          "effect": "以思想实验的方式把功利主义与内在价值的伦理争议交给玩家裁决，让隐身戒指这一强设定把抽象的正义问题压缩成可当场回答的具体处境。它也承接了第一卷色拉叙马霍斯被驳倒后的剧情脉络，形成系列感。",
-                          "extra": "该辩题是《理想国》第二卷的延续，与第一卷的正义之争共用同一批角色资源，但两处不可互相替换。source_chapters 只取第 1 章，章节顺序变动会导致引用错位。offline_rebuttals 属格劳孔视角，仅离线演示模式使用。"
+                          "description": "辩题资源（DebateTopicData）：id 为 politeia_gyges，标题“古各斯之戒：人为何行正义？”，关联 《理想国》· 第二卷。辩题 motion 为“人之所以行正义，是因为正义本身值得追求，还是仅仅因为害怕惩罚与在乎名声？”。背景概述：色拉叙马霍斯被说服了，格劳孔却说还不够。他接过话头，要把“不正义”的论证做到最好：假设有一枚能让人隐身的戒指，戴上它的人会做什么？格劳孔要求苏格拉底证明，正义本……",
+                          "effect": "把《理想国》· 第二卷中的核心争论转化为可参与的自由辩题，玩家与 glaucon 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_politeia.tres，source_chapters = [1]；角色 socrates/glaucon，默认玩家 socrates、默认 AI glaucon；含 5 条离线反驳，接入真实模型后不使用。"
                         },
                         {
                           "title": "politeia_justice.tres",
                           "path": "res://Resource/Data/Debate/Topics/politeia_justice.tres",
-                          "description": "第一卷正义之争辩题资源，脚本类型为 DebateTopicData。id 为 politeia_justice，title 为“何为正义？”，work_title 标注“《理想国》· 第一卷”。motion 设为正义究竟是强者的利益，还是某种值得人追求的善。background 描述色拉叙马霍斯猛然插话断言正义不过是强者的利益。文献引用 platonas_politeia.tres，source_chapters 取第 0 章。角色为 socrates 与 thrasymachus，默认 AI 为 thrasymachus；ai_opening 是其不耐烦打断寒暄并逼问正义是什么。",
-                          "effect": "以最强反方角色作为默认对手，让新玩家在第一场辩论就体验到真正的观点压力，也奠定了整个辩论模块苏格拉底对色拉叙马霍斯的核心对抗轴。它把智术师式的挑衅语气、比喻与打断节奏完整写进开场与反驳文本。",
-                          "extra": "该辩题是《理想国》第一卷的正面交锋，角色立场与后续辩题中的格劳孔形成递进关系。source_chapters 取第 0 章，与书籍章节顺序绑定。offline_rebuttals 为色拉叙马霍斯视角的固定文本，仅离线演示模式使用；接入真实模型后由角色资源中的 tone 与 signature_moves 支配表达。"
+                          "description": "辩题资源（DebateTopicData）：id 为 politeia_justice，标题“何为正义？”，关联 《理想国》· 第一卷。辩题 motion 为“正义究竟是强者的利益，还是某种值得人追求的善？”。背景概述：比雷埃夫斯港的一场祭典之后，苏格拉底与克法洛斯父子谈起老年与财富，话题转到了“何为正义”。智术师色拉叙马霍斯猛然插话：正义不过是强者的利益——法律由统治者制定，……",
+                          "effect": "把《理想国》· 第一卷中的核心争论转化为可参与的自由辩题，玩家与 thrasymachus 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_politeia.tres，source_chapters = [0]；角色 socrates/thrasymachus，默认玩家 socrates、默认 AI thrasymachus；含 5 条离线反驳，接入真实模型后不使用。"
                         },
                         {
                           "title": "politeia_philosopher_king.tres",
                           "path": "res://Resource/Data/Debate/Topics/politeia_philosopher_king.tres",
-                          "description": "哲学王辩题资源，脚本类型为 DebateTopicData。id 为 politeia_philosopher_king，title 为“哲学王：城邦应由哲人统治吗？”，work_title 标注“《理想国》· 第五卷”。motion 设为城邦应由哲学家统治，还是该理想只存在于言辞之中。background 交代护卫者教育的三个浪潮，点明第三个即哲学家执政。文献引用 platonas_politeia.tres，source_chapters 取第 4 章。角色为 socrates 与 glaucon，默认 AI 为 glaucon。",
-                          "effect": "把《理想国》中最具争议的政治主张做成辩题，让玩家有机会为哲学王辩护或反驳，也让格劳孔式的现实主义质疑持续构成压力，是整个辩题集中思想密度最高的一场。它同时检验辩题背景能否让玩家真正参与，而不是照本宣科。",
-                          "extra": "本辩题建立在《理想国》第五卷的三个浪潮设定上，依赖格劳孔角色资源对这一背景的理解，修改该角色资源会影响这里的配合度。source_chapters 取第 4 章，与书籍章节顺序绑定。offline_rebuttals 为格劳孔视角的连续追问，仅离线演示模式使用。角色互换时使用 alternate_ai_opening。"
+                          "description": "辩题资源（DebateTopicData）：id 为 politeia_philosopher_king，标题“哲学王：城邦应由哲人统治吗？”，关联 《理想国》· 第五卷。辩题 motion 为“城邦应当由哲学家来统治，还是这种理想只存在于言辞之中、根本不可能实现？”。背景概述：谈到护卫者的教育，苏格拉底提到三个“浪潮”：男女护卫者同职、妻子儿女公有、哲学家执政。第三个浪潮最惊世骇俗：除非哲学家成为王，或者王真正地爱智慧，否则城邦的灾祸……",
+                          "effect": "把《理想国》· 第五卷中的核心争论转化为可参与的自由辩题，玩家与 glaucon 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_politeia.tres，source_chapters = [4]；角色 socrates/glaucon，默认玩家 socrates、默认 AI glaucon；含 5 条离线反驳，接入真实模型后不使用。"
                         },
                         {
                           "title": "politeia_virtues.tres",
                           "path": "res://Resource/Data/Debate/Topics/politeia_virtues.tres",
-                          "description": "城邦与灵魂正义辩题资源，脚本类型为 DebateTopicData。id 为 politeia_virtues，title 为“城邦与灵魂的正义”，work_title 标注“《理想国》· 第四卷”。motion 设为正义是各司其职的秩序，还是灵魂中理性统御欲望与激情的和谐。background 说明已勾勒出各司其职的言辞中的城邦，接下来要找城邦的正义并与灵魂对应。文献引用 platonas_politeia.tres，source_chapters 取第 3 章。角色为 socrates 与 glaucon，默认 AI 为 glaucon。",
-                          "effect": "承接前三卷的思想进度，把城邦结构与灵魂结构作为一组平行隐喻交给玩家验证，使正义从外在制度问题落到个人内在修养问题，是通往哲学王与教育议题的桥梁。它让抽象的德性讨论有了可操作的发问路径。",
-                          "extra": "本辩题在系列中位于第四卷，前置的城邦结构概念已在辩题背景中简述，可独立体验。source_chapters 取第 3 章，与书籍章节顺序绑定。offline_rebuttals 为格劳孔视角，仅离线演示模式使用。角色互换时使用 alternate_ai_opening。"
+                          "description": "辩题资源（DebateTopicData）：id 为 politeia_virtues，标题“城邦与灵魂的正义”，关联 《理想国》· 第四卷。辩题 motion 为“正义是“各司其职、各安其分”的秩序，还是灵魂中理性统御欲望与激情的和谐？”。背景概述：苏格拉底与格劳孔已经勾勒出一座“言辞中的城邦”：护卫者、辅助者与生产者各司其职。接下来要寻找城邦里的正义，并把它与个人灵魂中的正义对应起来。正义究竟是外在的分工……",
+                          "effect": "把《理想国》· 第四卷中的核心争论转化为可参与的自由辩题，玩家与 glaucon 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_politeia.tres，source_chapters = [3]；角色 socrates/glaucon，默认玩家 socrates、默认 AI glaucon；含 5 条离线反驳，接入真实模型后不使用。"
                         },
                         {
                           "title": "symposium_eros.tres",
                           "path": "res://Resource/Data/Debate/Topics/symposium_eros.tres",
-                          "description": "《会饮篇》爱神颂辩题资源，脚本类型为 DebateTopicData。id 为 symposium_eros，title 为“爱神颂：爱究竟是什么？”，work_title 标注“《会饮篇》· 第一至三篇颂辞”。motion 设为哪一种爱才真正值得赞美。background 描述阿伽通家中众人轮流颂扬爱神，斐德若称其最古老，泡赛尼阿斯主张只有属天的爱值得赞美。文献引用 platonas_symposium.tres，source_chapters 取第 0、1、2 章。角色为 socrates、phaedrus 与 pausanias 三位，默认 AI 为 pausanias。",
-                          "effect": "这是辩题集中唯一的多角色配置，通过为第三位角色单独准备 extra_openings 实现多角色轮转发言，同时保留了两方辩论的默认结构。它把古希腊关于爱的三篇经典颂辞引入游戏，让哲学话题不止于政治与正义。",
-                          "extra": "本辩题含三位角色，默认 AI 角色为 pausanias，斐德若的开场白须由 extra_openings 命中才生效，键名必须与角色资源的 id 完全一致。source_chapters 取前三章，需与《会饮篇》书籍章节顺序对应。offline_rebuttals 属泡赛尼阿斯视角，仅离线演示模式使用。修改角色 id 会使 extra_openings 的键失效。"
+                          "description": "辩题资源（DebateTopicData）：id 为 symposium_eros，标题“爱神颂：爱究竟是什么？”，关联 《会饮篇》· 第一至三篇颂辞。辩题 motion 为“爱若斯（Eros）是最古老最伟大的神、能催人向善的力量——可哪一种爱才真正值得赞美？”。背景概述：悲剧诗人阿伽通的家中灯火通明。酒过三巡，众人提议轮流颂扬爱神爱若斯。斐德若说：爱神最古老，能让人知羞耻、求荣誉；泡赛尼阿斯却说：爱神有两位，值得赞美的只有属天的……",
+                          "effect": "把《会饮篇》· 第一至三篇颂辞中的核心争论转化为可参与的自由辩题，玩家与 pausanias 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Platonas/platonas_symposium.tres，source_chapters = [0, 1, 2]；角色 socrates/phaedrus/pausanias，默认玩家 socrates、默认 AI pausanias；含 5 条离线反驳，接入真实模型后不使用。"
+                        },
+                        {
+                          "title": "thales_fragments.tres",
+                          "path": "res://Resource/Data/Debate/Topics/thales_fragments.tres",
+                          "description": "辩题资源（DebateTopicData）：id 为 thales_fragments，标题“万物源于水：单一本原能解释世界吗？”，关联 《残篇》· 米利都的伊始。辩题 motion 为“万物由水生成，又复归于水；用单一本原解释一切自然现象，是哲学的真正开端，还是一种过度简化的自然理论？”。背景概述：泰勒斯是米利都的哲人，被尊为希腊第一位哲学家。据后世记载，他认为水是万物的本原，大地浮在水上，万物都充满神灵；他也以观察天象、预测日食和解释尼罗河泛滥闻名。亚里……",
+                          "effect": "把《残篇》· 米利都的伊始中的核心争论转化为可参与的自由辩题，玩家与 aristoteles 立场对话，并由本地原文检索提供论据。",
+                          "extra": "文献引用 res://Resource/Book/Invocation/Thales/thales_fragments.tres，source_chapters = [0, 1, 2, 3, 4]；角色 thales/aristoteles，默认玩家 thales、默认 AI aristoteles；含 5 条离线反驳，接入真实模型后不使用。"
                         }
                       ]
                     }
@@ -6016,6 +7382,174 @@
                       "description": "物品/界面图标贴图：黄金蛇形手镯，用于界面上的物品识别与按钮装饰。",
                       "effect": "在背包、商店或按钮面板中作为图形标识，快速传达物品与操作含义。",
                       "extra": "一般按 2D 纹理导入并使用 mipmap；若为序列图请确认帧数与切片设置。"
+                    }
+                  ]
+                },
+                {
+                  "title": "UI",
+                  "path": "res://Resource/Icon/UI",
+                  "summary": "",
+                  "children": [
+                    {
+                      "title": "Night",
+                      "path": "res://Resource/Icon/UI/Night",
+                      "summary": "",
+                      "children": [
+                        {
+                          "title": "button_ghost_disabled.png",
+                          "path": "res://Resource/Icon/UI/Night/button_ghost_disabled.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "button_ghost_hover.png",
+                          "path": "res://Resource/Icon/UI/Night/button_ghost_hover.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "button_ghost_normal.png",
+                          "path": "res://Resource/Icon/UI/Night/button_ghost_normal.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "button_ghost_pressed.png",
+                          "path": "res://Resource/Icon/UI/Night/button_ghost_pressed.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "button_primary_disabled.png",
+                          "path": "res://Resource/Icon/UI/Night/button_primary_disabled.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "button_primary_hover.png",
+                          "path": "res://Resource/Icon/UI/Night/button_primary_hover.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "button_primary_normal.png",
+                          "path": "res://Resource/Icon/UI/Night/button_primary_normal.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "button_primary_pressed.png",
+                          "path": "res://Resource/Icon/UI/Night/button_primary_pressed.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "card_hover.png",
+                          "path": "res://Resource/Icon/UI/Night/card_hover.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "card_normal.png",
+                          "path": "res://Resource/Icon/UI/Night/card_normal.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "card_selected.png",
+                          "path": "res://Resource/Icon/UI/Night/card_selected.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "close_hover.png",
+                          "path": "res://Resource/Icon/UI/Night/close_hover.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "close_pressed.png",
+                          "path": "res://Resource/Icon/UI/Night/close_pressed.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "icon_consult.png",
+                          "path": "res://Resource/Icon/UI/Night/icon_consult.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "icon_journal.png",
+                          "path": "res://Resource/Icon/UI/Night/icon_journal.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "icon_settings.png",
+                          "path": "res://Resource/Icon/UI/Night/icon_settings.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "icon_task.png",
+                          "path": "res://Resource/Icon/UI/Night/icon_task.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "input_focus.png",
+                          "path": "res://Resource/Icon/UI/Night/input_focus.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "input_normal.png",
+                          "path": "res://Resource/Icon/UI/Night/input_normal.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "tab_active.png",
+                          "path": "res://Resource/Icon/UI/Night/tab_active.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "tab_hover.png",
+                          "path": "res://Resource/Icon/UI/Night/tab_hover.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        },
+                        {
+                          "title": "tab_inactive.png",
+                          "path": "res://Resource/Icon/UI/Night/tab_inactive.png",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        }
+                      ]
                     }
                   ]
                 }
@@ -10699,6 +12233,33 @@
           ]
         },
         {
+          "title": "Temporary",
+          "path": "res://Temporary",
+          "summary": "",
+          "children": [
+            {
+              "title": "__pycache__",
+              "path": "res://Temporary/__pycache__",
+              "summary": "",
+              "children": []
+            },
+            {
+              "title": "亚里士多德全集.txt",
+              "path": "res://Temporary/亚里士多德全集.txt",
+              "description": "",
+              "effect": "",
+              "extra": ""
+            },
+            {
+              "title": "柏拉图全集.txt",
+              "path": "res://Temporary/柏拉图全集.txt",
+              "description": "",
+              "effect": "",
+              "extra": ""
+            }
+          ]
+        },
+        {
           "title": "UI",
           "path": "res://UI",
           "summary": "界面层：二维学园主控台（Home）、三维加载页与 HUD、辩论界面（含自由辩坛）、通用面板与专项面板。",
@@ -10758,6 +12319,13 @@
               "summary": "通用 UI 样式工具目录：夜色学园样式库 night_ui.gd。",
               "children": [
                 {
+                  "title": "night_decor.gd",
+                  "path": "res://UI/Common/night_decor.gd",
+                  "description": "",
+                  "effect": "",
+                  "extra": ""
+                },
+                {
                   "title": "night_ui.gd",
                   "path": "res://UI/Common/night_ui.gd",
                   "description": "通用控件样式工具（RefCounted 静态函数），预加载 library_art.gd，把图书馆夜色视觉语言复用到咨询、设置、辩论、首页与手记等面板。提供 panel_style(bg,border,radius,border_w,shadow_size,margin_h,margin_v) 与 style_window/style_side_panel/style_content_panel/style_card/style_hero_card/style_news_row，以及 LineEdit/SpinBox/Slider/CheckBox/Label/关闭按钮/页签按钮/卡片按钮/次要按钮等样式函数。",
@@ -10796,6 +12364,48 @@
                           "extra": "与同角色另一表情贴图成对使用；导入时按 2D 纹理处理，建议保持透明通道。"
                         },
                         {
+                          "title": "aischylos_neutral.png",
+                          "path": "res://UI/Debate/Assets/Portraits/aischylos_neutral.png",
+                          "description": "辩论角色立绘贴图：埃斯库罗斯，常态中立表情（512×512 PNG）。",
+                          "effect": "在辩论界面的角色立绘、角色卡与发言状态中显示。",
+                          "extra": "与同角色另一表情贴图成对使用；按 2D 纹理导入。"
+                        },
+                        {
+                          "title": "aischylos_talk.png",
+                          "path": "res://UI/Debate/Assets/Portraits/aischylos_talk.png",
+                          "description": "辩论角色立绘贴图：埃斯库罗斯，发言表情差分（512×512 PNG）。",
+                          "effect": "在辩论界面的角色立绘、角色卡与发言状态中显示。",
+                          "extra": "与同角色另一表情贴图成对使用；按 2D 纹理导入。"
+                        },
+                        {
+                          "title": "aristoteles_neutral.png",
+                          "path": "res://UI/Debate/Assets/Portraits/aristoteles_neutral.png",
+                          "description": "辩论角色立绘贴图：亚里士多德，常态中立表情（512×512 PNG）。",
+                          "effect": "在辩论界面的角色立绘、角色卡与发言状态中显示。",
+                          "extra": "与同角色另一表情贴图成对使用；按 2D 纹理导入。"
+                        },
+                        {
+                          "title": "aristoteles_talk.png",
+                          "path": "res://UI/Debate/Assets/Portraits/aristoteles_talk.png",
+                          "description": "辩论角色立绘贴图：亚里士多德，发言表情差分（512×512 PNG）。",
+                          "effect": "在辩论界面的角色立绘、角色卡与发言状态中显示。",
+                          "extra": "与同角色另一表情贴图成对使用；按 2D 纹理导入。"
+                        },
+                        {
+                          "title": "demokritos_neutral.png",
+                          "path": "res://UI/Debate/Assets/Portraits/demokritos_neutral.png",
+                          "description": "辩论角色立绘贴图：德谟克利特，常态中立表情（512×512 PNG）。",
+                          "effect": "在辩论界面的角色立绘、角色卡与发言状态中显示。",
+                          "extra": "与同角色另一表情贴图成对使用；按 2D 纹理导入。"
+                        },
+                        {
+                          "title": "demokritos_talk.png",
+                          "path": "res://UI/Debate/Assets/Portraits/demokritos_talk.png",
+                          "description": "辩论角色立绘贴图：德谟克利特，发言表情差分（512×512 PNG）。",
+                          "effect": "在辩论界面的角色立绘、角色卡与发言状态中显示。",
+                          "extra": "与同角色另一表情贴图成对使用；按 2D 纹理导入。"
+                        },
+                        {
                           "title": "glaucon_neutral.png",
                           "path": "res://UI/Debate/Assets/Portraits/glaucon_neutral.png",
                           "description": "辩论角色头像贴图：格劳孔，常态中立表情状态。",
@@ -10808,6 +12418,34 @@
                           "description": "辩论角色头像贴图：格劳孔，发言中表情状态。",
                           "effect": "在辩论界面的角色卡与发言气泡中显示，让玩家区分当前发言者及其状态。",
                           "extra": "与同角色另一表情贴图成对使用；导入时按 2D 纹理处理，建议保持透明通道。"
+                        },
+                        {
+                          "title": "herodotos_neutral.png",
+                          "path": "res://UI/Debate/Assets/Portraits/herodotos_neutral.png",
+                          "description": "辩论角色立绘贴图：希罗多德，常态中立表情（512×512 PNG）。",
+                          "effect": "在辩论界面的角色立绘、角色卡与发言状态中显示。",
+                          "extra": "与同角色另一表情贴图成对使用；按 2D 纹理导入。"
+                        },
+                        {
+                          "title": "herodotos_talk.png",
+                          "path": "res://UI/Debate/Assets/Portraits/herodotos_talk.png",
+                          "description": "辩论角色立绘贴图：希罗多德，发言表情差分（512×512 PNG）。",
+                          "effect": "在辩论界面的角色立绘、角色卡与发言状态中显示。",
+                          "extra": "与同角色另一表情贴图成对使用；按 2D 纹理导入。"
+                        },
+                        {
+                          "title": "homeros_neutral.png",
+                          "path": "res://UI/Debate/Assets/Portraits/homeros_neutral.png",
+                          "description": "辩论角色立绘贴图：荷马，常态中立表情（512×512 PNG）。",
+                          "effect": "在辩论界面的角色立绘、角色卡与发言状态中显示。",
+                          "extra": "与同角色另一表情贴图成对使用；按 2D 纹理导入。"
+                        },
+                        {
+                          "title": "homeros_talk.png",
+                          "path": "res://UI/Debate/Assets/Portraits/homeros_talk.png",
+                          "description": "辩论角色立绘贴图：荷马，发言表情差分（512×512 PNG）。",
+                          "effect": "在辩论界面的角色立绘、角色卡与发言状态中显示。",
+                          "extra": "与同角色另一表情贴图成对使用；按 2D 纹理导入。"
                         },
                         {
                           "title": "meletus_neutral.png",
@@ -10852,6 +12490,20 @@
                           "extra": "与同角色另一表情贴图成对使用；导入时按 2D 纹理处理，建议保持透明通道。"
                         },
                         {
+                          "title": "platonas_neutral.png",
+                          "path": "res://UI/Debate/Assets/Portraits/platonas_neutral.png",
+                          "description": "辩论角色立绘贴图：柏拉图，常态中立表情（512×512 PNG）。",
+                          "effect": "在辩论界面的角色立绘、角色卡与发言状态中显示。",
+                          "extra": "与同角色另一表情贴图成对使用；按 2D 纹理导入。"
+                        },
+                        {
+                          "title": "platonas_talk.png",
+                          "path": "res://UI/Debate/Assets/Portraits/platonas_talk.png",
+                          "description": "辩论角色立绘贴图：柏拉图，发言表情差分（512×512 PNG）。",
+                          "effect": "在辩论界面的角色立绘、角色卡与发言状态中显示。",
+                          "extra": "与同角色另一表情贴图成对使用；按 2D 纹理导入。"
+                        },
+                        {
                           "title": "socrates_neutral.png",
                           "path": "res://UI/Debate/Assets/Portraits/socrates_neutral.png",
                           "description": "辩论角色头像贴图：苏格拉底，常态中立表情状态。",
@@ -10864,6 +12516,20 @@
                           "description": "辩论角色头像贴图：苏格拉底，发言中表情状态。",
                           "effect": "在辩论界面的角色卡与发言气泡中显示，让玩家区分当前发言者及其状态。",
                           "extra": "与同角色另一表情贴图成对使用；导入时按 2D 纹理处理，建议保持透明通道。"
+                        },
+                        {
+                          "title": "thales_neutral.png",
+                          "path": "res://UI/Debate/Assets/Portraits/thales_neutral.png",
+                          "description": "辩论角色立绘贴图：泰勒斯，常态中立表情（512×512 PNG）。",
+                          "effect": "在辩论界面的角色立绘、角色卡与发言状态中显示。",
+                          "extra": "与同角色另一表情贴图成对使用；按 2D 纹理导入。"
+                        },
+                        {
+                          "title": "thales_talk.png",
+                          "path": "res://UI/Debate/Assets/Portraits/thales_talk.png",
+                          "description": "辩论角色立绘贴图：泰勒斯，发言表情差分（512×512 PNG）。",
+                          "effect": "在辩论界面的角色立绘、角色卡与发言状态中显示。",
+                          "extra": "与同角色另一表情贴图成对使用；按 2D 纹理导入。"
                         },
                         {
                           "title": "thrasymachus_neutral.png",
@@ -11442,6 +13108,13 @@
                       "extra": ""
                     },
                     {
+                      "title": "library_librarian.gd",
+                      "path": "res://UI/Library/Scripts/library_librarian.gd",
+                      "description": "",
+                      "effect": "",
+                      "extra": ""
+                    },
+                    {
                       "title": "library_panel.gd",
                       "path": "res://UI/Library/Scripts/library_panel.gd",
                       "description": "图书馆面板脚本（extends Control）：构建全屏 2D 界面，包括作者与书目分层列表、搜索框、内容显示区与阅读器宿主；负责条目选中、锁定书目置灰、展示随机古希腊箴言（内置多条名言文案）、打开阅读器与关闭面板，并发出 closed 信号。",
@@ -11518,6 +13191,20 @@
                   "path": "res://UI/Specific/Guide",
                   "summary": "游戏咨询面板的场景与绑定脚本（说明书性质界面）。",
                   "children": [
+                    {
+                      "title": "Assets",
+                      "path": "res://UI/Specific/Guide/Assets",
+                      "summary": "",
+                      "children": [
+                        {
+                          "title": "consult_banner.jpg",
+                          "path": "res://UI/Specific/Guide/Assets/consult_banner.jpg",
+                          "description": "",
+                          "effect": "",
+                          "extra": ""
+                        }
+                      ]
+                    },
                     {
                       "title": "Scene",
                       "path": "res://UI/Specific/Guide/Scene",
